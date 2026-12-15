@@ -7,6 +7,8 @@
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=alexandria&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40the-40-thieves%2Falexandria-mcp%22%5D%7D)
 [Install in Goose](goose://extension?cmd=npx&arg=-y&arg=%40the-40-thieves%2Falexandria-mcp&id=alexandria&name=Alexandria&description=Query%2C%20read%2C%20and%20ingest%20texts%20from%20152%20public%20digital%20libraries)
 
+[Project page](https://the40thieves.dev/alexandria-mcp/) · [Demo](https://the40thieves.dev/alexandria-mcp/#demo) · [Docs](https://docs.the40thieves.dev/alexandria-mcp) · [Install](https://the40thieves.dev/alexandria-mcp/#install) · [Releases](https://github.com/The-40-Thieves/alexandria-mcp/releases) · [Issues](https://github.com/The-40-Thieves/alexandria-mcp/issues)
+
 A Model Context Protocol (MCP) server for querying, reading, and ingesting texts from 152 public digital libraries. Works with any MCP-compatible client (Claude Desktop, Cursor, VS Code Copilot, etc.).
 
 ## Tools
