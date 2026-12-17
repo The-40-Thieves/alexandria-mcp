@@ -1,5 +1,7 @@
 # Alexandria
 
+[![alexandria-mcp project overview](https://the40thieves.dev/og/card/alexandria-mcp.svg?v=glass-1)](https://the40thieves.dev/alexandria-mcp/)
+
 [![npm version](https://img.shields.io/npm/v/@the-40-thieves/alexandria-mcp.svg)](https://www.npmjs.com/package/@the-40-thieves/alexandria-mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/The-40-Thieves/alexandria-mcp?utm_source=badge)
