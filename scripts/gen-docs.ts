@@ -308,25 +308,26 @@ function spliceMarked(
 
 // ── main ─────────────────────────────────────────────────────────────────────
 
-function computeAll(): { sourcesDoc: string; readme: string; envExample: string } {
+function computeAll(check: boolean): { sourcesDoc: string; readme: string; envExample: string } {
   const sources = listSources();
   const sourcesDoc = buildSourcesDoc(sources);
-  // The public catalog and generated manual share the default registry snapshot.
-  const hub = JSON.parse(fs.readFileSync('hub.json', 'utf8')) as {
-    tagline: string;
-    claim: { text: string };
-  };
-  const hidden = sources.filter((source) => source.hidden).length;
-  const expected = `The registry lists ${sources.length} sources. In the default configuration, ${hidden} need a key or additional setup.`;
-  if (
-    hub.claim.text !== expected ||
-    !hub.tagline.includes(`across ${sources.length} public digital libraries`)
-  ) {
-    throw new Error(
-      `Review hub.json and its measurement date against the registry. Expected: ${expected}`,
-    );
+  if (check) {
+    // The public catalog and generated manual share the default registry snapshot.
+    const hub = JSON.parse(fs.readFileSync('hub.json', 'utf8')) as {
+      tagline: string;
+      claim: { text: string };
+    };
+    const hidden = sources.filter((source) => source.hidden).length;
+    const expected = `The registry lists ${sources.length} sources. In the default configuration, ${hidden} need a key or additional setup.`;
+    if (
+      hub.claim.text !== expected ||
+      !hub.tagline.includes(`across ${sources.length} public digital libraries`)
+    ) {
+      throw new Error(
+        `Review hub.json and its measurement date against the registry. Expected: ${expected}`,
+      );
+    }
   }
-
   const readmeCurrent = fs.readFileSync(README_PATH, 'utf8');
   const readmeWithSources = spliceMarked(
     readmeCurrent,
@@ -344,7 +345,7 @@ function computeAll(): { sourcesDoc: string; readme: string; envExample: string 
 
 function main(): void {
   const check = process.argv.includes('--check');
-  const { sourcesDoc, readme, envExample } = computeAll();
+  const { sourcesDoc, readme, envExample } = computeAll(check);
 
   if (check) {
     const diffs: string[] = [];
