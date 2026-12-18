@@ -8,7 +8,6 @@
 // regenerated for.
 import fs from 'node:fs';
 import { CONFIG_FIELDS } from '../src/config.ts';
-import '../src/sources/all.ts';
 import { type Cluster, listSources, type SourceKind } from '../src/sources/registry.ts';
 import { TOOL_COUNT } from '../src/toolCount.ts';
 import { VERSION } from '../src/version.ts';
@@ -370,7 +369,18 @@ function main(): void {
   console.error(`wrote ${SOURCES_DOC_PATH}, ${README_PATH}, ${ENV_EXAMPLE_PATH}`);
 }
 
-if (process.argv[1]?.endsWith('gen-docs.ts') || process.argv[1]?.endsWith('gen-docs.js')) main();
+if (process.argv[1]?.endsWith('gen-docs.ts') || process.argv[1]?.endsWith('gen-docs.js')) {
+  // Registration snapshots credentials, custom endpoints and optional MCP servers.
+  // Only the docs CLI needs an unconfigured registry. Leave importing tests alone.
+  const environment = process.env;
+  try {
+    process.env = {};
+    await import('../src/sources/all.ts');
+  } finally {
+    process.env = environment;
+  }
+  main();
+}
 
 export {
   buildEnvBlock,
