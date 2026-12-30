@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "judge": "scripted-v1",
+  "faithfulness": null,
+  "rows": [
+    {
+      "id": "Quartz",
+      "slice": "conflict",
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1961,
+      "ms": 57,
+      "usd": 0,
+      "coverage": 0.6666666666666667,
+      "missing": [
+        "objection"
+      ],
+      "resolved": 2,
+      "unreachable": 0
+    },
+    {
+      "id": "Willow",
+      "slice": "clean",
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1961,
+      "ms": 22,
+      "usd": 0,
+      "coverage": 1,
+      "missing": [],
+      "resolved": 2,
+      "unreachable": 0
+    },
+    {
+      "id": "Cedar",
+      "slice": "clean",
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1957,
+      "ms": 17,
+      "usd": 0,
+      "coverage": 1,
+      "missing": [],
+      "resolved": 2,
+      "unreachable": 0
+    },
+    {
+      "id": "Slate",
+      "slice": "conflict",
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1957,
+      "ms": 14,
+      "usd": 0,
+      "coverage": 0.6666666666666667,
+      "missing": [
+        "objection"
+      ],
+      "resolved": 2,
+      "unreachable": 0
+    },
+    {
+      "id": "Sage",
+      "slice": "clean",
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1949,
+      "ms": 21,
+      "usd": 0,
+      "coverage": 1,
+      "missing": [],
+      "resolved": 2,
+      "unreachable": 0
+    },
+    {
+      "id": "Elm",
+      "slice": "clean",
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1944,
+      "ms": 15,
+      "usd": 0,
+      "coverage": 1,
+      "missing": [],
+      "resolved": 2,
+      "unreachable": 0
+    }
+  ]
+}

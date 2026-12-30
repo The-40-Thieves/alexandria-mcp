@@ -137,6 +137,7 @@ export async function checkClaims(
   answer: string,
   citations: CitationRef[],
   chunks: ClaimCheckChunk[],
+  verifyBatch: typeof judgeBatch = judgeBatch,
 ): Promise<ClaimVerdict[]> {
   const validNumbers = new Set(citations.map((c) => c.n));
   const textByN = new Map(chunks.map((c) => [c.n, c.text]));
@@ -169,7 +170,7 @@ export async function checkClaims(
       sentence: candidates[idx].sentence,
       evidence: candidates[idx].evidence as string,
     }));
-    const judged = await judgeBatch(batch);
+    const judged = await verifyBatch(batch);
     batchIndexes.forEach((idx, localI) => {
       const result = judged.get(localI);
       if (result) {

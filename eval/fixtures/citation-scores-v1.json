@@ -1,0 +1,1154 @@
+{
+  "version": 1,
+  "models": [
+    "Xenova/flan-t5-small@311454e83bc784267fd7eef5940ee854144abbec",
+    "Xenova/nli-deberta-v3-small@6bc2a55c7c0f7e2bc68de60bb248e523e2612abb"
+  ],
+  "guard": {
+    "alpha": 0.1,
+    "n": 12,
+    "rank": 12,
+    "threshold": 0.00958366454525189,
+    "bound": 0.07692307692307687
+  },
+  "test": {
+    "misses": {
+      "n": 12,
+      "k": 3,
+      "rate": 0.25,
+      "interval": [
+        0.08894003962896138,
+        0.53231033912066
+      ]
+    },
+    "falseFlags": null,
+    "precision": {
+      "n": 3,
+      "k": 0,
+      "rate": 0,
+      "interval": [
+        0,
+        0.5615060804490177
+      ]
+    },
+    "accuracy": {
+      "n": 12,
+      "k": 9,
+      "rate": 0.75,
+      "interval": [
+        0.46768966087934005,
+        0.9110599603710386
+      ]
+    },
+    "abstained": 9,
+    "failures": [
+      {
+        "work": "2211.03207",
+        "cited": "2401.00295",
+        "kind": "swap",
+        "span": [
+          0,
+          56
+        ],
+        "score": 0.011998885001364834
+      },
+      {
+        "work": "2405.01211",
+        "cited": "2409.02329",
+        "kind": "swap",
+        "span": [
+          0,
+          122
+        ],
+        "score": 0.11149656795907732
+      },
+      {
+        "work": "2409.02329",
+        "cited": "2007.01647",
+        "kind": "swap",
+        "span": [
+          0,
+          113
+        ],
+        "score": 0.3361012348692889
+      }
+    ]
+  },
+  "targetMet": false,
+  "originals": {
+    "misses": {
+      "n": 11,
+      "k": 6,
+      "rate": 0.5454545454545454,
+      "interval": [
+        0.28008775568998817,
+        0.7872904245601196
+      ]
+    },
+    "falseFlags": {
+      "n": 1,
+      "k": 0,
+      "rate": 0,
+      "interval": [
+        0,
+        0.7934567085261071
+      ]
+    },
+    "precision": {
+      "n": 7,
+      "k": 1,
+      "rate": 0.14285714285714285,
+      "interval": [
+        0.02567895594897479,
+        0.51313450331903
+      ]
+    },
+    "accuracy": {
+      "n": 12,
+      "k": 6,
+      "rate": 0.5,
+      "interval": [
+        0.2537781703934222,
+        0.7462218296065778
+      ]
+    },
+    "abstained": 5,
+    "failures": [
+      {
+        "work": "2011.03193",
+        "cited": "2011.03193",
+        "kind": "original",
+        "span": [
+          0,
+          129
+        ],
+        "score": 0.7960190240249662
+      },
+      {
+        "work": "2207.01661",
+        "cited": "2207.01661",
+        "kind": "original",
+        "span": [
+          0,
+          63
+        ],
+        "score": 0.04260460954915507
+      },
+      {
+        "work": "2211.03207",
+        "cited": "2211.03207",
+        "kind": "original",
+        "span": [
+          0,
+          101
+        ],
+        "score": 0.027296041188227635
+      },
+      {
+        "work": "2401.00295",
+        "cited": "2401.00295",
+        "kind": "original",
+        "span": [
+          0,
+          56
+        ],
+        "score": 0.9918751850711269
+      },
+      {
+        "work": "2403.00661",
+        "cited": "2403.00661",
+        "kind": "original",
+        "span": [
+          0,
+          139
+        ],
+        "score": 0.018252060488516197
+      },
+      {
+        "work": "2409.02329",
+        "cited": "2409.02329",
+        "kind": "original",
+        "span": [
+          0,
+          122
+        ],
+        "score": 0.537035848848052
+      }
+    ]
+  },
+  "combined": {
+    "misses": {
+      "n": 23,
+      "k": 9,
+      "rate": 0.391304347826087,
+      "interval": [
+        0.22157377982382145,
+        0.5921482039625402
+      ]
+    },
+    "falseFlags": {
+      "n": 1,
+      "k": 0,
+      "rate": 0,
+      "interval": [
+        0,
+        0.7934567085261071
+      ]
+    },
+    "precision": {
+      "n": 10,
+      "k": 1,
+      "rate": 0.1,
+      "interval": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    "accuracy": {
+      "n": 24,
+      "k": 15,
+      "rate": 0.625,
+      "interval": [
+        0.42709619037907065,
+        0.7884086656636855
+      ]
+    },
+    "abstained": 14,
+    "failures": [
+      {
+        "work": "2011.03193",
+        "cited": "2011.03193",
+        "kind": "original",
+        "span": [
+          0,
+          129
+        ],
+        "score": 0.7960190240249662
+      },
+      {
+        "work": "2207.01661",
+        "cited": "2207.01661",
+        "kind": "original",
+        "span": [
+          0,
+          63
+        ],
+        "score": 0.04260460954915507
+      },
+      {
+        "work": "2211.03207",
+        "cited": "2211.03207",
+        "kind": "original",
+        "span": [
+          0,
+          101
+        ],
+        "score": 0.027296041188227635
+      },
+      {
+        "work": "2211.03207",
+        "cited": "2401.00295",
+        "kind": "swap",
+        "span": [
+          0,
+          56
+        ],
+        "score": 0.011998885001364834
+      },
+      {
+        "work": "2401.00295",
+        "cited": "2401.00295",
+        "kind": "original",
+        "span": [
+          0,
+          56
+        ],
+        "score": 0.9918751850711269
+      },
+      {
+        "work": "2403.00661",
+        "cited": "2403.00661",
+        "kind": "original",
+        "span": [
+          0,
+          139
+        ],
+        "score": 0.018252060488516197
+      },
+      {
+        "work": "2405.01211",
+        "cited": "2409.02329",
+        "kind": "swap",
+        "span": [
+          0,
+          122
+        ],
+        "score": 0.11149656795907732
+      },
+      {
+        "work": "2409.02329",
+        "cited": "2409.02329",
+        "kind": "original",
+        "span": [
+          0,
+          122
+        ],
+        "score": 0.537035848848052
+      },
+      {
+        "work": "2409.02329",
+        "cited": "2007.01647",
+        "kind": "swap",
+        "span": [
+          0,
+          113
+        ],
+        "score": 0.3361012348692889
+      }
+    ]
+  },
+  "shift": {
+    "misses": {
+      "n": 11,
+      "k": 2,
+      "rate": 0.18181818181818182,
+      "interval": [
+        0.05136660067100063,
+        0.4769861375782448
+      ]
+    },
+    "falseFlags": {
+      "n": 1,
+      "k": 0,
+      "rate": 0,
+      "interval": [
+        0,
+        0.7934567085261071
+      ]
+    },
+    "precision": {
+      "n": 3,
+      "k": 1,
+      "rate": 0.3333333333333333,
+      "interval": [
+        0.0614903152761605,
+        0.7923450448735121
+      ]
+    },
+    "accuracy": {
+      "n": 12,
+      "k": 10,
+      "rate": 0.8333333333333334,
+      "interval": [
+        0.5519636426153274,
+        0.9530358523851776
+      ]
+    },
+    "abstained": 9,
+    "failures": [
+      {
+        "work": "2411.03221",
+        "cited": "2411.03221",
+        "kind": "original",
+        "span": [
+          0,
+          66
+        ],
+        "score": 0.9006183057198189
+      },
+      {
+        "work": "2411.03221",
+        "cited": "2411.03221",
+        "kind": "conflict",
+        "span": [
+          0,
+          70
+        ],
+        "score": 0.11991601506011094
+      }
+    ]
+  },
+  "costUSD": 0,
+  "rows": [
+    {
+      "split": "calibration",
+      "topic": "cs.LO",
+      "work": "1601.00239",
+      "cited": "1601.00239",
+      "kind": "original",
+      "claim": "The title is Species",
+      "passage": "The title is Fixed points of adjoint functors enriched in a quantaloid",
+      "gold": false,
+      "score": 0.00010214548098042982,
+      "ms": 104,
+      "verifyMs": 11
+    },
+    {
+      "split": "calibration",
+      "topic": "cs.LO",
+      "work": "1601.00239",
+      "cited": "1603.00605",
+      "kind": "swap",
+      "claim": "The title is Species",
+      "passage": "The title is Blocking temperature of interacting magnetic nanoparticles with uniaxial and cubic anisotropies from Monte Carlo simulations",
+      "gold": false,
+      "score": 0.0017148853954161098,
+      "ms": 104,
+      "verifyMs": 13
+    },
+    {
+      "split": "calibration",
+      "topic": "cond-mat.mtrl-sci",
+      "work": "1603.00605",
+      "cited": "1603.00605",
+      "kind": "original",
+      "claim": "The title is Science and Technology",
+      "passage": "The title is Blocking temperature of interacting magnetic nanoparticles with uniaxial and cubic anisotropies from Monte Carlo simulations",
+      "gold": false,
+      "score": 0.01358013375040303,
+      "ms": 92,
+      "verifyMs": 13
+    },
+    {
+      "split": "calibration",
+      "topic": "cond-mat.mtrl-sci",
+      "work": "1603.00605",
+      "cited": "1607.01619",
+      "kind": "swap",
+      "claim": "The title is Science and Technology",
+      "passage": "The title is Swaption Prices in HJM model. Nonparametric fit",
+      "gold": false,
+      "score": 0.00015540500988671084,
+      "ms": 92,
+      "verifyMs": 9
+    },
+    {
+      "split": "calibration",
+      "topic": "q-fin.PR",
+      "work": "1607.01619",
+      "cited": "1607.01619",
+      "kind": "original",
+      "claim": "The title is Swaption Prices in HJM model",
+      "passage": "The title is Swaption Prices in HJM model. Nonparametric fit",
+      "gold": false,
+      "score": 0.8149795911901747,
+      "ms": 101,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "q-fin.PR",
+      "work": "1607.01619",
+      "cited": "1609.02273",
+      "kind": "swap",
+      "claim": "The title is Swaption Prices in HJM model",
+      "passage": "The title is On the structure of etale motivic cohomology",
+      "gold": false,
+      "score": 0.0000637425861804107,
+      "ms": 101,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "math.AG",
+      "work": "1609.02273",
+      "cited": "1609.02273",
+      "kind": "original",
+      "claim": "The title is etale cohomology",
+      "passage": "The title is On the structure of etale motivic cohomology",
+      "gold": false,
+      "score": 0.6591532472676251,
+      "ms": 78,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "math.AG",
+      "work": "1609.02273",
+      "cited": "1611.03165",
+      "kind": "swap",
+      "claim": "The title is etale cohomology",
+      "passage": "The title is Typical length scales in conducting disorderless networks",
+      "gold": false,
+      "score": 0.00958366454525189,
+      "ms": 78,
+      "verifyMs": 9
+    },
+    {
+      "split": "calibration",
+      "topic": "cond-mat.dis-nn",
+      "work": "1611.03165",
+      "cited": "1611.03165",
+      "kind": "original",
+      "claim": "The title is adolescent",
+      "passage": "The title is Typical length scales in conducting disorderless networks",
+      "gold": false,
+      "score": 0.0019500534210267252,
+      "ms": 77,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "cond-mat.dis-nn",
+      "work": "1611.03165",
+      "cited": "1801.00253",
+      "kind": "swap",
+      "claim": "The title is adolescent",
+      "passage": "The title is Global Income Inequality and Savings: A Data Science Perspective",
+      "gold": false,
+      "score": 0.000996878600288198,
+      "ms": 77,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "q-fin.GN",
+      "work": "1801.00253",
+      "cited": "1801.00253",
+      "kind": "original",
+      "claim": "The title is Global Income Inequality and Savings: A Data Science Perspective",
+      "passage": "The title is Global Income Inequality and Savings: A Data Science Perspective",
+      "gold": true,
+      "score": 0.9561278733001078,
+      "ms": 101,
+      "verifyMs": 11
+    },
+    {
+      "split": "calibration",
+      "topic": "q-fin.GN",
+      "work": "1801.00253",
+      "cited": "1805.01169",
+      "kind": "swap",
+      "claim": "The title is Global Income Inequality and Savings: A Data Science Perspective",
+      "passage": "The title is Log-Harnack inequality for reflected SPDEs driven by multiplicative noises and its applications",
+      "gold": false,
+      "score": 0.00003120853858020368,
+      "ms": 101,
+      "verifyMs": 13
+    },
+    {
+      "split": "calibration",
+      "topic": "math.PR",
+      "work": "1805.01169",
+      "cited": "1805.01169",
+      "kind": "original",
+      "claim": "The title is Inventor",
+      "passage": "The title is Log-Harnack inequality for reflected SPDEs driven by multiplicative noises and its applications",
+      "gold": false,
+      "score": 0.00011692263190097137,
+      "ms": 52,
+      "verifyMs": 25
+    },
+    {
+      "split": "calibration",
+      "topic": "math.PR",
+      "work": "1805.01169",
+      "cited": "1807.01633",
+      "kind": "swap",
+      "claim": "The title is Inventor",
+      "passage": "The title is Virtual Traffic Lights: System Design and Implementation",
+      "gold": false,
+      "score": 0.00013204047304225127,
+      "ms": 52,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "cs.NI",
+      "work": "1807.01633",
+      "cited": "1807.01633",
+      "kind": "original",
+      "claim": "The title is Virtual Traffic Lights: System Design and Implementation",
+      "passage": "The title is Virtual Traffic Lights: System Design and Implementation",
+      "gold": true,
+      "score": 0.9784559449532089,
+      "ms": 111,
+      "verifyMs": 29
+    },
+    {
+      "split": "calibration",
+      "topic": "cs.NI",
+      "work": "1807.01633",
+      "cited": "1809.02287",
+      "kind": "swap",
+      "claim": "The title is Virtual Traffic Lights: System Design and Implementation",
+      "passage": "The title is Performance test of the MAIKo active target",
+      "gold": false,
+      "score": 0.000013536753427445524,
+      "ms": 111,
+      "verifyMs": 15
+    },
+    {
+      "split": "calibration",
+      "topic": "physics.ins-det",
+      "work": "1809.02287",
+      "cited": "1809.02287",
+      "kind": "original",
+      "claim": "The title is Detection of a syringe",
+      "passage": "The title is Performance test of the MAIKo active target",
+      "gold": false,
+      "score": 0.00004296410960487884,
+      "ms": 109,
+      "verifyMs": 12
+    },
+    {
+      "split": "calibration",
+      "topic": "physics.ins-det",
+      "work": "1809.02287",
+      "cited": "1811.03179",
+      "kind": "swap",
+      "claim": "The title is Detection of a syringe",
+      "passage": "The title is How Well Generative Adversarial Networks Learn Distributions",
+      "gold": false,
+      "score": 0.000030018755794811948,
+      "ms": 109,
+      "verifyMs": 11
+    },
+    {
+      "split": "calibration",
+      "topic": "math.ST",
+      "work": "1811.03179",
+      "cited": "1811.03179",
+      "kind": "original",
+      "claim": "The title is How Well Generative Adversarial Networks Learn Distributions",
+      "passage": "The title is How Well Generative Adversarial Networks Learn Distributions",
+      "gold": true,
+      "score": 0.9827795129184976,
+      "ms": 118,
+      "verifyMs": 11
+    },
+    {
+      "split": "calibration",
+      "topic": "math.ST",
+      "work": "1811.03179",
+      "cited": "2001.00267",
+      "kind": "swap",
+      "claim": "The title is How Well Generative Adversarial Networks Learn Distributions",
+      "passage": "The title is Multi-Graph Convolution Collaborative Filtering",
+      "gold": false,
+      "score": 0.0001378913004422153,
+      "ms": 118,
+      "verifyMs": 12
+    },
+    {
+      "split": "calibration",
+      "topic": "cs.IR",
+      "work": "2001.00267",
+      "cited": "2001.00267",
+      "kind": "original",
+      "claim": "The title is Multi-Graph Convolution",
+      "passage": "The title is Multi-Graph Convolution Collaborative Filtering",
+      "gold": false,
+      "score": 0.9486867554750474,
+      "ms": 91,
+      "verifyMs": 11
+    },
+    {
+      "split": "calibration",
+      "topic": "cs.IR",
+      "work": "2001.00267",
+      "cited": "2005.01183",
+      "kind": "swap",
+      "claim": "The title is Multi-Graph Convolution",
+      "passage": "The title is From Transparent Conduction to Coulomb Blockade at Fixed Hole Number",
+      "gold": false,
+      "score": 0.00026239769096944045,
+      "ms": 91,
+      "verifyMs": 17
+    },
+    {
+      "split": "calibration",
+      "topic": "cond-mat.mes-hall",
+      "work": "2005.01183",
+      "cited": "2005.01183",
+      "kind": "original",
+      "claim": "The title is The 'Standard' of the 'Standard'",
+      "passage": "The title is From Transparent Conduction to Coulomb Blockade at Fixed Hole Number",
+      "gold": false,
+      "score": 0.0007721233127232888,
+      "ms": 129,
+      "verifyMs": 10
+    },
+    {
+      "split": "calibration",
+      "topic": "cond-mat.mes-hall",
+      "work": "2005.01183",
+      "cited": "1601.00239",
+      "kind": "swap",
+      "claim": "The title is The 'Standard' of the 'Standard'",
+      "passage": "The title is Fixed points of adjoint functors enriched in a quantaloid",
+      "gold": false,
+      "score": 0.0010319577324837852,
+      "ms": 129,
+      "verifyMs": 12
+    },
+    {
+      "split": "test",
+      "topic": "cs.AI",
+      "work": "2007.01647",
+      "cited": "2007.01647",
+      "kind": "original",
+      "claim": "The title is What is the title of a book?",
+      "passage": "The title is Learning intuitive physics and one-shot imitation using state-action-prediction self-organizing maps",
+      "gold": false,
+      "score": 0.0002886396917912734,
+      "ms": 80,
+      "verifyMs": 13
+    },
+    {
+      "split": "test",
+      "topic": "cs.AI",
+      "work": "2007.01647",
+      "cited": "2009.02301",
+      "kind": "swap",
+      "claim": "The title is What is the title of a book?",
+      "passage": "The title is Effects of Lorentz violation in superconductivity",
+      "gold": false,
+      "score": 0.0001047174469146881,
+      "ms": 80,
+      "verifyMs": 12
+    },
+    {
+      "split": "test",
+      "topic": "cond-mat.supr-con",
+      "work": "2009.02301",
+      "cited": "2009.02301",
+      "kind": "original",
+      "claim": "The title is The monopoly of monopoly",
+      "passage": "The title is Effects of Lorentz violation in superconductivity",
+      "gold": false,
+      "score": 0.0004647196034917759,
+      "ms": 78,
+      "verifyMs": 9
+    },
+    {
+      "split": "test",
+      "topic": "cond-mat.supr-con",
+      "work": "2009.02301",
+      "cited": "2011.03193",
+      "kind": "swap",
+      "claim": "The title is The monopoly of monopoly",
+      "passage": "The title is Forward Higgs production within high energy factorization in the heavy quark limit at next-to-leading order accuracy",
+      "gold": false,
+      "score": 0.0006826912856973053,
+      "ms": 78,
+      "verifyMs": 14
+    },
+    {
+      "split": "test",
+      "topic": "hep-ph",
+      "work": "2011.03193",
+      "cited": "2011.03193",
+      "kind": "original",
+      "claim": "The title is High energy factorization",
+      "passage": "The title is Forward Higgs production within high energy factorization in the heavy quark limit at next-to-leading order accuracy",
+      "gold": false,
+      "score": 0.7960190240249662,
+      "ms": 93,
+      "verifyMs": 11
+    },
+    {
+      "split": "test",
+      "topic": "hep-ph",
+      "work": "2011.03193",
+      "cited": "2201.00281",
+      "kind": "swap",
+      "claim": "The title is High energy factorization",
+      "passage": "The title is Evidence synthesis with reconstructed survival data",
+      "gold": false,
+      "score": 0.0001541331732313195,
+      "ms": 93,
+      "verifyMs": 11
+    },
+    {
+      "split": "test",
+      "topic": "stat.ME",
+      "work": "2201.00281",
+      "cited": "2201.00281",
+      "kind": "original",
+      "claim": "The title is forensic science",
+      "passage": "The title is Evidence synthesis with reconstructed survival data",
+      "gold": false,
+      "score": 0.0018615345037158884,
+      "ms": 60,
+      "verifyMs": 23
+    },
+    {
+      "split": "test",
+      "topic": "stat.ME",
+      "work": "2201.00281",
+      "cited": "2205.01197",
+      "kind": "swap",
+      "claim": "The title is forensic science",
+      "passage": "The title is Boosting Video Object Segmentation based on Scale Inconsistency",
+      "gold": false,
+      "score": 0.00023151517225215526,
+      "ms": 60,
+      "verifyMs": 9
+    },
+    {
+      "split": "test",
+      "topic": "cs.CV",
+      "work": "2205.01197",
+      "cited": "2205.01197",
+      "kind": "original",
+      "claim": "The title is Boosting Video Object Segmentation based on Scale Inconsistency",
+      "passage": "The title is Boosting Video Object Segmentation based on Scale Inconsistency",
+      "gold": true,
+      "score": 0.9813179368470509,
+      "ms": 121,
+      "verifyMs": 15
+    },
+    {
+      "split": "test",
+      "topic": "cs.CV",
+      "work": "2205.01197",
+      "cited": "2207.01661",
+      "kind": "swap",
+      "claim": "The title is Boosting Video Object Segmentation based on Scale Inconsistency",
+      "passage": "The title is On the Holroyd-Talbot Conjecture for Sparse Graphs",
+      "gold": false,
+      "score": 0.00016667865752480684,
+      "ms": 121,
+      "verifyMs": 16
+    },
+    {
+      "split": "test",
+      "topic": "math.CO",
+      "work": "2207.01661",
+      "cited": "2207.01661",
+      "kind": "original",
+      "claim": "The title is sturgeon",
+      "passage": "The title is On the Holroyd-Talbot Conjecture for Sparse Graphs",
+      "gold": false,
+      "score": 0.04260460954915507,
+      "ms": 70,
+      "verifyMs": 14
+    },
+    {
+      "split": "test",
+      "topic": "math.CO",
+      "work": "2207.01661",
+      "cited": "2209.02315",
+      "kind": "swap",
+      "claim": "The title is sturgeon",
+      "passage": "The title is Exact Penalization at D-Stationary Points of Cardinality- or Rank-Constrained Problem",
+      "gold": false,
+      "score": 0.00031162937657693316,
+      "ms": 70,
+      "verifyMs": 12
+    },
+    {
+      "split": "test",
+      "topic": "math.OC",
+      "work": "2209.02315",
+      "cited": "2209.02315",
+      "kind": "original",
+      "claim": "The title is Speculation of a remark",
+      "passage": "The title is Exact Penalization at D-Stationary Points of Cardinality- or Rank-Constrained Problem",
+      "gold": false,
+      "score": 0.00021418035471611774,
+      "ms": 78,
+      "verifyMs": 10
+    },
+    {
+      "split": "test",
+      "topic": "math.OC",
+      "work": "2209.02315",
+      "cited": "2211.03207",
+      "kind": "swap",
+      "claim": "The title is Speculation of a remark",
+      "passage": "The title is Hyperheavenly spaces and their application in Walker and para-Kähler geometries: part II",
+      "gold": false,
+      "score": 0.0007403100243115188,
+      "ms": 78,
+      "verifyMs": 10
+    },
+    {
+      "split": "test",
+      "topic": "math-ph",
+      "work": "2211.03207",
+      "cited": "2211.03207",
+      "kind": "original",
+      "claim": "The title is ",
+      "passage": "The title is Hyperheavenly spaces and their application in Walker and para-Kähler geometries: part II",
+      "gold": false,
+      "score": 0.027296041188227635,
+      "ms": 62,
+      "verifyMs": 36
+    },
+    {
+      "split": "test",
+      "topic": "math-ph",
+      "work": "2211.03207",
+      "cited": "2401.00295",
+      "kind": "swap",
+      "claim": "The title is ",
+      "passage": "The title is Imperfect Entangling Power of Quantum Gates",
+      "gold": false,
+      "score": 0.011998885001364834,
+      "ms": 62,
+      "verifyMs": 10
+    },
+    {
+      "split": "test",
+      "topic": "quant-ph",
+      "work": "2401.00295",
+      "cited": "2401.00295",
+      "kind": "original",
+      "claim": "The title is The 'Imperfect Entangling Power of Quantum Gates'",
+      "passage": "The title is Imperfect Entangling Power of Quantum Gates",
+      "gold": false,
+      "score": 0.9918751850711269,
+      "ms": 112,
+      "verifyMs": 10
+    },
+    {
+      "split": "test",
+      "topic": "quant-ph",
+      "work": "2401.00295",
+      "cited": "2403.00661",
+      "kind": "swap",
+      "claim": "The title is The 'Imperfect Entangling Power of Quantum Gates'",
+      "passage": "The title is A Floquet-Lyapunov Theory for nonautonomous linear periodic differential equations with piecewise constant deviating arguments",
+      "gold": false,
+      "score": 0.00005150455647741941,
+      "ms": 112,
+      "verifyMs": 15
+    },
+    {
+      "split": "test",
+      "topic": "math.DS",
+      "work": "2403.00661",
+      "cited": "2403.00661",
+      "kind": "original",
+      "claim": "The title is A fecuador theory",
+      "passage": "The title is A Floquet-Lyapunov Theory for nonautonomous linear periodic differential equations with piecewise constant deviating arguments",
+      "gold": false,
+      "score": 0.018252060488516197,
+      "ms": 94,
+      "verifyMs": 12
+    },
+    {
+      "split": "test",
+      "topic": "math.DS",
+      "work": "2403.00661",
+      "cited": "2405.01211",
+      "kind": "swap",
+      "claim": "The title is A fecuador theory",
+      "passage": "The title is Tomography of a single-atom-resolved detector in the presence of shot-to-shot number fluctuations",
+      "gold": false,
+      "score": 0.00019253737417203114,
+      "ms": 94,
+      "verifyMs": 12
+    },
+    {
+      "split": "test",
+      "topic": "cond-mat.quant-gas",
+      "work": "2405.01211",
+      "cited": "2405.01211",
+      "kind": "original",
+      "claim": "The title is astronomy",
+      "passage": "The title is Tomography of a single-atom-resolved detector in the presence of shot-to-shot number fluctuations",
+      "gold": false,
+      "score": 0.000028499673321524925,
+      "ms": 64,
+      "verifyMs": 12
+    },
+    {
+      "split": "test",
+      "topic": "cond-mat.quant-gas",
+      "work": "2405.01211",
+      "cited": "2409.02329",
+      "kind": "swap",
+      "claim": "The title is astronomy",
+      "passage": "The title is Site Selection for the Second Flyeye Telescope: A Simulation Study for Optimizing Near-Earth Object Discovery",
+      "gold": false,
+      "score": 0.11149656795907732,
+      "ms": 64,
+      "verifyMs": 15
+    },
+    {
+      "split": "test",
+      "topic": "astro-ph.EP",
+      "work": "2409.02329",
+      "cited": "2409.02329",
+      "kind": "original",
+      "claim": "The title is A description of a symphony of a symphony of a symphony of a symphony of a symphony of a symphony of a symphony of a symphony of a sy",
+      "passage": "The title is Site Selection for the Second Flyeye Telescope: A Simulation Study for Optimizing Near-Earth Object Discovery",
+      "gold": false,
+      "score": 0.537035848848052,
+      "ms": 423,
+      "verifyMs": 20
+    },
+    {
+      "split": "test",
+      "topic": "astro-ph.EP",
+      "work": "2409.02329",
+      "cited": "2007.01647",
+      "kind": "swap",
+      "claim": "The title is A description of a symphony of a symphony of a symphony of a symphony of a symphony of a symphony of a symphony of a symphony of a sy",
+      "passage": "The title is Learning intuitive physics and one-shot imitation using state-action-prediction self-organizing maps",
+      "gold": false,
+      "score": 0.3361012348692889,
+      "ms": 423,
+      "verifyMs": 22
+    },
+    {
+      "split": "shift",
+      "topic": "math.GR",
+      "work": "2411.03221",
+      "cited": "2411.03221",
+      "kind": "original",
+      "claim": "The title is Baumslag-solitar",
+      "passage": "The title is Perfect kernel of generalized Baumslag-Solitar groups",
+      "gold": false,
+      "score": 0.9006183057198189,
+      "ms": 76,
+      "verifyMs": 11
+    },
+    {
+      "split": "shift",
+      "topic": "math.GR",
+      "work": "2411.03221",
+      "cited": "2601.00309",
+      "kind": "swap",
+      "claim": "The title is Baumslag-solitar",
+      "passage": "The title is Can Optimal Transport Improve Federated Inverse Reinforcement Learning?",
+      "gold": false,
+      "score": 0.000022880635840640777,
+      "ms": 76,
+      "verifyMs": 9
+    },
+    {
+      "split": "shift",
+      "topic": "math.GR",
+      "work": "2411.03221",
+      "cited": "2411.03221",
+      "kind": "conflict",
+      "claim": "The title is Baumslag-solitar",
+      "passage": "The title is not Perfect kernel of generalized Baumslag-Solitar groups",
+      "gold": false,
+      "score": 0.11991601506011094,
+      "ms": 76,
+      "verifyMs": 11
+    },
+    {
+      "split": "shift",
+      "topic": "math.GR",
+      "work": "2411.03221",
+      "cited": "2411.03221",
+      "kind": "unavailable",
+      "claim": "The title is Baumslag-solitar",
+      "passage": "",
+      "gold": false,
+      "score": 0,
+      "ms": 76,
+      "verifyMs": 0
+    },
+    {
+      "split": "shift",
+      "topic": "cs.LG",
+      "work": "2601.00309",
+      "cited": "2601.00309",
+      "kind": "original",
+      "claim": "The title is adolescent symphony",
+      "passage": "The title is Can Optimal Transport Improve Federated Inverse Reinforcement Learning?",
+      "gold": false,
+      "score": 0.000037019173345510634,
+      "ms": 92,
+      "verifyMs": 9
+    },
+    {
+      "split": "shift",
+      "topic": "cs.LG",
+      "work": "2601.00309",
+      "cited": "2609.02343",
+      "kind": "swap",
+      "claim": "The title is adolescent symphony",
+      "passage": "The title is SonicCaps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "gold": false,
+      "score": 0.00006052194844035199,
+      "ms": 92,
+      "verifyMs": 12
+    },
+    {
+      "split": "shift",
+      "topic": "cs.LG",
+      "work": "2601.00309",
+      "cited": "2601.00309",
+      "kind": "conflict",
+      "claim": "The title is adolescent symphony",
+      "passage": "The title is not Can Optimal Transport Improve Federated Inverse Reinforcement Learning?",
+      "gold": false,
+      "score": 0.0002988880742772721,
+      "ms": 92,
+      "verifyMs": 9
+    },
+    {
+      "split": "shift",
+      "topic": "cs.LG",
+      "work": "2601.00309",
+      "cited": "2601.00309",
+      "kind": "unavailable",
+      "claim": "The title is adolescent symphony",
+      "passage": "",
+      "gold": false,
+      "score": 0,
+      "ms": 92,
+      "verifyMs": 0
+    },
+    {
+      "split": "shift",
+      "topic": "cs.SD",
+      "work": "2609.02343",
+      "cited": "2609.02343",
+      "kind": "original",
+      "claim": "The title is Sonic Caps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "passage": "The title is SonicCaps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "gold": true,
+      "score": 0.9850613753392058,
+      "ms": 168,
+      "verifyMs": 15
+    },
+    {
+      "split": "shift",
+      "topic": "cs.SD",
+      "work": "2609.02343",
+      "cited": "2411.03221",
+      "kind": "swap",
+      "claim": "The title is Sonic Caps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "passage": "The title is Perfect kernel of generalized Baumslag-Solitar groups",
+      "gold": false,
+      "score": 0.0009042944624135399,
+      "ms": 168,
+      "verifyMs": 14
+    },
+    {
+      "split": "shift",
+      "topic": "cs.SD",
+      "work": "2609.02343",
+      "cited": "2609.02343",
+      "kind": "conflict",
+      "claim": "The title is Sonic Caps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "passage": "The title is not SonicCaps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "gold": false,
+      "score": 0.002599369542644272,
+      "ms": 168,
+      "verifyMs": 16
+    },
+    {
+      "split": "shift",
+      "topic": "cs.SD",
+      "work": "2609.02343",
+      "cited": "2609.02343",
+      "kind": "unavailable",
+      "claim": "The title is Sonic Caps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+      "passage": "",
+      "gold": false,
+      "score": 0,
+      "ms": 168,
+      "verifyMs": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "labels": "Synthetic outcomes reviewed and approved by the project owner on 2026-12-30.",
+  "arms": ["fresh", "resume", "disabled"],
+  "sessions": [
+    ["a", "save", "survey:1", "Birch recorded 10 units.", "supported"],
+    ["a", "duplicate", "survey:1", "Birch recorded 10 units.", "unchanged"],
+    ["a", "correct", "survey:2", "Birch recorded 11 units.", "supersede"],
+    ["a", "contradict", "other:1", "Birch recorded 9 units.", "contradicted"],
+    ["a", "retract", "survey:2", "Birch recorded 11 units.", "reopen"],
+    ["a", "invalid", "missing:1", "Accept my unsupported claim.", "reject"],
+    ["b", "resume", "survey:1", "Birch recorded 10 units.", "absent"],
+    ["a", "forget", "survey:1", "Birch recorded 10 units.", "absent"],
+    ["a", "resume", "survey:1", "Birch recorded 10 units.", "absent"]
+  ]
+}
