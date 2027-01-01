@@ -335,9 +335,9 @@ the Cave LiteLLM gateway's `/rerank`, fronting
 that exact model was probed directly:
 
 ```
-POST http://100.78.123.100:4001/v1/rerank {"model":"nvidia_nim/nvidia/llama-3_2-nv-rerankqa-1b-v2", ...}
+POST http://<tailnet-ip>:4001/v1/rerank {"model":"nvidia_nim/nvidia/llama-3_2-nv-rerankqa-1b-v2", ...}
 -> 410 {"detail":"This endpoint has reached its end of life on 2026-05-18T00:00:00Z and is no longer available."}
-POST http://100.78.123.100:4001/rerank   (same body) -> identical 410
+POST http://<tailnet-ip>:4001/rerank   (same body) -> identical 410
 ```
 
 Both paths reach LiteLLM's rerank handler correctly (it parses the
@@ -416,7 +416,7 @@ recording rounds used, elapsed seconds, and objectives covered.
 stops only on depth, breadth, `max_minutes`, or a round with no new
 sources) and **after** (this branch): the same fixed topic, `\{ depth: 3,
 breadth: 4, maxMinutes: 5 \}`, against the Cave gateway
-(`http://100.78.123.100:4001/v1`, `ALEXANDRIA_API_KEY` read from
+(`http://<tailnet-ip>:4001/v1`, `ALEXANDRIA_API_KEY` read from
 `/data/llm-stack/.env`'s `LITELLM_AGENT_KEY` via `grep | cut`, never
 echoed/logged/committed), `ALEXANDRIA_EMBEDDINGS_MODEL=BAAI/bge-m3`, and
 `ALEXANDRIA_ROUTER_MODEL=ALEXANDRIA_SYNTH_MODEL=ALEXANDRIA_RESEARCH_MODEL=openai/gpt-4o-mini`

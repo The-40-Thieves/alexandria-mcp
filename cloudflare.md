@@ -87,7 +87,7 @@ the header is only added when it (or a per-role override) is configured.
 
 **Legacy endpoint** (`gateway.ai.cloudflare.com`, still supported, the one
 already documented in the README's ["Pointing roles at a
-gateway"](https://github.com/The-40-Thieves/alexandria-mcp/blob/f0e22c83bad4d84c85905b2de8b9a8f201fafec0/README.md#pointing-roles-at-a-gateway-instead-of-openai-directly)
+gateway"](https://github.com/The-40-Thieves/alexandria-mcp/blob/1a654af9ab1e852e50cd2e127846afb949a28869/README.md#pointing-roles-at-a-gateway-instead-of-openai-directly)
 section): the gateway ID lives in the URL path itself, so it needs no
 extra header and is the simpler choice for a single named gateway:
 

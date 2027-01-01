@@ -186,14 +186,14 @@ variable name.
 
 **Gateway host gotcha (did not reproduce, final wave)**: an earlier run of
 this eval saw every embed call against the gateway's literal IP
-(`http://100.78.123.100:4001/v1`, as CLAUDE.md documents it) hang past its
+(`http://<tailnet-ip>:4001/v1`, as CLAUDE.md documents it) hang past its
 15s headers timeout through `installDispatcher()`'s globally-installed
 dispatcher (`src/utils/dispatcher.ts`), and switching to the box's
 Tailscale MagicDNS name for the same host
-(`http://cave.tail3f4c45.ts.net:4001/v1`) avoided it. That was read at the
+(`http://cave.<tailnet>.ts.net:4001/v1`) avoided it. That was read at the
 time as undici's DNS interceptor mishandling an IP literal. The final-wave
 review ran the exact production dispatcher shape against
-`http://100.78.123.100:4001` and 18 other literal-IP hosts over GET, POST,
+`http://<tailnet-ip>:4001` and 18 other literal-IP hosts over GET, POST,
 and SSE: all 200, 5-87ms, no hang. The original cause was never isolated;
 the MagicDNS name was a workaround that happened to sidestep whatever the
 real cause was (network path, gateway-side, or transient), not a fix for
@@ -333,9 +333,9 @@ asked for two alternate phrasings of the query, stage 1
 (`candidates()`) reruns for each, and the three shortlists (original plus
 two alternates) are unioned by catalog entry name before stage 2 sees
 them. Two runs against the same golden set, same gateway/models as the
-Task 6/8 rows above (`http://cave.tail3f4c45.ts.net:4001/v1` - the
+Task 6/8 rows above (`http://cave.<tailnet>.ts.net:4001/v1` - the
 Tailscale MagicDNS name for the same host CLAUDE.md documents as
-`100.78.123.100`, since the literal-IP form hung on the embed call this
+`<tailnet-ip>`, since the literal-IP form hung on the embed call this
 run, reproducing the "Gateway host gotcha" noted above; `ALEXANDRIA_API_KEY`
 read from `/data/llm-stack/.env`'s `LITELLM_AGENT_KEY` via `grep | cut`,
 never echoed/logged/committed; `ALEXANDRIA_EMBEDDINGS_MODEL=BAAI/bge-m3`,
