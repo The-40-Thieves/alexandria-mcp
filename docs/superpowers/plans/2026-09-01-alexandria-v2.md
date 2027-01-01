@@ -536,7 +536,7 @@ export async function fetchAsText(url: string): Promise<FetchedPage>;
 ```
 Sources: `searxng` (`GET {SEARXNG_URL}/search?q={q}&format=json&categories=general` -> `results[]` url/title/content/publishedDate; hidden without `SEARXNG_URL`; cluster `web`, freshness `realtime`; read = fetchAsText), `jinasearch` (`GET https://s.jina.ai/{q}` with `Accept: application/json`, `X-Respond-With: no-content`; hidden without `JINA_API_KEY` to respect the 20 RPM anonymous cap), `tavily` (`POST https://api.tavily.com/search` `{ query, max_results, include_raw_content: false }` bearer `TAVILY_API_KEY`; hidden without), `webfetch` (search() returns `[]`; read(url) = fetchAsText; lets `library_read(source='webfetch', id=url)` read any page). All web sources `supportsIngest: true`.
 
-Gate: unit tests for tier selection with a fixture server; live: `webfetch` read of `https://www.rfc-editor.org/rfc/rfc9110.html` returns > 5,000 chars via defuddle; SearXNG search from Cave returns results when `SEARXNG_URL=http://100.78.123.100:8888`. Commit `feat(web): fetch tier (defuddle, jina, crawl4ai) and searxng/jina/tavily/webfetch sources`.
+Gate: unit tests for tier selection with a fixture server; live: `webfetch` read of `https://www.rfc-editor.org/rfc/rfc9110.html` returns > 5,000 chars via defuddle; SearXNG search from Cave returns results when `SEARXNG_URL=http://<tailnet-ip>:8888`. Commit `feat(web): fetch tier (defuddle, jina, crawl4ai) and searxng/jina/tavily/webfetch sources`.
 
 ---
 
@@ -553,7 +553,7 @@ export async function chatJSON<T>(role: Role, system: string, user: string, sche
 export async function chatText(role: Role, system: string, user: string): Promise<string>;
 export async function embed(texts: string[]): Promise<number[][]>;  // embeddings role; dimension read from the first response and cached
 ```
-Rewire `src/tools/libraryAsk.ts` and `src/pipeline/providers/openai.ts` to use it (no behavior change with only `OPENAI_API_KEY` set). Document in README how to point roles at LiteLLM (`ALEXANDRIA_BASE_URL=http://100.78.123.100:4001/v1`) or Cloudflare AI Gateway. Tests: config resolution precedence; `chatJSON` retry on invalid JSON using a fake OpenAI-compatible server. Commit `feat(providers): per-role OpenAI-compatible provider table with fallback (THE-318)`.
+Rewire `src/tools/libraryAsk.ts` and `src/pipeline/providers/openai.ts` to use it (no behavior change with only `OPENAI_API_KEY` set). Document in README how to point roles at LiteLLM (`ALEXANDRIA_BASE_URL=http://<tailnet-ip>:4001/v1`) or Cloudflare AI Gateway. Tests: config resolution precedence; `chatJSON` retry on invalid JSON using a fake OpenAI-compatible server. Commit `feat(providers): per-role OpenAI-compatible provider table with fallback (THE-318)`.
 
 ---
 

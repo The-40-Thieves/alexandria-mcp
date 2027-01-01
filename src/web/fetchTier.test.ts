@@ -304,20 +304,20 @@ test('assertFetchableUrl', async (t) => {
       // any port and any scheme. These hosts are tailnet/private addresses:
       // as fetch TARGETS they must be rejected like any other private
       // address, including at the service's own port.
-      process.env.CRAWL4AI_URL = 'http://100.78.123.100:11235';
+      process.env.CRAWL4AI_URL = 'http://100.64.0.10:11235';
       process.env.SEARXNG_URL = 'http://192.168.1.50:8888';
       await assert.rejects(
-        () => assertFetchableUrl('http://100.78.123.100:22/'),
+        () => assertFetchableUrl('http://100.64.0.10:22/'),
         /private-network/,
         'another port on the crawl4ai host',
       );
       await assert.rejects(
-        () => assertFetchableUrl('https://100.78.123.100:11235/health'),
+        () => assertFetchableUrl('https://100.64.0.10:11235/health'),
         /private-network/,
         'another scheme on the crawl4ai origin',
       );
       await assert.rejects(
-        () => assertFetchableUrl('http://100.78.123.100:11235/health'),
+        () => assertFetchableUrl('http://100.64.0.10:11235/health'),
         /private-network/,
         'even the exact service origin, as a caller-supplied target',
       );
@@ -332,18 +332,18 @@ test('assertFetchableUrl', async (t) => {
   );
 
   await t.test('assertConfiguredServiceUrl matches the whole origin, not the host', () => {
-    process.env.CRAWL4AI_URL = 'http://100.78.123.100:11235';
+    process.env.CRAWL4AI_URL = 'http://100.64.0.10:11235';
     process.env.SEARXNG_URL = 'http://192.168.1.50:8888';
     // The server's own outbound calls to the configured endpoints pass.
-    assert.doesNotThrow(() => assertConfiguredServiceUrl('http://100.78.123.100:11235/crawl'));
+    assert.doesNotThrow(() => assertConfiguredServiceUrl('http://100.64.0.10:11235/crawl'));
     assert.doesNotThrow(() => assertConfiguredServiceUrl('http://192.168.1.50:8888/search'));
     // A different port, scheme, or host on the same box does not.
     assert.throws(
-      () => assertConfiguredServiceUrl('http://100.78.123.100:22/'),
+      () => assertConfiguredServiceUrl('http://100.64.0.10:22/'),
       /outside the configured origins/,
     );
     assert.throws(
-      () => assertConfiguredServiceUrl('https://100.78.123.100:11235/crawl'),
+      () => assertConfiguredServiceUrl('https://100.64.0.10:11235/crawl'),
       /outside the configured origins/,
     );
     assert.throws(
