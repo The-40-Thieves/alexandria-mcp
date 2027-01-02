@@ -10,7 +10,7 @@
 import type { LibraryResult, ReadResult } from '../types.ts';
 import { fetchJSON } from '../utils/http.ts';
 import { extractSource } from '../web/extract.ts';
-import { HTML_LIMITS } from '../web/htmlLimits.ts';
+import { EXTRACTION_LIMITS } from '../web/htmlLimits.ts';
 import { register, truncateText } from './registry.ts';
 
 const URL =
@@ -31,7 +31,11 @@ let cache: { fetchedAt: number; sections: WikicurrentSection[] } | undefined;
 async function loadSections(): Promise<WikicurrentSection[]> {
   const now = Date.now();
   if (cache && now - cache.fetchedAt < CACHE_TTL_MS) return cache.sections;
-  const data = await fetchJSON<ParseResponse>(URL, { maxBytes: HTML_LIMITS.bytes }, TIMEOUT_MS);
+  const data = await fetchJSON<ParseResponse>(
+    URL,
+    { maxBytes: EXTRACTION_LIMITS.bytes },
+    TIMEOUT_MS,
+  );
   const sections = await extractSource(data.parse?.text ?? '', { op: 'news' });
   cache = { fetchedAt: now, sections };
   return sections;

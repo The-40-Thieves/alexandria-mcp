@@ -1,7 +1,6 @@
 import type { LibraryResult } from '../types.ts';
-import { fetchJSON, fetchText } from '../utils/http.ts';
-import { extractSource } from '../web/extract.ts';
-import { HTML_LIMITS } from '../web/htmlLimits.ts';
+import { fetchJSON } from '../utils/http.ts';
+import { fetchSourceHtml } from '../web/fetchSourceHtml.ts';
 import { register, truncateText } from './registry.ts';
 
 const BASE = 'https://www.marxists.org';
@@ -153,8 +152,7 @@ export async function marxistsRead(id: string): Promise<{
     throw new Error(`Invalid URL: ${url}`);
   }
 
-  const html = await fetchText(url, { maxBytes: HTML_LIMITS.bytes });
-  const text = await extractSource(html, { op: 'marxists' });
+  const text = await fetchSourceHtml(url, { op: 'marxists' });
 
   return { text, title: entry?.title ?? url, authors: entry?.authors ?? [] };
 }

@@ -1,7 +1,5 @@
 import type { LibraryResult } from '../types.ts';
-import { fetchText } from '../utils/http.ts';
-import { extractSource } from '../web/extract.ts';
-import { HTML_LIMITS } from '../web/htmlLimits.ts';
+import { fetchSourceHtml } from '../web/fetchSourceHtml.ts';
 
 import { register, truncateText } from './registry.ts';
 
@@ -53,8 +51,7 @@ export async function runbergRead(id: string) {
     throw new Error(
       `Unknown Project Runeberg scene "${id}". Search for Peer Gynt to select a scene.`,
     );
-  const html = await fetchText(entry.url, { maxBytes: HTML_LIMITS.bytes });
-  const { title, heading, text } = await extractSource(html, { op: 'runeberg' });
+  const { title, heading, text } = await fetchSourceHtml(entry.url, { op: 'runeberg' });
   if (
     !title?.includes('Peer Gynt') ||
     heading !== `Akt ${entry.act} Scene ${entry.scene}` ||

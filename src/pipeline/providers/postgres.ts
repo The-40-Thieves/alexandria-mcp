@@ -13,7 +13,7 @@ function field(value: string) {
 
 function requireSafeEnvironment() {
   // pg consults these at Client construction even for an explicit config object.
-  if (process.env.PGOPTIONS || process.env.PGREPLICATION)
+  if ([process.env.PGOPTIONS, process.env.PGREPLICATION].some(Boolean))
     throw Error('Unsupported PostgreSQL startup environment');
 }
 
@@ -55,8 +55,12 @@ export function postgresOptions(connection: string) {
       throw Error();
     const host = field(url.hostname).toLowerCase();
     const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
-    const user = field(decodeURIComponent(url.username) || process.env.PGUSER || '');
-    const password = field(decodeURIComponent(url.password) || process.env.PGPASSWORD || '');
+    const user = field(
+      url.username ? decodeURIComponent(url.username) : (process.env.PGUSER ?? ''),
+    );
+    const password = field(
+      url.password ? decodeURIComponent(url.password) : (process.env.PGPASSWORD ?? ''),
+    );
     const database = field(decodeURIComponent(url.pathname.slice(1)));
     if (!local && (!user || !password)) throw Error();
     return {

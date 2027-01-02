@@ -3,7 +3,7 @@
 // Reject HTML work when isolation is unavailable.
 import { Worker } from 'node:worker_threads';
 import type { ExtractedHtml, ExtractJobMessage, ExtractJobResult } from './extractWorker.ts';
-import { checkHtmlBytes, HTML_LIMITS } from './htmlLimits.ts';
+import { checkHtmlBytes, EXTRACTION_LIMITS } from './htmlLimits.ts';
 import type { ExtractedPdf } from './pdf.ts';
 import type { SourceOutputs, SourceRequest } from './sourceHtml.ts';
 
@@ -84,7 +84,7 @@ function getWorker(pool: Pool): Worker {
   const w = new Worker(workerScriptUrl(), {
     workerData: { alexandriaExtraction: true },
     ...(pool === 'html'
-      ? { resourceLimits: { maxOldGenerationSizeMb: HTML_LIMITS.oldSpaceMb } }
+      ? { resourceLimits: { maxOldGenerationSizeMb: EXTRACTION_LIMITS.oldSpaceMb } }
       : {}),
   });
   w.unref();
@@ -116,7 +116,7 @@ function runOnWorker(
   transfer: readonly ArrayBuffer[] = [],
 ): Promise<ExtractJobResult> {
   const w = getWorker(pool);
-  const timeout = pool === 'pdf' ? PDF_TIMEOUT_MS : HTML_LIMITS.timeoutMs;
+  const timeout = pool === 'pdf' ? PDF_TIMEOUT_MS : EXTRACTION_LIMITS.timeoutMs;
   const id = nextJobId++;
   w.ref();
   return new Promise((resolve, reject) => {
