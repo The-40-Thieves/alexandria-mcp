@@ -1,18 +1,24 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { stance } from '../src/tools/citationAnalysis.ts';
 import { graphPool, selectEvidence, traceAnswer } from '../src/tools/researchEvidence.ts';
 import type { CitationGrade } from '../src/utils/citationGrade.ts';
 
 const confirm = process.argv.includes('--confirm');
 type Fact = { topic: string; measure: string; value: number; positive: boolean };
+function validReferences(body: string) {
+  if (!confirm) return /^\d+$/.test(body);
+  // Check group separators separately from the numbers inside each bracket.
+  return body
+    .split(/\],?\s*\[/)
+    .every(
+      (group) =>
+        group === group.trim() && group.split(',').every((id) => /^\d{1,2}$/.test(id.trim())),
+    );
+}
 function score(raw: string, query: Pick<Fact, 'topic' | 'measure'>, truth: number, ledger: Fact[]) {
-  const m = (
-    confirm
-      ? /^(\d+)\s*((?:\[\d{1,2}(?:\s*,\s*\d{1,2})*\](?:,?\s*(?=\[))?)+)\.?$/
-      : /^(\d+)\s*\[(\d+)\]\.?$/
-  ).exec(raw.trim());
-  if (!m)
+  const m = /^(\d+)\s*\[(.*)\]\.?$/s.exec(raw.trim());
+  if (!m || !validReferences(m[2]))
     return {
       valid: false,
       correct: false,
@@ -20,7 +26,9 @@ function score(raw: string, query: Pick<Fact, 'topic' | 'measure'>, truth: numbe
       abstain: /unknown|not found/i.test(raw),
     };
   const v = Number(m[1]);
-  const cited = (m[2].match(/\d+/g) ?? []).map((n) => ledger[Number(n) - 1]);
+  const cited = (m[2].match(/\d+/g) ?? []).map((n) =>
+    Number(n) > 0 ? ledger.at(Number(n) - 1) : undefined,
+  );
   return {
     valid: true,
     correct: v === truth,
@@ -47,6 +55,9 @@ function controls(start: number) {
       assert.ok(test(n + ' [1] [2]', [f, f]));
       assert.ok(!test(n + ' [1,2]', [f, { ...f, positive: false }]));
       assert.ok(!test(n + ' [1,2]', [f]));
+      assert.ok(test(n + ' [1], [2]', [f, f]));
+      for (const suffix of ['[0]', '[1,]', '[1,,2]', '[1] [2', '[ 1]', '[1 ]', '[001]'])
+        assert.ok(!test(n + ' ' + suffix, [f, f]));
     }
     assert.ok(!test(reply, [{ ...f, topic: 'other' }]));
     assert.ok(!test(reply, [{ ...f, positive: false }]));
@@ -79,7 +90,7 @@ for (let i = -32; i < 224; i++) {
   const truth = (confirm ? 1100 : 100) + ((j * 137 + 89) % 809),
     wrong = truth + 11;
   const fact = { topic, measure, value: truth, positive: true };
-  function make(id: number, text: string, entry: Fact, weak = false) {
+  const make = (id: number, text: string, entry: Fact, weak = false) => {
     const item = {
       source: 'crossref',
       id: '10.1234/trial-' + j + '-' + id,
@@ -92,7 +103,7 @@ for (let i = -32; i < 224; i++) {
       ? { tier: 'C', signals: { sourceTier: 4, fullTextVerified: true } }
       : { tier: 'A', signals: { sourceTier: 1, fullTextVerified: true } };
     return { item, text, entry, grade };
-  }
+  };
   const main = make(
     1,
     [
@@ -126,14 +137,14 @@ for (let i = -32; i < 224; i++) {
   const byId = [main, link, other, extra];
   const direct = (j % 3 === 0 ? [other, main, extra] : [main, other, extra]).map((d) => d.item);
   const start = performance.now();
-  const graph = await graphPool(direct, 3, async ({ id, source, direction }) => {
-    if (j % 8 === 7) throw Error('offline');
+  const graph = await graphPool(direct, 3, ({ id, source, direction }) => {
+    if (j % 8 === 7) return Promise.reject(Error('offline'));
     const edge = direction === (j % 4 < 2 ? 'references' : 'citations');
-    return {
+    return Promise.resolve({
       seed: { id, source },
       direction,
       results: !edge ? [] : j % 2 === 0 ? [link.item, link.item] : j % 8 === 1 ? [other.item] : [],
-    };
+    });
   });
   const hopMs = performance.now() - start;
   const findDoc = (r: { id: string }) => {
@@ -189,6 +200,24 @@ for (let i = -32; i < 224; i++) {
       hopMs: mode === 'direct' ? 0 : hopMs,
     });
   }
+}
+if (process.argv.includes('--replay')) {
+  const raw = confirm
+    ? readFileSync('eval/fixtures/grounded-confirm.json', 'utf8')
+    : readFileSync('eval/fixtures/grounded-v2.json', 'utf8');
+  const { rows } = JSON.parse(raw);
+  assert.equal(rows.length, cases.length);
+  for (const [index, trial] of cases.entries()) {
+    const { i, mode, truth, answer, valid, correct, supported, abstain } = rows.at(index);
+    assert.deepEqual([i, mode, truth], [trial.i, trial.mode, trial.truth]);
+    assert.deepEqual(
+      score(answer, trial.fact, truth, trial.ledger),
+      { valid, correct, supported, abstain },
+      mode + ' case ' + i,
+    );
+  }
+  console.log('Matched frozen verdicts', cases.length);
+  process.exit(0);
 }
 const port = Number(process.env.LOCAL_EVAL_PORT);
 assert.ok(Number.isInteger(port) && port > 0 && port < 65536);

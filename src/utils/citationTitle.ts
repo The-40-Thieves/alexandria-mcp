@@ -9,12 +9,18 @@ const quoted = /^(?:“[^”\n]+”|"[^"\n]+")/u;
 // Parse one marker at a time. Requiring a marker after a quoted title avoids
 // treating an ordinary sentence ending in a quotation as bibliographic proof.
 function markerEnd(text: string, start: number) {
-  const marker = /\[\d{1,3}(?:\s*,\s*\d{1,3})*\]\s*/uy;
+  const first = /\[\d{1,3}/uy;
+  const next = /\s*,\s*\d{1,3}/uy;
   let end = start;
   while (text.charAt(end) === '[') {
-    marker.lastIndex = end;
-    if (!marker.test(text)) break;
-    end = marker.lastIndex;
+    first.lastIndex = end;
+    if (!first.test(text)) break;
+    let cursor = first.lastIndex;
+    next.lastIndex = cursor;
+    while (next.test(text)) cursor = next.lastIndex;
+    if (text.charAt(cursor) !== ']') break;
+    end = cursor + 1;
+    while (/\s/u.test(text.charAt(end))) end++;
   }
   return end;
 }

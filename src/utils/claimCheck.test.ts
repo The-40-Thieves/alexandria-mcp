@@ -18,6 +18,8 @@ void test('quoted titles keep embedded punctuation and grouped citations', () =>
   assert.equal(endsWithMarkers(' [1, 2] [3].'), true);
   assert.equal(endsWithMarkers(' [1, 2] retained text'), false);
   assert.equal(endsWithMarkers(' [1234]'), false);
+  // Do not truncate the citation list to [1] when [2] has no sentence boundary.
+  assert.deepEqual([...quotedTitleClaims('Title: "A" [1] [2]Next.')], []);
 });
 
 interface FakeServer {
