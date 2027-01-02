@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-type: all
+    open-pull-requests-limit: 5
+    groups:
+      extraction:
+        patterns:
+          - "css-select"
+          - "node-html-parser"
+          - "linkedom"
+          - "defuddle"
+      postgres:
+        patterns:
+          - "pg"
+          - "pg-protocol"
+          - "@types/pg"
+      benchmark-tools:
+        patterns:
+          - "@codspeed/*"
+          - "axios"
+          - "picomatch"
+          - "vitest"
+          - "vite"
+          - "knip"

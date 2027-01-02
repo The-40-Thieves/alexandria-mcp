@@ -1,7 +1,7 @@
-import { parse } from 'node-html-parser';
 import type { LibraryResult } from '../types.ts';
 import { fetchJSON, fetchText } from '../utils/http.ts';
-import { normaliseWhitespace, stripHtml } from '../utils/text-clean.ts';
+import { extractSource } from '../web/extract.ts';
+import { HTML_LIMITS } from '../web/htmlLimits.ts';
 import { register, truncateText } from './registry.ts';
 
 const BASE = 'https://www.cervantesvirtual.com';
@@ -203,19 +203,8 @@ export async function cervantesRead(id: string): Promise<{
     throw new Error(`Invalid URL: ${url}`);
   }
 
-  const html = await fetchText(url);
-  const root = parse(html);
-
-  for (const el of root.querySelectorAll(
-    'script, style, nav, header, footer, .nav, .header, .footer, .sidebar',
-  )) {
-    el.remove();
-  }
-
-  const content =
-    root.querySelector('.texto, .text-content, article, main, #content') ??
-    root.querySelector('body');
-  const text = normaliseWhitespace(content?.text ?? stripHtml(html));
+  const html = await fetchText(url, { maxBytes: HTML_LIMITS.bytes });
+  const text = await extractSource(html, { op: 'cervantes' });
 
   return {
     text,

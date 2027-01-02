@@ -1,28 +1,12 @@
-// The extraction algorithm fetchTier.ts's tier 1 used to run inline on the
-// main thread (parseHTML + Defuddle): both are synchronous, CPU-bound DOM
-// work that can take multiple seconds on a large page (the Rust spike
-// measured 1.7s/2.9s on the two fixtures this task's report re-measures),
-// blocking the event loop - and with it every concurrent MCP request,
-// including a plain /health check - for the duration.
-//
-// This file plays two roles depending on how it's loaded:
-//   - As a worker (`new Worker(...)`, see extract.ts): parentPort is set,
-//     the bottom block wires up a message handler, and every extraction
-//     job runs on the worker's own thread, off the main event loop.
-//   - As a plain module import (extract.ts's in-thread fallback, used when
-//     workers are unavailable): parentPort is undefined, the bottom block
-//     never runs, and callers just get runExtraction() as an ordinary
-//     async function - the exact same code path, just invoked directly.
-import { parentPort } from 'node:worker_threads';
+// Only extraction workers receive jobs. Importing this module in a test
+// or an unrelated worker must not attach a listener to its parent port.
+import { parentPort, workerData } from 'node:worker_threads';
 import { parseHTML } from 'linkedom';
+import { checkHtmlBytes, checkHtmlTree } from './htmlLimits.ts';
 import type { ExtractedPdf } from './pdf.ts';
+import type { SourceOutputs, SourceRequest } from './sourceHtml.ts';
 
-// Loaded dynamically rather than with a static import, same as fetchTier.ts
-// used to do for this same call: pulled in only when an extraction job
-// actually runs, cached after the first call. Each side that loads this
-// file (the worker thread, or the main thread's in-thread fallback) gets
-// its own module instance and so its own cache - deliberate, not shared
-// state to coordinate.
+// Load Defuddle only on demand.
 let defuddlePromise: Promise<typeof import('defuddle/node').Defuddle> | undefined;
 function loadDefuddle(): Promise<typeof import('defuddle/node').Defuddle> {
   if (!defuddlePromise) {
@@ -57,11 +41,13 @@ export async function runExtraction(
   url: string,
   fast = false,
 ): Promise<ExtractedHtml> {
+  checkHtmlBytes(html);
   if (fast) {
     const result = fastArticle(html);
     if (result) return { ...result, title: url };
   }
   const { document } = parseHTML(html);
+  checkHtmlTree(document);
   const Defuddle = await loadDefuddle();
   const result = await Defuddle(document, url, DEFUDDLE_OPTIONS);
   return { title: result.title || url, text: (result.content ?? '').trim() };
@@ -91,21 +77,23 @@ export async function runPdfExtraction(bytes: Uint8Array, url: string): Promise<
 
 export type ExtractJobMessage =
   | { id: number; kind: 'html'; html: string; url: string; fast?: boolean }
+  | { id: number; kind: 'source'; html: string; request: SourceRequest }
   | { id: number; kind: 'pdf'; bytes: Uint8Array; url: string };
 
-export type ExtractJobResult = ExtractedHtml | ExtractedPdf;
+export type ExtractJobResult =
+  ExtractedHtml | ExtractedPdf | { value: SourceOutputs[keyof SourceOutputs] };
 
-function runJob(msg: ExtractJobMessage): Promise<ExtractJobResult> {
+async function runJob(msg: ExtractJobMessage): Promise<ExtractJobResult> {
+  if (msg.kind === 'source') {
+    const { parseSource } = await import('./sourceHtml.ts');
+    return { value: parseSource(msg.html, msg.request) };
+  }
   return msg.kind === 'pdf'
     ? runPdfExtraction(msg.bytes, msg.url)
     : runExtraction(msg.html, msg.url, msg.fast);
 }
 
-// Worker entry point. Only wired up when this module is actually running
-// as a worker thread (parentPort !== null) - extract.ts's in-thread
-// fallback imports runExtraction()/runPdfExtraction() directly and never
-// triggers this.
-if (parentPort) {
+if (parentPort && workerData?.alexandriaExtraction === true) {
   const port = parentPort;
   port.on('message', (msg: ExtractJobMessage) => {
     runJob(msg).then(

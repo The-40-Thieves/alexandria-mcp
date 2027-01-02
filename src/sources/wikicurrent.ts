@@ -6,9 +6,11 @@
 // `.current-events-content` div carrying that day's event list; this is
 // cached module-scope for a short TTL rather than downloaded once per
 // process (like kev.ts/attack.ts), since the content changes daily.
-import { parse as parseHtml } from 'node-html-parser';
+
 import type { LibraryResult, ReadResult } from '../types.ts';
 import { fetchJSON } from '../utils/http.ts';
+import { extractSource } from '../web/extract.ts';
+import { HTML_LIMITS } from '../web/htmlLimits.ts';
 import { register, truncateText } from './registry.ts';
 
 const URL =
@@ -16,10 +18,9 @@ const URL =
 const TIMEOUT_MS = 20000;
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
-interface WikicurrentSection {
-  date: string;
-  text: string;
-}
+import type { WikicurrentSection } from '../web/sourceHtml.ts';
+
+export { parseSections } from '../web/sourceHtml.ts';
 
 interface ParseResponse {
   parse?: { text?: string };
@@ -27,27 +28,11 @@ interface ParseResponse {
 
 let cache: { fetchedAt: number; sections: WikicurrentSection[] } | undefined;
 
-function collapseWhitespace(text: string): string {
-  return text.replace(/\s+/g, ' ').trim();
-}
-
-export function parseSections(html: string): WikicurrentSection[] {
-  const root = parseHtml(html);
-  const sections: WikicurrentSection[] = [];
-  for (const el of root.querySelectorAll('.current-events-main')) {
-    const date = el.querySelector('.bday')?.text?.trim();
-    const content = el.querySelector('.current-events-content')?.text;
-    if (!date || !content) continue;
-    sections.push({ date, text: collapseWhitespace(content) });
-  }
-  return sections;
-}
-
 async function loadSections(): Promise<WikicurrentSection[]> {
   const now = Date.now();
   if (cache && now - cache.fetchedAt < CACHE_TTL_MS) return cache.sections;
-  const data = await fetchJSON<ParseResponse>(URL, {}, TIMEOUT_MS);
-  const sections = parseSections(data.parse?.text ?? '');
+  const data = await fetchJSON<ParseResponse>(URL, { maxBytes: HTML_LIMITS.bytes }, TIMEOUT_MS);
+  const sections = await extractSource(data.parse?.text ?? '', { op: 'news' });
   cache = { fetchedAt: now, sections };
   return sections;
 }

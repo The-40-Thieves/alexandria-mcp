@@ -7,7 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { Client } from 'pg';
 import { closeLocalStore, localStore } from '../src/pipeline/providers/index.ts';
 import { corpusPath, LOCAL_INDEX_ID } from '../src/pipeline/providers/local.ts';
-import { validatePostgresUrl } from '../src/pipeline/providers/postgres.ts';
+import { postgresOptions } from '../src/pipeline/providers/postgres.ts';
 import { register } from '../src/sources/registry.ts';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { readPassage, searchPassages } from '../src/tools/passages.ts';
@@ -20,8 +20,7 @@ import { migrate } from './migrate.ts';
 
 const url = process.env.ALEXANDRIA_TEST_POSTGRES;
 if (!url) throw Error('Disposable PostgreSQL connection required');
-validatePostgresUrl(url);
-const client = new Client({ connectionString: url });
+const client = new Client(postgresOptions(url));
 try {
   await client.connect();
   for (const name of ['001_postgres', '002_research'])
@@ -179,7 +178,7 @@ try {
     if (new URL(url).hostname !== '127.0.0.1')
       throw Error('Replica checks require local disposable PostgreSQL');
     closeLocalStore();
-    const replica = new Client({ connectionString: url });
+    const replica = new Client(postgresOptions(url));
     await replica.connect();
     try {
       await replica.query('BEGIN');

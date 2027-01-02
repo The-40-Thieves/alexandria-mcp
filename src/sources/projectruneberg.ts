@@ -1,7 +1,8 @@
-import { parse } from 'node-html-parser';
 import type { LibraryResult } from '../types.ts';
 import { fetchText } from '../utils/http.ts';
-import { normaliseWhitespace, stripHtml } from '../utils/text-clean.ts';
+import { extractSource } from '../web/extract.ts';
+import { HTML_LIMITS } from '../web/htmlLimits.ts';
+
 import { register, truncateText } from './registry.ts';
 
 const BASE = 'https://runeberg.org/peergynt/';
@@ -52,12 +53,8 @@ export async function runbergRead(id: string) {
     throw new Error(
       `Unknown Project Runeberg scene "${id}". Search for Peer Gynt to select a scene.`,
     );
-  const html = await fetchText(entry.url);
-  const title = parse(html).querySelector('title')?.text;
-  const scene = html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)<hr\b/i);
-  const heading = scene && stripHtml(scene[1]).replace(/\s+/g, ' ').trim();
-  const text =
-    scene && normaliseWhitespace(stripHtml(scene[2].replace(/<(?:dt|dd|br|p)\b[^>]*>/gi, '\n')));
+  const html = await fetchText(entry.url, { maxBytes: HTML_LIMITS.bytes });
+  const { title, heading, text } = await extractSource(html, { op: 'runeberg' });
   if (
     !title?.includes('Peer Gynt') ||
     heading !== `Akt ${entry.act} Scene ${entry.scene}` ||

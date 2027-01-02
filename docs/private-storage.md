@@ -15,7 +15,11 @@ ALEXANDRIA_DATABASE_URL=postgresql://ROLE:PASSWORD@HOST:5432/DATABASE
 
 * Neon — use the connection string for the chosen branch and database. Use a direct host for migrations. Pooled hosts also work for application transactions.
 * Supabase Postgres — use the project's direct database host or a compatible session pooler and its role and port. This path is independent of the REST API.
-* Self-hosted — use a PostgreSQL URL with a trusted TLS certificate. Loopback development connections use plaintext. The provider uses the URL's host, port, database and credentials. Remote TLS verification is mandatory. It ignores URL options.
+* Self-hosted — use a PostgreSQL URL with a trusted TLS certificate. Remote TLS verification is mandatory. Loopback development connections default to plaintext and can request verified TLS.
+
+The server and migration verifier accept `sslmode=require` or `sslmode=verify-full`, and `sslmode=disable` only for loopback. They accept `channel_binding=prefer`. The installed driver can negotiate channel binding when offered but cannot enforce `channel_binding=require`. A URL that requires it is rejected. Keep that requirement if your database policy mandates it. Duplicate or unknown options and fragments are rejected.
+
+For a remote connection, provide a role and password in the URL or through `PGUSER` and `PGPASSWORD`. Choose the database and host in the URL. The application name is fixed to `alexandria`. Use a separate process without `PGOPTIONS` and `PGREPLICATION` for this provider. See the [advisory review](security-advisories.md) for the rationale.
 
 Existing Supabase SDK users can keep SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, the legacy 1536-wide schema and match RPC. Apply [the atomic write function](sql/ingest_library_document.sql) before upgrading the writer. Stop old writers first. The new postgres namespace is separate. No import, automatic migration or failover occurs. Re-index explicitly into an empty library on any model change.
 

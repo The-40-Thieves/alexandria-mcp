@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { corpusSearch } from '../corpusSearch.ts';
 import { buildVectorStoreProvider, indexProfile, resolveConfig } from './index.ts';
-import { PostgresVectorStore } from './postgres.ts';
+import { PostgresVectorStore, postgresOptions } from './postgres.ts';
 
 void test('PostgreSQL rejects control characters before connecting or logging connection data', () => {
   const profile = { model: 'test', width: 768 };
@@ -20,6 +20,75 @@ void test('PostgreSQL rejects control characters before connecting or logging co
   assert.doesNotThrow(
     () => new PostgresVectorStore('postgres://user:p%40ss@localhost/db%20name', 'local', profile),
   );
+});
+
+void test('PostgreSQL allows only supported connection options and always verifies remote certificates', (t) => {
+  const previous = process.env;
+  t.after(() => {
+    process.env = previous;
+  });
+  process.env = {
+    PGSSLMODE: 'disable',
+    PGAPPNAME: 'ambient',
+    PGDATABASE: 'other',
+    PGHOST: 'localhost',
+  };
+  const remote = 'postgresql://reader:p%40ss@db.example.org:5433/library';
+  const options = postgresOptions(remote + '?sslmode=require&channel_binding=prefer');
+  assert.deepEqual(options.ssl, { rejectUnauthorized: true });
+  assert.equal(options.enableChannelBinding, true);
+  assert.equal(options.application_name, 'alexandria');
+  assert.equal(options.database, 'library');
+  assert.equal(options.host, 'db.example.org');
+  assert.equal(options.port, 5433);
+  assert.equal(options.password, 'p@ss');
+  for (const suffix of [
+    '?sslmode=disable',
+    '?sslmode=no-verify',
+    '?sslmode=require&sslmode=require',
+    '?options=value',
+    '?application_name=other',
+    '?sslcert=file',
+    '?host=localhost',
+    '?channel_binding=require',
+    '#fragment',
+    '%0A',
+    '%7F',
+  ]) {
+    assert.throws(() => postgresOptions(remote + suffix), {
+      message: 'Invalid ALEXANDRIA_DATABASE_URL',
+    });
+  }
+  assert.throws(
+    () => postgresOptions('postgres://reader:p%0Ass@localhost/db'),
+    /Invalid ALEXANDRIA/,
+  );
+  assert.equal(postgresOptions('postgres://localhost/db?sslmode=disable').ssl, false);
+  assert.deepEqual(postgresOptions('postgres://[::1]/db?sslmode=verify-full').ssl, {
+    rejectUnauthorized: true,
+  });
+});
+
+void test('PostgreSQL validates fallback credentials and checks startup settings at connection time', async (t) => {
+  const previous = process.env;
+  t.after(() => {
+    process.env = previous;
+  });
+  process.env = { PGUSER: 'role', PGPASSWORD: 'test' };
+  const url = 'postgres://db.example.org/library';
+  assert.equal(postgresOptions(url).user, 'role');
+  process.env.PGUSER = 'invalid\nrole';
+  assert.throws(() => postgresOptions(url), /Invalid ALEXANDRIA/);
+  process.env.PGUSER = 'role';
+  const store = new PostgresVectorStore(url, 'library', { model: 'test', width: 768 });
+  process.env.PGOPTIONS = 'ambient';
+  await assert.rejects(
+    store.isDuplicate('doc', 'test'),
+    /Unsupported PostgreSQL startup environment/,
+  );
+  delete process.env.PGOPTIONS;
+  process.env.PGREPLICATION = 'database';
+  assert.throws(() => postgresOptions(url), /Unsupported PostgreSQL startup environment/);
 });
 
 void test('Postgres rejects missing or out-of-range vector elements before opening a connection', async () => {

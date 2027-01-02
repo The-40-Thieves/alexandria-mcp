@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { relative } from 'node:path';
+import { checkPackedPath, checkTooling } from './distribution-policy.mjs';
 
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const pkg = json('package.json');
+checkTooling(json('package-lock.json').packages);
+const sources = new Set(
+  readdirSync('src', { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map(
+      (entry) => relative(process.cwd(), entry.parentPath).replaceAll('\\', '/') + '/' + entry.name,
+    ),
+);
 const registry = json('server.json');
 const desktop = json('manifest.json');
 const plugin = json('.claude-plugin/plugin.json');
@@ -28,6 +38,7 @@ for (const path of [cli, 'LICENSE', 'README.md', 'docs/sources.md', 'docs/privat
   assert.ok(paths.has(path), path);
 }
 for (const path of paths) {
+  checkPackedPath(path, sources);
   assert.doesNotMatch(
     path,
     /(^|\/)(\.env($|\.)|.*\.(db|sqlite|log|pem|key)$|eval\/|node_modules\/)/i,

@@ -1,7 +1,7 @@
-import { parse } from 'node-html-parser';
 import type { LibraryResult } from '../types.ts';
 import { fetchText } from '../utils/http.ts';
 import { normaliseWhitespace } from '../utils/text-clean.ts';
+import { extractSource } from '../web/extract.ts';
 import { register, truncateText } from './registry.ts';
 
 const BASE = 'https://classics.mit.edu';
@@ -160,7 +160,7 @@ export async function internetClassicsRead(id: string): Promise<{
 
   // Some ICA .txt downloads wrap a plain-text snapshot in <pre>.
   // A redirect to the archive homepage must never become a book.
-  const body = raw.trimStart().startsWith('<') ? parse(raw).querySelector('pre')?.text : raw;
+  const body = raw.trimStart().startsWith('<') ? await extractSource(raw, { op: 'classics' }) : raw;
   const header = body?.slice(0, 850).replace(/\s+/g, ' ').toLowerCase();
   if (
     !body ||

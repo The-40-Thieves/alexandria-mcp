@@ -17,6 +17,7 @@
     "docs/technology-stack.md",
     "docs/runtime-audit.md",
     "docs/private-storage.md",
+    "docs/security-advisories.md",
     "docs/sql"
   ],
   "scripts": {

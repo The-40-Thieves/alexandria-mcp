@@ -1,12 +1,80 @@
 import { Client } from 'pg';
 import type { Chunk, ChunkMetadata, VectorQueryHit, VectorStoreProvider } from '../../types.ts';
 
-// pg-protocol startup fields are NUL-terminated. Reject raw controls before
-// URL normalization, and encoded NULs before pg decodes any connection field.
-export function validatePostgresUrl(connection: string) {
-  if (connection.includes('%00') || [...connection].some((ch) => ch.charCodeAt(0) < 32))
-    throw new Error('Invalid ALEXANDRIA_DATABASE_URL');
-  return connection;
+// pg-protocol uses NUL-terminated startup fields. Check before URL normalization
+// (which removes tabs and newlines) and after decoding individual values.
+function field(value: string) {
+  for (const c of value) {
+    const code = c.charCodeAt(0);
+    if (code < 32 || code === 127) throw Error('Invalid ALEXANDRIA_DATABASE_URL');
+  }
+  return value;
+}
+
+function requireSafeEnvironment() {
+  // pg consults these at Client construction even for an explicit config object.
+  if (process.env.PGOPTIONS || process.env.PGREPLICATION)
+    throw Error('Unsupported PostgreSQL startup environment');
+}
+
+function connectionSettings(url: URL, local: boolean) {
+  const seen = new Set<string>();
+  for (const [key, value] of url.searchParams) {
+    if (seen.has(key)) throw Error();
+    seen.add(key);
+    switch (key) {
+      case 'sslmode':
+        if (!['verify-full', 'require'].includes(value) && !(local && value === 'disable'))
+          throw Error();
+        break;
+      case 'channel_binding':
+        // pg can negotiate channel binding when offered, but cannot require it.
+        if (value !== 'prefer') throw Error();
+        break;
+      default:
+        throw Error();
+    }
+  }
+  const tls = !local || ['verify-full', 'require'].includes(url.searchParams.get('sslmode') ?? '');
+  return { ssl: tls ? { rejectUnauthorized: true } : false, enableChannelBinding: tls };
+}
+
+export function postgresOptions(connection: string) {
+  requireSafeEnvironment();
+  try {
+    if (connection.includes('%00') || !/^postgres(?:ql)?:\/\//i.test(connection)) throw Error();
+    const url = new URL(field(connection));
+    if (
+      url.hash ||
+      !url.hostname ||
+      url.hostname.includes('%') ||
+      url.pathname.length < 2 ||
+      url.pathname.slice(1).includes('/') ||
+      url.port === '0'
+    )
+      throw Error();
+    const host = field(url.hostname).toLowerCase();
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
+    const user = field(decodeURIComponent(url.username) || process.env.PGUSER || '');
+    const password = field(decodeURIComponent(url.password) || process.env.PGPASSWORD || '');
+    const database = field(decodeURIComponent(url.pathname.slice(1)));
+    if (!local && (!user || !password)) throw Error();
+    return {
+      host: host.replace(/^\[|\]$/g, ''),
+      port: Number(url.port || 5432),
+      user,
+      password,
+      database,
+      ...connectionSettings(url, local),
+      sslnegotiation: 'postgres' as const,
+      application_name: 'alexandria',
+      connectionTimeoutMillis: 15000,
+      statement_timeout: 30000,
+    };
+  } catch {
+    // URL parser errors can carry the full DSN, including the password.
+    throw Error('Invalid ALEXANDRIA_DATABASE_URL');
+  }
 }
 
 export interface IndexProfile {
@@ -35,28 +103,7 @@ export class PostgresVectorStore implements VectorStoreProvider {
     this.profile = profile;
     if (!library.trim() || !profile.model || ![768, 1536].includes(profile.width))
       throw new Error('Invalid library or model profile');
-    try {
-      const url = new URL(validatePostgresUrl(connection));
-      if (
-        !['postgresql:', 'postgres:'].includes(url.protocol) ||
-        !url.hostname ||
-        url.pathname.length < 2
-      )
-        throw new Error();
-      const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-      this.options = {
-        host: url.hostname.replace(/^\[|\]$/g, ''),
-        port: Number(url.port || 5432),
-        user: decodeURIComponent(url.username),
-        password: decodeURIComponent(url.password),
-        database: decodeURIComponent(url.pathname.slice(1)),
-        ssl: local ? false : { rejectUnauthorized: true },
-        connectionTimeoutMillis: 15000,
-        statement_timeout: 30000,
-      };
-    } catch {
-      throw new Error('Invalid ALEXANDRIA_DATABASE_URL');
-    }
+    this.options = postgresOptions(connection);
   }
 
   async transaction<T>(
@@ -64,6 +111,7 @@ export class PostgresVectorStore implements VectorStoreProvider {
     fn: (client: Client) => Promise<T>,
     preview = false,
   ): Promise<T> {
+    requireSafeEnvironment();
     const client = new Client(this.options);
     let mismatch = false;
     let connected = false;

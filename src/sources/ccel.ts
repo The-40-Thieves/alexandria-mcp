@@ -1,7 +1,8 @@
-import { parse } from 'node-html-parser';
 import type { LibraryResult } from '../types.ts';
 import { fetchText } from '../utils/http.ts';
 import { normaliseWhitespace } from '../utils/text-clean.ts';
+import { extractSource } from '../web/extract.ts';
+import { HTML_LIMITS } from '../web/htmlLimits.ts';
 import { register, truncateText } from './registry.ts';
 
 const BASE = 'https://www.ccel.org';
@@ -178,11 +179,8 @@ export async function ccelRead(id: string): Promise<{
   } catch {
     // Fallback: try HTML version
     const htmlUrl = entry.textUrl.replace('.txt', '.html');
-    const html = await fetchText(htmlUrl);
-    const root = parse(html);
-    for (const el of root.querySelectorAll('script, style, nav, .nav, .header, .footer'))
-      el.remove();
-    text = root.querySelector('body')?.text ?? html;
+    const html = await fetchText(htmlUrl, { maxBytes: HTML_LIMITS.bytes });
+    text = await extractSource(html, { op: 'ccel' });
   }
 
   return {
