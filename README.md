@@ -109,7 +109,7 @@ With only `OPENAI_API_KEY` set, every role resolves through step 3, using `gpt-6
 To route every role through a LiteLLM gateway instead:
 
 ```env
-ALEXANDRIA_BASE_URL=http://100.78.123.100:4001/v1
+ALEXANDRIA_BASE_URL=http://your-gateway-host:4001/v1
 ALEXANDRIA_API_KEY=sk-litellm-...
 ```
 
