@@ -1,0 +1,482 @@
+[
+  {
+    "topic": "cs.IR",
+    "id": "cs/9809121",
+    "title": "Using Local Optimality Criteria for Efficient Information Retrieval with Redundant Information Filters"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9901004",
+    "title": "On the geometry of similarity search: dimensionality curse and concentration of measure"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9902005",
+    "title": "Mutual Search"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9902021",
+    "title": "Visualization of Retrieved Documents using a Presentation Server"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9902028",
+    "title": "A Scrollbar-based Visualization for Document Navigation"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9904001",
+    "title": "A Proposal for the Establishment of Review Boards - a flexible approach to the selection of academic knowledge"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9904002",
+    "title": "A geometric framework for modelling similarity search"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9907042",
+    "title": "Raising Reliability of Web Search Tool Research through Replication and Chaos Theory"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9908015",
+    "title": "Representing Scholarly Claims in Internet Digital Libraries: A Knowledge Modelling Approach"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9910015",
+    "title": "PIPE: Personalizing Recommendations via Partial Evaluation"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/9912002",
+    "title": "A Geometric Model for Information Retrieval Systems"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0002010",
+    "title": "Biologically Motivated Distributed Designs for Adaptive Knowledge Management"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0003001",
+    "title": "Making news understandable to computers"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0003043",
+    "title": "Automatic Classification of Text Databases through Query Probing"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0004008",
+    "title": "How to Evaluate your Question Answering System Every Day and Still Get Real Work Done"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0005020",
+    "title": "Centroid-based summarization of multiple documents: sentence extraction, utility-based evaluation, and user studies"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0005026",
+    "title": "A One-Time Pad based Cipher for Data Protection in Distributed Environments"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0005028",
+    "title": "A method for command identification, using modified collision free hashing with addition & rotation iterative hash functions (part 1)"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0007003",
+    "title": "Using compression to identify acronyms in text"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0007017",
+    "title": "Fuzzy data: XML may handle it"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0007041",
+    "title": "Relevance as Deduction: A Logical View of Information Retrieval"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "astro-ph/0008307",
+    "title": "Science User Scenarios for a Virtual Observatory Design Reference Mission: Science Requirements for Data Mining"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0008019",
+    "title": "An Experimental Comparison of Naive Bayesian and Keyword-Based Anti-Spam Filtering with Personal E-mail Messages"
+  },
+  {
+    "topic": "cs.IR",
+    "id": "cs/0009009",
+    "title": "Learning to Filter Spam E-Mail: A Comparison of a Naive Bayesian and a Memory-Based Approach"
+  },
+  {
+    "topic": "math.AG",
+    "id": "hep-th/9111025",
+    "title": "Picard-Fuchs equations and mirror maps for hypersurfaces"
+  },
+  {
+    "topic": "math.AG",
+    "id": "math/9201267",
+    "title": "Lifting of cohomology and unobstructedness of certain holomorphic maps"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202001",
+    "title": "Rational Curves on Calabi-Yau Threefolds"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202002",
+    "title": "Gorenstein Threefold Singularities with Small Resolutions via Invariant Theory for Weyl Groups"
+  },
+  {
+    "topic": "math.AG",
+    "id": "hep-th/9202017",
+    "title": "Rational Curves on Calabi-Yau Threefolds"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202003",
+    "title": "Complex Contact Threefolds and Their Contact Curves"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202004",
+    "title": "Mirror symmetry and rational curves on quintic threefolds: a guide for mathematicians"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202005",
+    "title": "On the difference between real and complex arrangements"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202006",
+    "title": "Twistors, Kaehler Manifolds, and Bimeromorphic Geometry II"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202007",
+    "title": "The algebraic de Rham theorem for toric varieties"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202008",
+    "title": "On irregular links at infinity of algebraic plane curves"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202009",
+    "title": "On a Grauert-Riemenschneider vanishing theorem for Frobenius split varieties in characteristic p"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202010",
+    "title": "Another Relation Between Approaches to the Schottky Problem"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202011",
+    "title": "The Geometry and Arithmetic of Elliptic Surfaces"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202012",
+    "title": "Cohomology of coherent sheaves on a proper scheme"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202013",
+    "title": "Deformations of Semi-Euler Characteristics"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202014",
+    "title": "Degenerations of generalized KNN algebras on tori"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202015",
+    "title": "Note on curves in a Jacobian"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202016",
+    "title": "Congruences for real algebraic curves on an ellipsoid"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202017",
+    "title": "Extensions of Rokhlin congruence for curves on surfaces"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202018",
+    "title": "Arithmetically Cohen-Macaulay Curves cut out by Quadrics"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202019",
+    "title": "The cohomological Brauer group of a toric variety"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202020",
+    "title": "Disproving Hibi's Conjecture with CoCoA or Projective Curves with bad Hilbert Functions"
+  },
+  {
+    "topic": "math.AG",
+    "id": "alg-geom/9202021",
+    "title": "Grobner bases and extension of scalars"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0503712",
+    "title": "Bayesian alignment using hierarchical models, with applications in protein bioinformatics"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "cond-mat/0505232",
+    "title": "Statistical properties of sampled networks"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0510276",
+    "title": "An algorithmic and a geometric characterization of Coarsening At Random"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0609457",
+    "title": "Defining and Estimating Intervention Effects for Groups that will Develop an Auxiliary Outcome"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0610518",
+    "title": "Asymptotic Properties of Covariate-Adjusted Adaptive Designs"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0610655",
+    "title": "Bayesian Clustering of Transcription Factor Binding Motifs"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0611017",
+    "title": "Efficient initial designs for binary response data"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0612140",
+    "title": "Smooth tail index estimation"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0612811",
+    "title": "Adaptive Allocation Theory in Clinical Trials"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0701405",
+    "title": "Characterizing the generalized lambda distribution by L-moments"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0702703",
+    "title": "Can one estimate the conditional distribution of post-model-selection estimators?"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0702781",
+    "title": "The distribution of model averaging estimators and an impossibility result regarding its estimation"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0702804",
+    "title": "The Loss Rank Principle for Model Selection"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "math/0703229",
+    "title": "Sample size and positive false discovery rate control for multiple testing"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "physics/0703160",
+    "title": "SigSpec - I. Frequency- and Phase-Resolved Significance in Fourier Space"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0704.0739",
+    "title": "Computation of Power Loss in Likelihood Ratio Tests for Probability Densities Extended by Lehmann Alternatives"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0704.0744",
+    "title": "Quantifying social group evolution"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0704.1466",
+    "title": "Sparse Estimators and the Oracle Property, or the Return of Hodges' Estimator"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0704.1584",
+    "title": "Can One Estimate The Unconditional Distribution of Post-Model-Selection Estimators?"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0704.3686",
+    "title": "Improving Estimates of Monotone Functions by Rearrangement"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0704.3649",
+    "title": "Quantile and Probability Curves Without Crossing"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0705.0304",
+    "title": "Modélisations prospectives de l'occupation du sol. Le cas d'une montagne méditerranéenne"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0705.0418",
+    "title": "Various Approaches for Predicting Land Cover in Mountain Areas"
+  },
+  {
+    "topic": "stat.ME",
+    "id": "0705.0503",
+    "title": "Change point estimation for the telegraph process observed at discrete times"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9307029",
+    "title": "Confirmation of the Modified Bean Model from Simulations of Superconducting Vortices"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9308018",
+    "title": "Superconductivity and Localization"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9312037",
+    "title": "Analytical solution for the Fermi-sea energy of two-dimensional electrons in a magnetic field: lattice path-integral approach and quantum interference"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9402081",
+    "title": "Transport and Boundary Scattering in Confined Geometries: Analytical Results"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9402082",
+    "title": "Effective Carrier Mean-Free Path in Confined Geometries"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9410020",
+    "title": "Quantum Interference on the Kagomé Lattice"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "supr-con/9411001",
+    "title": "Spin pseudo-gap and interplane coupling in Y_2Ba_4Cu_7O_{15}: a ^{63}Cu nuclear spin-spin relaxation study"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "supr-con/9411002",
+    "title": "Spin Dynamics of La_2CuO_4 and the Two-Dimensional Heisenberg Model"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "supr-con/9411003",
+    "title": "Density of states of a layered S/N d-wave superconductor"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9411042",
+    "title": "Two-Dimensional t-J Model at Low Electron Density"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9411064",
+    "title": "Superconductivity in an exactly solvable Hubbard model with bond-charge interaction"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9411071",
+    "title": "Symmetries and Mean-Field Phases of the Extended Hubbard Model"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9411121",
+    "title": "Deviations from Fermi-liquid behavior above $T_c$ in 2D short coherence length superconductors"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9411125",
+    "title": "Universality Classes, Statistical Exclusion Principle and Properties of Interacting Fermions"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9412064",
+    "title": "Phenomenological Models for the Gap Anisotropy of Bi-2212 as Measured by ARPES"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9412065",
+    "title": "Theory of Electronic Raman Scattering in Disordered $d-$wave Superconductors"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9412067",
+    "title": "Phenomenological BCS theory of the high-$T_c$ cuprates"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "supr-con/9412001",
+    "title": "Onset of Vortices in Thin Superconducting Strips and Wires"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "supr-con/9412002",
+    "title": "Multiple Scattering Analysis of Cu-K EXAFS in Bi_2Sr_1.5Ca_1.5Cu_2O_8+d"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "supr-con/9501001",
+    "title": "Phonon Assisted Multimagnon Optical Absorption and Long Lived Two-Magnon States in Undoped Lamellar Copper Oxides"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9501088",
+    "title": "Gapless Time-Reversal Symmetry Breaking Superconductivity"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9501110",
+    "title": "Linear Response of Thin Superconductors in Perpendicular Magnetic Fields: An Asymptotic Analysis"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9502009",
+    "title": "Raman spectrum and charge fluctuations in the copper-oxide superconductors"
+  },
+  {
+    "topic": "cond-mat.supr-con",
+    "id": "cond-mat/9502010",
+    "title": "The effect of large $U_d$ on the Raman spectrum in the copper-oxide superconductors"
+  }
+]

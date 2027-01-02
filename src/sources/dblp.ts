@@ -100,6 +100,9 @@ export async function dblpRead(key: string): Promise<ReadResult> {
 }
 
 register('dblp', {
+  // Original and alternate queries failed on 2026-12-30 (HTML instead of JSON).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     "DBLP: venue-precise computer science bibliography search. No API key required. Keyless, paced at 1 request/second per dblp's own guidance.",
   supportsIngest: true,

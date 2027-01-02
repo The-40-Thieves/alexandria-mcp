@@ -1,0 +1,182 @@
+[
+  {
+    "id": "1601.00239",
+    "title": "Fixed points of adjoint functors enriched in a quantaloid",
+    "category": "cs.LO"
+  },
+  {
+    "id": "1603.00605",
+    "title": "Blocking temperature of interacting magnetic nanoparticles with uniaxial and cubic anisotropies from Monte Carlo simulations",
+    "category": "cond-mat.mtrl-sci"
+  },
+  {
+    "id": "1605.01155",
+    "title": "The contributions of surface charge and geometry to protein-solvent interaction",
+    "category": "q-bio.BM"
+  },
+  {
+    "id": "1607.01619",
+    "title": "Swaption Prices in HJM model. Nonparametric fit",
+    "category": "q-fin.PR"
+  },
+  {
+    "id": "1609.02273",
+    "title": "On the structure of etale motivic cohomology",
+    "category": "math.AG"
+  },
+  {
+    "id": "1611.03165",
+    "title": "Typical length scales in conducting disorderless networks",
+    "category": "cond-mat.dis-nn"
+  },
+  {
+    "id": "1801.00253",
+    "title": "Global Income Inequality and Savings: A Data Science Perspective",
+    "category": "q-fin.GN"
+  },
+  {
+    "id": "1803.00619",
+    "title": "Counting Extended Irreducible Goppa Codes",
+    "category": "math.NT"
+  },
+  {
+    "id": "1805.01169",
+    "title": "Log-Harnack inequality for reflected SPDEs driven by multiplicative noises and its applications",
+    "category": "math.PR"
+  },
+  {
+    "id": "1807.01633",
+    "title": "Virtual Traffic Lights: System Design and Implementation",
+    "category": "cs.NI"
+  },
+  {
+    "id": "1809.02287",
+    "title": "Performance test of the MAIKo active target",
+    "category": "physics.ins-det"
+  },
+  {
+    "id": "1811.03179",
+    "title": "How Well Generative Adversarial Networks Learn Distributions",
+    "category": "math.ST"
+  },
+  {
+    "id": "2001.00267",
+    "title": "Multi-Graph Convolution Collaborative Filtering",
+    "category": "cs.IR"
+  },
+  {
+    "id": "2003.00633",
+    "title": "Counting Richelot isogenies between superspecial abelian surfaces",
+    "category": "math.AG"
+  },
+  {
+    "id": "2005.01183",
+    "title": "From Transparent Conduction to Coulomb Blockade at Fixed Hole Number",
+    "category": "cond-mat.mes-hall"
+  },
+  {
+    "id": "2007.01647",
+    "title": "Learning intuitive physics and one-shot imitation using state-action-prediction self-organizing maps",
+    "category": "cs.AI"
+  },
+  {
+    "id": "2009.02301",
+    "title": "Effects of Lorentz violation in superconductivity",
+    "category": "cond-mat.supr-con"
+  },
+  {
+    "id": "2011.03193",
+    "title": "Forward Higgs production within high energy factorization in the heavy quark limit at next-to-leading order accuracy",
+    "category": "hep-ph"
+  },
+  {
+    "id": "2201.00281",
+    "title": "Evidence synthesis with reconstructed survival data",
+    "category": "stat.ME"
+  },
+  {
+    "id": "2203.00647",
+    "title": "Coexistence of Age Sensitive Traffic and High Throughput Flows: Does Prioritization Help?",
+    "category": "cs.NI"
+  },
+  {
+    "id": "2205.01197",
+    "title": "Boosting Video Object Segmentation based on Scale Inconsistency",
+    "category": "cs.CV"
+  },
+  {
+    "id": "2207.01661",
+    "title": "On the Holroyd-Talbot Conjecture for Sparse Graphs",
+    "category": "math.CO"
+  },
+  {
+    "id": "2209.02315",
+    "title": "Exact Penalization at D-Stationary Points of Cardinality- or Rank-Constrained Problem",
+    "category": "math.OC"
+  },
+  {
+    "id": "2211.03207",
+    "title": "Hyperheavenly spaces and their application in Walker and para-Kähler geometries: part II",
+    "category": "math-ph"
+  },
+  {
+    "id": "2401.00295",
+    "title": "Imperfect Entangling Power of Quantum Gates",
+    "category": "quant-ph"
+  },
+  {
+    "id": "2403.00661",
+    "title": "A Floquet-Lyapunov Theory for nonautonomous linear periodic differential equations with piecewise constant deviating arguments",
+    "category": "math.DS"
+  },
+  {
+    "id": "2405.01211",
+    "title": "Tomography of a single-atom-resolved detector in the presence of shot-to-shot number fluctuations",
+    "category": "cond-mat.quant-gas"
+  },
+  {
+    "id": "2407.01675",
+    "title": "Hawking Radiation of Nonrelativistic Scalars: Applications to Pion and Axion Production",
+    "category": "hep-ph"
+  },
+  {
+    "id": "2409.02329",
+    "title": "Site Selection for the Second Flyeye Telescope: A Simulation Study for Optimizing Near-Earth Object Discovery",
+    "category": "astro-ph.EP"
+  },
+  {
+    "id": "2411.03221",
+    "title": "Perfect kernel of generalized Baumslag-Solitar groups",
+    "category": "math.GR"
+  },
+  {
+    "id": "2601.00309",
+    "title": "Can Optimal Transport Improve Federated Inverse Reinforcement Learning?",
+    "category": "cs.LG"
+  },
+  {
+    "id": "2603.00675",
+    "title": "Specializing Foundation Models via Mixture of Low-Rank Experts for Comprehensive Head CT Analysis",
+    "category": "cs.CV"
+  },
+  {
+    "id": "2605.01225",
+    "title": "Vector Magnonics: Electrical Injection and Control of Spin Flow in Altermagnets",
+    "category": "cond-mat.mes-hall"
+  },
+  {
+    "id": "2607.01689",
+    "title": "Model Merging as Probabilistic Inference in Fine-Tuning Parameter Space",
+    "category": "cs.LG"
+  },
+  {
+    "id": "2609.02343",
+    "title": "SonicCaps: Large-Scale Diverse and Fine-Grained Captioning for Improved Audio-Retrieval",
+    "category": "cs.SD"
+  },
+  {
+    "id": "2611.03235",
+    "title": "Microscopic Origin of the Equation of Motion for Open Thermodynamic Systems",
+    "category": "math-ph"
+  }
+]

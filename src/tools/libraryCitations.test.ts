@@ -533,12 +533,9 @@ test('libraryCitations: format bibtex caps Crossref-preferred lookups at 20; lat
 
   const entries = (result.formatted ?? '').split('\n\n');
   assert.equal(entries.length, ITEM_COUNT);
+  assert.equal(new Set(entries).size, ITEM_COUNT);
   for (let i = 0; i < 20; i++) {
-    assert.equal(
-      entries[i],
-      '@article{crossref_hit}',
-      `entry ${i} should be Crossref's own BibTeX`,
-    );
+    assert.match(entries[i] ?? '', /^@article\{crossref_hit-[a-f0-9]{12}\}$/);
   }
   assert.match(entries[20] ?? '', /^@article\{/);
   assert.doesNotMatch(

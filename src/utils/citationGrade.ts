@@ -21,6 +21,7 @@ export type SourceTier = 1 | 2 | 3 | 4;
 export type GradeTier = 'A' | 'B' | 'C' | 'D';
 
 export interface GradeSignals {
+  review?: import('./researchTrust.ts').Review;
   sourceTier: SourceTier;
   retracted?: boolean;
   citationCount?: number;
@@ -141,14 +142,15 @@ interface OAWorkGradeFields {
   doi?: string;
   is_retracted?: boolean;
   cited_by_count?: number;
-  primary_location?: { source?: { type?: string } };
+  primary_location?: { source?: { type?: string; is_in_doaj?: boolean } };
 }
 interface OAWorksGradeResponse {
   results?: OAWorkGradeFields[];
 }
 
 export interface OpenAlexGradeSignal {
-  retracted: boolean;
+  doaj?: boolean;
+  retracted?: boolean;
   citationCount?: number;
   sourceType?: string;
 }
@@ -177,7 +179,10 @@ export async function fetchOpenAlexGradeSignals(
       for (const w of data.results ?? []) {
         if (!w.doi) continue;
         result.set(normalizeDoi(w.doi), {
-          retracted: Boolean(w.is_retracted),
+          ...(w.primary_location?.source?.is_in_doaj !== undefined
+            ? { doaj: w.primary_location.source.is_in_doaj }
+            : {}),
+          retracted: w.is_retracted,
           citationCount: w.cited_by_count,
           sourceType: w.primary_location?.source?.type,
         });
@@ -215,6 +220,7 @@ function withoutUndefined<T extends Record<string, unknown>>(obj: T): T {
 // `citations[i].grade = grades.get(citations[i].n)`.
 export async function gradeCitations(
   inputs: GradeCitationInput[],
+  checkUpdates = false,
 ): Promise<Map<number, CitationGrade>> {
   const dois = inputs.map((i) => i.doi).filter((d): d is string => Boolean(d));
   const openAlexByDoi = await fetchOpenAlexGradeSignals(dois);
@@ -229,6 +235,16 @@ export async function gradeCitations(
       }),
   );
 
+  const reviews = new Map<string, import('./researchTrust.ts').Review>();
+  if (checkUpdates && dois.length) {
+    const { reviewDoi } = await import('./researchTrust.ts');
+    await Promise.all(
+      [...new Set(dois.map(normalizeDoi))].map(async (doi) => {
+        if (/^10\.\d{4,9}\/[^\s]+$/.test(doi))
+          reviews.set(doi, await reviewDoi(doi, openAlexByDoi.get(doi), false));
+      }),
+    );
+  }
   const grades = new Map<number, CitationGrade>();
   for (const input of inputs) {
     const oa = input.doi ? openAlexByDoi.get(normalizeDoi(input.doi)) : undefined;
@@ -240,7 +256,11 @@ export async function gradeCitations(
 
     const signals: GradeSignals = withoutUndefined({
       sourceTier,
-      retracted: oa?.retracted,
+      review: input.doi ? reviews.get(normalizeDoi(input.doi)) : undefined,
+      retracted:
+        input.doi && reviews.get(normalizeDoi(input.doi))?.status === 'retracted'
+          ? true
+          : oa?.retracted,
       citationCount: oa?.citationCount ?? s2?.citationCount,
       influentialCitations: s2?.influentialCitationCount,
       year: input.year,

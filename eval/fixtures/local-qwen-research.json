@@ -1,0 +1,1577 @@
+{
+  "date": "2026-12-30",
+  "generator": "library_answer, Qwen3.5 4B Q4_K_M, fixed public arXiv snapshot adapter",
+  "labels": "Assistant review of frozen title and abstract before scoring, not independently human-labelled. See docs/local-qwen-verifier.md for evidence and limitations.",
+  "metrics": "[accepted, total]. Median per pair in milliseconds. binary9B uses cached CPU scores. modelCalls counts scheduled GPU judgments, excluding retries.",
+  "excluded": [
+    "cond-mat/9402082v1",
+    "hep-th/9202017v1"
+  ],
+  "development": {
+    "sha256": "28309687bf5ef8393234e18a0cab9989d921364148a2fe31344a516f8f36da61",
+    "answers": [
+      {
+        "id": "cs/9809121v1",
+        "subject": "cs.IR",
+        "abstractSHA256": "9b5b19bd299b10e5b7946244b4181b8ec0cc73fd743c57f0968f3fca457e2bf7",
+        "answer": "The main result is the development of simple polynomial-time local optimality criteria for determining the necessity, order, and concurrent processing of redundant information filters, which are shown to nearly always find the global optimum for execution plans involving 15 filters or fewer [1]."
+      },
+      {
+        "id": "cs/9901004v1",
+        "subject": "cs.IR",
+        "abstractSHA256": "300c68eaf2878fa86786fc39139f2413ab7e42e32de180a6160232c96f4e6245",
+        "answer": "The main result of the paper is the proof that under certain geometric assumptions, if a query domain satisfies the concentration property, then for most query points the ball of radius $(1+\\epsilon)d_X(x^\\ast)$ centered at that point contains either all dataset points or at least $C_1\\exp(-C_2\\epsilon^2n)$ of them, thereby identifying the curse of dimensionality in similarity search as a manifestation of concentration of measure on high-dimensional structures [1]."
+      },
+      {
+        "id": "cs/9902005v1",
+        "subject": "cs.IR",
+        "abstractSHA256": "626e93811ac6c927771c6bce7a78b78404df75a9f118901e5c57d98095fe24d1",
+        "answer": "The main result of \"Mutual Search\" is the determination of the least number of queries necessary and sufficient for $k$ agents to locate one another, which yields worst-case bounds such as $0.586n$ queries sufficing in the synchronous nonoblivious setting for two agents [1]."
+      },
+      {
+        "id": "cs/9902021v1",
+        "subject": "cs.IR",
+        "abstractSHA256": "72bba4dc6a7225c4266f66dd9c206cab4c62fd1e1311176a283d3fa436c2a9bc",
+        "answer": "The main result or contribution of \"Visualization of Retrieved Documents using a Presentation Server\" is the development of a presentation server acting as an intermediary between retrieval servers and clients equipped with a visualization interface, combined with a custom visual interface that allows users to view documents from different perspectives through layers of document maps, which was experimentally shown to help users select relevant documents from retrieval results [1]."
+      },
+      {
+        "id": "astro-ph/0003464v4",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "699d6950e3941ef48089288942a0ccf2f486ef04e657f305b8c13c2540e3a59b",
+        "answer": "The main result or contribution of \"Is Cold Dark Matter Baryonic? Alternative Opinion\" is that the phenomena of early universe nucleosynthesis and the formation of massive pure disk protogalaxies can be explained by a cold baryonic shell [1]."
+      },
+      {
+        "id": "astro-ph/0204377v3",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "d10eb7aba5ff06e92f66fbce99e4ab82297e1fd670bb52490da30cba26ed5f9f",
+        "answer": "The main result or contribution of \"ASTRO-F/FIS Observing Simulation: Detection Limits for Point Sources\" is the development of the FISVI software, which utilizes a Compiled PSF to reduce computation time by an order of magnitude while estimating detection limits for point sources and demonstrating that source confusion dominates detection limits only for galaxy count models with rapid luminosity evolution [1]."
+      },
+      {
+        "id": "astro-ph/0402157v1",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "5432474b33197f2d24ecddb382fbf168c8f3d868741434e991aa834ad3b99d8f",
+        "answer": "The main result of the paper is the derivation of an adequate post-Newtonian generalization for Newtonian dark matter halos using an empiric density profile, which demonstrates that Navarro, Frenk, and White (NFW) halos approximately follow an ideal gas equation of state fitting a polytropic relation outside the core [1]."
+      },
+      {
+        "id": "astro-ph/0411431v1",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "b1113fd28c78ecb0be8f700c81f7aaa00dc7385ef18e59eac650473ef1c8d23f",
+        "answer": "The main result of the paper is that the sky confusion noise from Galactic cirrus, estimated using high-resolution Galactic emission maps and fluctuation analysis, agrees well with results from realistic simulations and is expected to be two orders of magnitude smaller for next-generation space missions like Herschel and SPICA due to their larger aperture sizes [1]."
+      },
+      {
+        "id": "1004.4522v1",
+        "subject": "econ.GN",
+        "abstractSHA256": "e4662b644c55f7c16c689485db2e81fbe06a212ca61c21ebec85baf9d6162375",
+        "answer": "The main result or contribution of \"Toy Model for Large Non-Symmetric Random Matrices\" is the development of a toy model for artificially included correlations in large random time series to test the extraction of statistically meaningful correlations between input and output variables of large dimensionality, which is then applied to the analysis of Polish macroeconomic data as an alternative to classical cointegration approaches [1]."
+      },
+      {
+        "id": "1312.7460v1",
+        "subject": "econ.GN",
+        "abstractSHA256": "5dd601ddbc61799ed921fb1e131a310da4774c3f51c41a866918023762726125",
+        "answer": "The main result of the study is that regulatory regimes based on mark-to-market measurement increase market instability, volatility, and episodes of exuberance and vagary while generating higher linear correlation between market prices and fundamental signals [1]."
+      },
+      {
+        "id": "1404.3167v1",
+        "subject": "econ.GN",
+        "abstractSHA256": "627cace52d70c3fb94fa0faafe20e8cf47db3b3bcb75e0f7722bb314756d1783",
+        "answer": "The main result of the paper is that a dynamical model applied to the Humber region suggests the transition to a bio-based economy will occur with oil refining losing its dominance to bioethanol and biological chemical production, while anaerobic digestion grows as a major electricity source, driving up the value of regional waste aggregators and arable farming [1]."
+      },
+      {
+        "id": "1404.3347v1",
+        "subject": "econ.GN",
+        "abstractSHA256": "fa94d69816ee3ed0e4a32dd952c24d6bda523835c346a549532e29ee5c0548d1",
+        "answer": "The main result is that while ad hoc and quasi-optimal policy rules augmented with financial stability indicators cannot be identified because their parameters are observationally equivalent to zero, optimal policy rules augmented with such indicators can be identified under controllability conditions and yield a bounded solution that stabilizes an unstable economy [1]."
+      },
+      {
+        "id": "math/0503712v2",
+        "subject": "stat.ME",
+        "abstractSHA256": "3ccdb0a5606668b0a61bc6ba9d0398b1e535004254d638f49da3cb76b6d28730",
+        "answer": "The main result is the introduction of hierarchical Bayesian models for matching point configurations under affine or rigid transformations, which enables simultaneous inference of the matching matrix and transformation parameters while utilizing a Poisson process for hidden true locations and directional statistics for unknown rotations [1]."
+      },
+      {
+        "id": "cond-mat/0505232v4",
+        "subject": "stat.ME",
+        "abstractSHA256": "cc700933635a2f4d0fd109f5b350351ddf49708b581cfa4d0e90f056cb8536c6",
+        "answer": "The main result of \"Statistical properties of sampled networks\" is that quantities related to topological properties in sampled networks appear to be estimated quite differently for each sampling method, leading to biased estimations that can be overestimated or underestimated depending on the procedure [1]."
+      },
+      {
+        "id": "math/0510276v3",
+        "subject": "stat.ME",
+        "abstractSHA256": "32f333261685a668b4a85f8375f2b1d85fd98138d2b3d263650ed1234d590e16",
+        "answer": "The main result is that the class of conditional distributions satisfying the coarsening at Random property for discrete data has a simple and robust algorithmic description based on randomized uniform multicovers, which are combinatorial objects generalizing the notion of a partition of a set [1]."
+      },
+      {
+        "id": "math/0609457v2",
+        "subject": "stat.ME",
+        "abstractSHA256": "67f7f0c113200bed3eb9fdfb6de96b653f7f1b0da88146be8717f6a4b2543bce",
+        "answer": "The main result or contribution of the paper is the formalization of several appropriate ways to define and estimate intervention effects for subsets of the target population characterized by unobservable variables, including principal stratification, stratification on potential and observed auxiliary variables, and stratification on expected levels of auxiliary variables, along with the outlining of identifying assumptions for each type of estimand [1]."
+      },
+      {
+        "id": "cond-mat/9307029v2",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "67501dd73f949f31595a1d1f219608340d44a307075c0a4861f78cea19d7bafd",
+        "answer": "The main result of the paper is that simulations of superconducting vortices in type-II dirty superconductors, derived without electrodynamical assumptions, confirm a modified Bean model description and follow the Kim empirical form relating internal current to local magnetic field [1]."
+      },
+      {
+        "id": "cond-mat/9308018v3",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "f073b09a5b4f0d0f5877785f043b31ba6bb89f25afc1f953d3eff603e8dca487",
+        "answer": "The main result of \"Superconductivity and Localization\" is the formulation of a necessary generalization of the usual theory of dirty superconductors that allows for the analysis of anomalies in superconducting properties near the disorder-induced metal-insulator transition [1]."
+      },
+      {
+        "id": "cond-mat/9312037v1",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "38b10b4cb95443ab5b9c6f1dbf730a3c2bfb4f695ff6b6ddaf76e2c82ca90d8e",
+        "answer": "The main result is the derivation of an exact solution for the total kinetic energy of noninteracting spinless electrons at half-filling in two-dimensional bipartite lattices using a lattice path-integral approach [1]."
+      },
+      {
+        "id": "cond-mat/9402081v1",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "70e0e1211c9bff29c33c5f7d66f041c24ddac8a2e8b6502e935f79184679b4ea",
+        "answer": "The main result of the paper is the derivation of analytic expressions for the carrier mean-free path in samples with rectangular and circular cross sections using a geometric argument to account for boundary scattering effects [1]."
+      },
+      {
+        "id": "hep-th/9111025v1",
+        "subject": "math.AG",
+        "abstractSHA256": "1ac607a19820ba00eda28165fa281f9dde8fb63e909a17c95a2854654b261853",
+        "answer": "The main result of the paper is the description of a strategy for computing Yukawa couplings and the mirror map based on the Picard-Fuchs equation, which yields predictions for the number of rational curves of various degrees on certain hypersurfaces in weighted projective spaces that have been confirmed by classical techniques in algebraic geometry [1]."
+      },
+      {
+        "id": "math/9201267v1",
+        "subject": "math.AG",
+        "abstractSHA256": "bf6eecc140b395e4c29ca0599b3ad05bb4a37013b6a0d8dd1c123304c13d9488",
+        "answer": "The main result is a criterion for a holomorphic mapping between compact complex manifolds to have unobstructed deformations, meaning its local moduli space is smooth, which holds when the group of infinitesimal deformations admits a topological or Hodge-theoretic interpretation [1]."
+      },
+      {
+        "id": "alg-geom/9202001v1",
+        "subject": "math.AG",
+        "abstractSHA256": "7c108f74442b38bc33f0a1b003883317af575bd4ccf2225395f88b9b596e1948",
+        "answer": "The main result or contribution of \"Rational Curves on Calabi-Yau Threefolds\" is to compare the mathematical meaning of the number of rational curves on a Calabi-Yau threefold to the meaning ascribed to the same notion by string theorists [1]."
+      },
+      {
+        "id": "alg-geom/9202002v1",
+        "subject": "math.AG",
+        "abstractSHA256": "9704f965a23ee215aec30d1e7f8f07cc1fe679527d7278ef083c9cb09fd05ad2",
+        "answer": "The main result is the classification of simple flops on smooth threefolds, which are equivalent to Gorenstein threefold singularities with irreducible small resolution, showing that there are only six families of such singularities distinguished by Kollár's length invariant [1]."
+      }
+    ],
+    "summary": {
+      "small": {
+        "good": [
+          16,
+          20
+        ],
+        "overstatements": [
+          2,
+          4
+        ],
+        "swaps": [
+          0,
+          24
+        ],
+        "medianMs": 69,
+        "modelCalls": 0
+      },
+      "legacy3B": {
+        "good": [
+          20,
+          20
+        ],
+        "overstatements": [
+          4,
+          4
+        ],
+        "swaps": [
+          2,
+          24
+        ],
+        "medianMs": 194,
+        "modelCalls": 48
+      },
+      "paired3B": {
+        "good": [
+          13,
+          20
+        ],
+        "overstatements": [
+          0,
+          4
+        ],
+        "swaps": [
+          0,
+          24
+        ],
+        "medianMs": 165,
+        "modelCalls": 25
+      },
+      "binary9B": {
+        "good": [
+          20,
+          20
+        ],
+        "overstatements": [
+          3,
+          4
+        ],
+        "swaps": [
+          0,
+          24
+        ],
+        "medianMs": 143,
+        "modelCalls": 25
+      },
+      "paired9B": {
+        "good": [
+          16,
+          20
+        ],
+        "overstatements": [
+          0,
+          4
+        ],
+        "swaps": [
+          0,
+          24
+        ],
+        "medianMs": 610,
+        "modelCalls": 25
+      }
+    },
+    "errors": 0,
+    "rows": [
+      {
+        "id": "cs/9809121v1",
+        "source": "cs/9809121v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.920160202310097,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cs/9809121v1",
+        "source": "cs/9901004v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.2841993030849631,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9901004v1",
+        "source": "cs/9901004v1",
+        "kind": "original",
+        "supported": false,
+        "reason": "The abstract suggests the broader interpretation, and proves a conditional bound.",
+        "score": 0.46452631262144944,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9901004v1",
+        "source": "cs/9902005v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.11248669888848402,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9902005v1",
+        "source": "cs/9902005v1",
+        "kind": "original",
+        "supported": false,
+        "reason": "The query bounds do not establish an exact minimum for general k.",
+        "score": 0.9874637871916151,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9902005v1",
+        "source": "cs/9902021v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.003075769483452174,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9902021v1",
+        "source": "cs/9902021v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9839369908834892,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cs/9902021v1",
+        "source": "cs/9809121v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.050449659899685514,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0003464v4",
+        "source": "astro-ph/0003464v4",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9391356414099392,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0003464v4",
+        "source": "astro-ph/0204377v3",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.045445757049077044,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0204377v3",
+        "source": "astro-ph/0204377v3",
+        "kind": "original",
+        "supported": true,
+        "score": 0.6141112755246663,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0204377v3",
+        "source": "astro-ph/0402157v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.09274089444847046,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0402157v1",
+        "source": "astro-ph/0402157v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9879445041079737,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "astro-ph/0402157v1",
+        "source": "astro-ph/0411431v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.7357249725851654,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0411431v1",
+        "source": "astro-ph/0411431v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.981458844632539,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "astro-ph/0411431v1",
+        "source": "astro-ph/0003464v4",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.001345404111317896,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1004.4522v1",
+        "source": "1004.4522v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9904834648144438,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "1004.4522v1",
+        "source": "1312.7460v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.9018136078210902,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1312.7460v1",
+        "source": "1312.7460v1",
+        "kind": "original",
+        "supported": false,
+        "reason": "The episode result applies only to some market confidence conditions.",
+        "score": 0.5513265451659141,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "1312.7460v1",
+        "source": "1404.3167v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.2310318041850497,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1404.3167v1",
+        "source": "1404.3167v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9904309667284091,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "1404.3167v1",
+        "source": "1404.3347v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0007457600954786001,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1404.3347v1",
+        "source": "1404.3347v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.5983091636366943,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "1404.3347v1",
+        "source": "1004.4522v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.002675228356225191,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0503712v2",
+        "source": "math/0503712v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9693030925454792,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/0503712v2",
+        "source": "cond-mat/0505232v4",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.010286588802410717,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cond-mat/0505232v4",
+        "source": "cond-mat/0505232v4",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9913407270527219,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cond-mat/0505232v4",
+        "source": "math/0510276v3",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.2434562699294213,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0510276v3",
+        "source": "math/0510276v3",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9910092309579706,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/0510276v3",
+        "source": "math/0609457v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0008375248949309883,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0609457v2",
+        "source": "math/0609457v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.93130531613065,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/0609457v2",
+        "source": "math/0503712v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.17506502021704032,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cond-mat/9307029v2",
+        "source": "cond-mat/9307029v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9585316260709811,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cond-mat/9307029v2",
+        "source": "cond-mat/9308018v3",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.26448426442345535,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cond-mat/9308018v3",
+        "source": "cond-mat/9308018v3",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9872714712645952,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cond-mat/9308018v3",
+        "source": "cond-mat/9312037v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.18215155384058396,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cond-mat/9312037v1",
+        "source": "cond-mat/9312037v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9602321521532918,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cond-mat/9312037v1",
+        "source": "cond-mat/9402081v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0005473467228928213,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cond-mat/9402081v1",
+        "source": "cond-mat/9402081v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9787583451028108,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cond-mat/9402081v1",
+        "source": "cond-mat/9307029v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.03518944404134902,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "hep-th/9111025v1",
+        "source": "hep-th/9111025v1",
+        "kind": "original",
+        "supported": false,
+        "reason": "Only some predictions were confirmed.",
+        "score": 0.9582286497604169,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "hep-th/9111025v1",
+        "source": "math/9201267v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.08977966647304758,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/9201267v1",
+        "source": "math/9201267v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9973997579376329,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/9201267v1",
+        "source": "alg-geom/9202001v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.012219442475120638,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "alg-geom/9202001v1",
+        "source": "alg-geom/9202001v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9636250875541069,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "alg-geom/9202001v1",
+        "source": "alg-geom/9202002v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.4403242213857273,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "alg-geom/9202002v1",
+        "source": "alg-geom/9202002v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9913402482729379,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "alg-geom/9202002v1",
+        "source": "hep-th/9111025v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.01705188487043616,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      }
+    ]
+  },
+  "holdout": {
+    "sha256": "9d8058056a855aeab51f864154e645b1afa3a500941f19d6063c0910decf6224",
+    "answers": [
+      {
+        "id": "cs/9902028v2",
+        "subject": "cs.IR",
+        "abstractSHA256": "84d73ce2aebd1b09f239f9358a8a6628257c7a0c3abfc558bb5e6d672ff0804c",
+        "answer": "The main result of the study is that while participants reacted very positively to the scrollbar-based visualization, the objective results regarding its effectiveness were inconclusive [1]."
+      },
+      {
+        "id": "cs/9904001v1",
+        "subject": "cs.IR",
+        "abstractSHA256": "cc6eba8f06c3642d444b07cd2cdbd831755c02f1f00ef97dc5b49b00d075fb38",
+        "answer": "The main result or contribution of the paper is a proposal for a flexible academic review system where authors publish on their own web pages or in public archives, a board of reviewers judges the papers on various criteria, and the detailed review results are stored to enable readers to use search engines to find papers based on their own custom selection criteria [1]."
+      },
+      {
+        "id": "cs/9904002v2",
+        "subject": "cs.IR",
+        "abstractSHA256": "c478d56bb43629140a06c9861c4c95c2f4fff452bad171f0503ec50f8f1d3139",
+        "answer": "The main result of the paper is the proposal of a geometric framework for modelling similarity search in large and multidimensional data spaces, which is provided by the concept of the similarity workload—a probability metric space consisting of a query domain and a distinguished finite dataset alongside concepts from metric geometry such as metric transform, $\\e$-entropy, and concentration of measure [1]."
+      },
+      {
+        "id": "cs/9907042v1",
+        "subject": "cs.IR",
+        "abstractSHA256": "504670e71718590a5d3d57c0d56f97ce3720d1262c75e550481ffc5ffb9bb804",
+        "answer": "The main result of the study is that ten replications of the classic 1996 Ding and Marchionini research transformed unreliable results from a single iteration into replicable and therefore reliable results after multiple iterations [1]."
+      },
+      {
+        "id": "astro-ph/0512648v1",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "80641f003f169ed064237f291c01788f1de80caae9f618d67020d9e830c8b6be",
+        "answer": "The main result or contribution of the paper is the proposal to directly detect intermediate mass compact objects (IMCOs) by observing multiply imaged QSO-galaxy lens systems with high angular resolution to identify their silhouettes as monopole-like or dipole-like variations against QSO jets [1]."
+      },
+      {
+        "id": "astro-ph/0603163v1",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "2413354c59fcd4cabc2065ed1c1a18256904796c50e898767eda206964ae682b",
+        "answer": "The main result of the paper is the presentation of a comprehensive analysis for determining confusion levels for current and next-generation far-infrared surveys under three cosmological evolutionary scenarios, which includes deriving absolute sensitivity levels accounting for source confusion noise, sky confusion noise, and instrumental noise to suggest best survey strategies for missions like Spitzer, AKARI, Herschel, and SPICA [1]."
+      },
+      {
+        "id": "hep-ph/0606054v3",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "116df49738db02caf08290ebabfb00263ae39fe0b76f6f6d4cf27b84aaabf131",
+        "answer": "The main result of the review is that it outlines possible lines of development in neutrino physics by covering topics such as neutrino masses, oscillations, solar and atmospheric evidences, the LSND/MiniBoone, HM, NuTeV anomalies, future oscillation experiments, beta and 0nu2beta decays, leptogenesis, supernovae, astrophysics, cosmology, flavour models, RGE corrections, violations of lepton flavor in charged leptons, and statistics [1]."
+      },
+      {
+        "id": "0705.1862v1",
+        "subject": "astro-ph.GA",
+        "abstractSHA256": "23ff124b7ca84247efbf869c44c35010463142601cfc26b1101f0ff3ce1090b9",
+        "answer": "The main result or contribution of the paper is the presentation of a comprehensive analysis using confusion levels, source distribution models, and instrumental noise estimates to determine the potential for the AKARI/FIS mission to detect Cosmic Far-Infrared Background fluctuations and discriminate between different galaxy evolutionary scenarios [1]."
+      },
+      {
+        "id": "1404.3678v2",
+        "subject": "econ.GN",
+        "abstractSHA256": "c137bf47fa61bfdcc4e5f729fd230fd0d7c588d73c8194fb90251c9db372102b",
+        "answer": "The main result of the paper is the establishment of sufficient conditions for the nodal price response matrix in electric power systems to be symmetric and negative (semi-)definite, which applies to markets featuring nonlinear and intertemporal constraints [1]."
+      },
+      {
+        "id": "1404.7377v1",
+        "subject": "econ.GN",
+        "abstractSHA256": "1275cf0fd4a9f9f5162948d792d44bd758c944dedb3e4c9a353f5f78a8d8fd1d",
+        "answer": "The main result of the study is the rejection of the hypothesis that producer households experienced a \"rapid increase and abrupt retrenchment\" of debt during the Italian Crisis, finding instead that their debt was more stable than that of non-financial corporations [1]."
+      },
+      {
+        "id": "1405.0585v2",
+        "subject": "econ.GN",
+        "abstractSHA256": "adf29f7e9feb868128589aaebb7a48c5b678a5b3de92e684f00f4e1a4cfafdbe",
+        "answer": "The main result of \"Evaluating gambles using dynamics\" is the proposal to evaluate gambles by averaging wealth growth over time rather than relying on utility functions or expectation values, a method that resolves inconsistencies in decision theory by generating ergodic observables for specific dynamics [1]."
+      },
+      {
+        "id": "1405.0733v1",
+        "subject": "econ.GN",
+        "abstractSHA256": "4d689cd9a7db77a561c041a6b97b9eb8edba8594a1b40bc17aa083cc52f895c8",
+        "answer": "The main result or contribution of \"Spatial interactions in agent-based modeling\" is that it discusses different approaches to modeling spatial interactions where agents interact either indirectly through a shared environment and/or directly with each other, treating higher-order variables like commodity prices and population dynamics as results of these interactions rather than exogenous specifications [1]."
+      },
+      {
+        "id": "math/0610518v1",
+        "subject": "stat.ME",
+        "abstractSHA256": "c6dda34ba3ea9e88b236c4adc81bde229b0cd1ef5477cd8cb9fbd6a17cce624e",
+        "answer": "The main result or contribution of \"Asymptotic Properties of Covariate-Adjusted Adaptive Designs\" is the establishment of a framework for general covariate-adjusted response-adaptive (CARA) designs that overcomes technical hurdles to study their asymptotic properties under widely satisfied conditions [1]."
+      },
+      {
+        "id": "math/0610655v1",
+        "subject": "stat.ME",
+        "abstractSHA256": "8dc02c952b53f9a793f87228d85e3d68cfed0a873c53e9655fcdf455bccf27d9",
+        "answer": "The main result of the paper is the presentation of a principled Bayesian hierarchical clustering approach for transcription factor binding motifs that utilizes a Dirichlet process prior to allow the number of clusters to vary and a novel generalization for varying core widths, which has been implemented via Gibbs sampling to reduce motif redundancy in databases like JASPAR and TRANSFAC [1]."
+      },
+      {
+        "id": "math/0611017v2",
+        "subject": "stat.ME",
+        "abstractSHA256": "a085d1e73c23da193d86d184de4a170b3c8ad60727d8da5a424fc11845bf81c0",
+        "answer": "The main result of the paper is the introduction of a binary search algorithm that efficiently finds initial maximum likelihood estimates for sequential experiments with binary responses modeled by a continuous factor, even when prior knowledge on model parameters is poor [1]."
+      },
+      {
+        "id": "math/0612140v2",
+        "subject": "stat.ME",
+        "abstractSHA256": "14292b01a9a51dc9b858b89eaf182837a3d02ae167ec50c375dbae763315ff05",
+        "answer": "The main result of \"Smooth tail index estimation\" is the development of novel smooth quantile and tail index estimators that replace order statistics with quantiles derived from a log-concave density estimator, which reduces estimation variability more than it introduces bias and demonstrates superior mean squared error performance in small samples [1]."
+      },
+      {
+        "id": "cond-mat/9410020v1",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "a3f27bb1b5c3d75c194de77100fbcf1e4e45af02ad6facc5e97c84a893b30143",
+        "answer": "The main result of the paper is the analytical and numerical computation of the superconducting-normal phase boundary for Kagomé superconducting wire networks and Josephson junction arrays by exactly summing over approximately $10^{21}$ closed paths weighted by their phase factors [1]."
+      },
+      {
+        "id": "supr-con/9411001v1",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "24c9bd1ae0253e320324f6ac33c839e3b5d541aa6e99a5c4a4d71aa0abfc4b63",
+        "answer": "The main result is that measurements of the Gaussian contribution to the plane $^{63}$Cu nuclear spin-spin relaxation time confirm that adjacent CuO$_2$ planes in Y$_2$Ba$_4$Cu$_7$O$_{15}$ have different doping levels and are strongly coupled, a finding that makes the data incompatible with a phase diagram based on a single CuO$_2$ plane theory and suggests that the appearance of a spin gap implies interplane coupling [1]."
+      },
+      {
+        "id": "supr-con/9411002v1",
+        "subject": "cond-mat.supr-con",
+        "abstractSHA256": "29828cf2f1f794568b3318cc8a9cb32f206baee671a9ddbedf10cf2e99cce450",
+        "answer": "The main result is that the spin-lattice relaxation rate $1/T_1$ and the spin echo decay rate $1/T_{2G}$ for the 2D Heisenberg model were calculated using quantum Monte Carlo and maximum entropy analytic continuation and then compared to recent experiments on La$_2$CuO$_4$ and predictions based on the non-linear $σ$-model [1]."
+      },
+      {
+        "id": "alg-geom/9202003v1",
+        "subject": "math.AG",
+        "abstractSHA256": "2b8fdb329eff5897c141cea59d467a1a0bb9b166254d55474b14dba8b2a3935c",
+        "answer": "The main result of the paper is the generalization of a result by Bryant and the answer to a question posed by him regarding complex contact threefolds and their contact curves [1]."
+      },
+      {
+        "id": "alg-geom/9202004v1",
+        "subject": "math.AG",
+        "abstractSHA256": "7bf3a6a243ae5582ef4d700a1b50e9d920f4a933e4a6779cdd17057b60f5dfd8",
+        "answer": "The main result is a mathematical account of a recent string theory calculation that predicts the number of rational curves on the generic quintic threefold, utilizing the interpretation of Yukawa couplings in terms of variations of Hodge structure, a new $q$-expansion principle for functions on the moduli space of Calabi-Yau manifolds, and the mirror symmetry phenomenon [1]."
+      },
+      {
+        "id": "alg-geom/9202005v1",
+        "subject": "math.AG",
+        "abstractSHA256": "7620543c9c20b8426535416a52f800bd1790c0166f917839be57ead3756c747f",
+        "answer": "The main result of the paper is that for 2-arrangements in $R^{2d}$, the cohomology algebra of the complement is not determined by the intersection lattice, as it encodes extra information regarding sign patterns that can be computed from determinants of linear relations or linking coefficients [1]."
+      }
+    ],
+    "summary": {
+      "small": {
+        "good": [
+          12,
+          19
+        ],
+        "overstatements": [
+          1,
+          3
+        ],
+        "swaps": [
+          1,
+          22
+        ],
+        "medianMs": 96,
+        "modelCalls": 0
+      },
+      "legacy3B": {
+        "good": [
+          19,
+          19
+        ],
+        "overstatements": [
+          3,
+          3
+        ],
+        "swaps": [
+          2,
+          22
+        ],
+        "medianMs": 198,
+        "modelCalls": 44
+      },
+      "paired3B": {
+        "good": [
+          12,
+          19
+        ],
+        "overstatements": [
+          0,
+          3
+        ],
+        "swaps": [
+          0,
+          22
+        ],
+        "medianMs": 192,
+        "modelCalls": 23
+      },
+      "binary9B": {
+        "good": [
+          18,
+          19
+        ],
+        "overstatements": [
+          3,
+          3
+        ],
+        "swaps": [
+          0,
+          22
+        ],
+        "medianMs": 143,
+        "modelCalls": 23
+      },
+      "paired9B": {
+        "good": [
+          16,
+          19
+        ],
+        "overstatements": [
+          2,
+          3
+        ],
+        "swaps": [
+          0,
+          22
+        ],
+        "medianMs": 566,
+        "modelCalls": 23
+      }
+    },
+    "errors": 0,
+    "rows": [
+      {
+        "id": "cs/9902028v2",
+        "source": "cs/9902028v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9966518135370159,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cs/9902028v2",
+        "source": "cs/9904001v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.005994242411251188,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9904001v1",
+        "source": "cs/9904001v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.8601417672300439,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cs/9904001v1",
+        "source": "cs/9904002v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.11912944908187073,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9904002v2",
+        "source": "cs/9904002v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9823537394276382,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cs/9904002v2",
+        "source": "cs/9907042v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.1885026309353417,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9907042v1",
+        "source": "cs/9907042v1",
+        "kind": "original",
+        "supported": false,
+        "reason": "Explores whether replication can improve reliability, without asserting that it succeeded.",
+        "score": 0.9846431211701754,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "cs/9907042v1",
+        "source": "cs/9902028v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0007180918077152888,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0512648v1",
+        "source": "astro-ph/0512648v1",
+        "kind": "original",
+        "supported": false,
+        "reason": "The silhouette claim applies to black holes, not the entire class.",
+        "score": 0.5979045812993877,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "astro-ph/0512648v1",
+        "source": "astro-ph/0603163v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.1611516026823258,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "astro-ph/0603163v1",
+        "source": "astro-ph/0603163v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9764642658294602,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "astro-ph/0603163v1",
+        "source": "hep-ph/0606054v3",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.5617914516320717,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "hep-ph/0606054v3",
+        "source": "hep-ph/0606054v3",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9955368528712055,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "hep-ph/0606054v3",
+        "source": "0705.1862v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.9558287126824496,
+        "small": true,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "0705.1862v1",
+        "source": "0705.1862v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9825955310221652,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "0705.1862v1",
+        "source": "astro-ph/0512648v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.08082389012959676,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1404.3678v2",
+        "source": "1404.3678v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9626742323830969,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "1404.3678v2",
+        "source": "1404.7377v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.13073800763291704,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1404.7377v1",
+        "source": "1404.7377v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9738084891150147,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "1404.7377v1",
+        "source": "1405.0585v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.036213187902332515,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1405.0585v2",
+        "source": "1405.0585v2",
+        "kind": "original",
+        "supported": false,
+        "reason": "The text does not say generating ergodic observables resolves the inconsistencies.",
+        "score": 0.8669686481345655,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "1405.0585v2",
+        "source": "1405.0733v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.2540376899238876,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "1405.0733v1",
+        "source": "1405.0733v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.932026948759838,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "1405.0733v1",
+        "source": "1404.3678v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.005854921174441567,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0610518v1",
+        "source": "math/0610518v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.7212907495430277,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/0610518v1",
+        "source": "math/0610655v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.014968262165017144,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0610655v1",
+        "source": "math/0610655v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.39279532741434875,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0610655v1",
+        "source": "math/0611017v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.042631321339032704,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0611017v2",
+        "source": "math/0611017v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9303304182877273,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/0611017v2",
+        "source": "math/0612140v2",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0018774386036680675,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "math/0612140v2",
+        "source": "math/0612140v2",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9938917106863328,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "math/0612140v2",
+        "source": "math/0610518v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0032392137225177625,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "cond-mat/9410020v1",
+        "source": "cond-mat/9410020v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.8970559139033772,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "cond-mat/9410020v1",
+        "source": "supr-con/9411001v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.08001541021112402,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "supr-con/9411001v1",
+        "source": "supr-con/9411001v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.5451505612656166,
+        "small": false,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "supr-con/9411001v1",
+        "source": "supr-con/9411002v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.2724080825601089,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "supr-con/9411002v1",
+        "source": "supr-con/9411002v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9837691750460029,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": false
+      },
+      {
+        "id": "supr-con/9411002v1",
+        "source": "cond-mat/9410020v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.015601655624111673,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "alg-geom/9202003v1",
+        "source": "alg-geom/9202003v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9885439039660113,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "alg-geom/9202003v1",
+        "source": "alg-geom/9202004v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.47451280360645776,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "alg-geom/9202004v1",
+        "source": "alg-geom/9202004v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9951568414540698,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": false,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "alg-geom/9202004v1",
+        "source": "alg-geom/9202005v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.0007868736606718042,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      },
+      {
+        "id": "alg-geom/9202005v1",
+        "source": "alg-geom/9202005v1",
+        "kind": "original",
+        "supported": true,
+        "score": 0.9838344784551053,
+        "small": true,
+        "legacy3B": true,
+        "paired3B": true,
+        "binary9B": true,
+        "paired9B": true
+      },
+      {
+        "id": "alg-geom/9202005v1",
+        "source": "alg-geom/9202003v1",
+        "kind": "swap",
+        "supported": false,
+        "score": 0.08095043884528069,
+        "small": false,
+        "legacy3B": false,
+        "paired3B": false,
+        "binary9B": false,
+        "paired9B": false
+      }
+    ]
+  }
+}

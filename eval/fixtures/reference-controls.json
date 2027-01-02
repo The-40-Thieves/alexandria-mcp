@@ -1,0 +1,605 @@
+{
+  "date": "2026-12-30",
+  "sample": "Fixed titles and generated citation controls in scripts/reference-controls.mjs. Synthetic references are benchmark inputs only.",
+  "restSearch": [
+    {
+      "title": "Attention Is All You Need",
+      "rank": 1,
+      "ms": 645,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Language Models are Few-Shot Learners",
+      "rank": 1,
+      "ms": 447,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "rank": 1,
+      "ms": 378,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Denoising Diffusion Probabilistic Models",
+      "rank": 2,
+      "ms": 309,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "rank": 1,
+      "ms": 376,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Generative Adversarial Networks",
+      "rank": 1,
+      "ms": 345,
+      "credits": "10",
+      "usd": 0.001
+    }
+  ],
+  "rest": {
+    "label": "REST references",
+    "ms": 2623,
+    "cost": 0.025,
+    "rows": [
+      {
+        "kind": "doi",
+        "index": 0,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "doi",
+        "index": 1,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "doi",
+        "index": 2,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "doi",
+        "index": 3,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "doi",
+        "index": 4,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "doi",
+        "index": 5,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "title",
+        "index": 6,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "title",
+        "index": 7,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "title",
+        "index": 8,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "title",
+        "index": 9,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "uncertain",
+        "exactPositive": true
+      },
+      {
+        "kind": "title",
+        "index": 10,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "uncertain",
+        "exactPositive": true
+      },
+      {
+        "kind": "title",
+        "index": 11,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": true
+      },
+      {
+        "kind": "conflict",
+        "index": 12,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "conflict",
+        "index": 13,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "conflict",
+        "index": 14,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "conflict",
+        "index": 15,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "conflict",
+        "index": 16,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "conflict",
+        "index": 17,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 18,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": true,
+        "status": "uncertain",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 19,
+        "candidate": false,
+        "sameTitle": false,
+        "flagged": false,
+        "status": "not_found",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 20,
+        "candidate": true,
+        "sameTitle": true,
+        "flagged": false,
+        "status": "found",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 21,
+        "candidate": false,
+        "sameTitle": false,
+        "flagged": false,
+        "status": "not_found",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 22,
+        "candidate": false,
+        "sameTitle": false,
+        "flagged": false,
+        "status": "not_found",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 23,
+        "candidate": false,
+        "sameTitle": false,
+        "flagged": false,
+        "status": "not_found",
+        "exactPositive": false
+      },
+      {
+        "kind": "invented",
+        "index": 24,
+        "candidate": false,
+        "sameTitle": false,
+        "flagged": false,
+        "status": "not_found",
+        "exactPositive": false
+      }
+    ],
+    "budgetDelta": 0.025
+  },
+  "mcp": [
+    {
+      "label": "Attention Is All You Need",
+      "ms": 167,
+      "budgetDelta": 0.002,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Language Models are Few-Shot Learners",
+      "ms": 207,
+      "budgetDelta": 0.002,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Deep Residual Learning for Image Recognition",
+      "ms": 140,
+      "budgetDelta": 0.002,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Denoising Diffusion Probabilistic Models",
+      "ms": 161,
+      "budgetDelta": 0.002,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "ms": 139,
+      "budgetDelta": 0.002,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Generative Adversarial Networks",
+      "ms": 164,
+      "budgetDelta": 0.002,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "25 references",
+      "ms": 844,
+      "budgetDelta": 0.026,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "shape": [
+        "summary",
+        "results"
+      ],
+      "count": 25,
+      "rows": [
+        {
+          "kind": "doi",
+          "index": 0,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "doi",
+          "index": 1,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "doi",
+          "index": 2,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "doi",
+          "index": 3,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "doi",
+          "index": 4,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "doi",
+          "index": 5,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "title",
+          "index": 6,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "title",
+          "index": 7,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "title",
+          "index": 8,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "title",
+          "index": 9,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "uncertain",
+          "exactPositive": true
+        },
+        {
+          "kind": "title",
+          "index": 10,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "uncertain",
+          "exactPositive": true
+        },
+        {
+          "kind": "title",
+          "index": 11,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": true
+        },
+        {
+          "kind": "conflict",
+          "index": 12,
+          "candidate": true,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": false
+        },
+        {
+          "kind": "conflict",
+          "index": 13,
+          "candidate": true,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": false
+        },
+        {
+          "kind": "conflict",
+          "index": 14,
+          "candidate": true,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": false
+        },
+        {
+          "kind": "conflict",
+          "index": 15,
+          "candidate": true,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": false
+        },
+        {
+          "kind": "conflict",
+          "index": 16,
+          "candidate": true,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": false
+        },
+        {
+          "kind": "conflict",
+          "index": 17,
+          "candidate": true,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "exact",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 18,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "uncertain",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 19,
+          "candidate": false,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "none",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 20,
+          "candidate": true,
+          "sameTitle": true,
+          "flagged": false,
+          "status": "likely",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 21,
+          "candidate": false,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "none",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 22,
+          "candidate": false,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "none",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 23,
+          "candidate": false,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "none",
+          "exactPositive": false
+        },
+        {
+          "kind": "invented",
+          "index": 24,
+          "candidate": false,
+          "sameTitle": false,
+          "flagged": false,
+          "status": "none",
+          "exactPositive": false
+        }
+      ],
+      "firstFields": [
+        "input",
+        "match",
+        "matched_on",
+        "work"
+      ],
+      "control": [
+        {
+          "confidence": 0.06
+        },
+        {}
+      ]
+    },
+    {
+      "label": "26 references",
+      "ms": 33,
+      "budgetDelta": 0,
+      "error": true,
+      "cost": null,
+      "credits": null,
+      "shape": [],
+      "validationError": true
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/*.ts", "scripts/rewrite-relative-js-imports.mjs", "src/sources/all.ts"],
+  "entry": [
+    "scripts/*.ts",
+    "scripts/rewrite-relative-js-imports.mjs",
+    "scripts/local-qwen.mjs",
+    "scripts/generate-local-answers.mjs",
+    "src/sources/all.ts"
+  ],
   "ignoreExportsUsedInFile": true
 }

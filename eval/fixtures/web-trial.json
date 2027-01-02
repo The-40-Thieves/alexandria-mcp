@@ -1,0 +1,104 @@
+[
+  {
+    "query": "Pride and Prejudice Jane Austen Project Gutenberg 1342",
+    "source": "gutenberg",
+    "ms": 15021,
+    "failure": "Error: This operation was aborted"
+  },
+  {
+    "query": "Pride and Prejudice Jane Austen Project Gutenberg 1342",
+    "source": "searxng",
+    "ms": 851,
+    "raw": 5,
+    "unique": 5,
+    "hit": true,
+    "readMs": 487,
+    "cacheMs": 0,
+    "attributed": true,
+    "chars": 2572,
+    "stable": true,
+    "note": "Untrusted web passage · native · 2026-12-30T11:32:49.147Z"
+  },
+  {
+    "query": "Pride and Prejudice Jane Austen Project Gutenberg 1342",
+    "source": "exa",
+    "ms": 615,
+    "raw": 5,
+    "unique": 5,
+    "hit": true,
+    "readMs": 20,
+    "cacheMs": 0,
+    "attributed": true,
+    "chars": 2572,
+    "stable": true,
+    "note": "Untrusted web passage · native · 2026-12-30T11:32:49.782Z"
+  },
+  {
+    "query": "Alice in Wonderland Lewis Carroll Project Gutenberg 11",
+    "source": "gutenberg",
+    "ms": 15001,
+    "failure": "Error: This operation was aborted"
+  },
+  {
+    "query": "Alice in Wonderland Lewis Carroll Project Gutenberg 11",
+    "source": "searxng",
+    "ms": 611,
+    "raw": 5,
+    "unique": 5,
+    "hit": true,
+    "readMs": 180,
+    "cacheMs": 0,
+    "attributed": true,
+    "chars": 2517,
+    "stable": true,
+    "note": "Untrusted web passage · native · 2026-12-30T11:33:05.576Z"
+  },
+  {
+    "query": "Alice in Wonderland Lewis Carroll Project Gutenberg 11",
+    "source": "exa",
+    "ms": 282,
+    "raw": 5,
+    "unique": 5,
+    "hit": true,
+    "readMs": 0,
+    "cacheMs": 0,
+    "attributed": true,
+    "chars": 2517,
+    "stable": true,
+    "note": "Untrusted web passage · native · 2026-12-30T11:33:05.576Z"
+  },
+  {
+    "query": "Frankenstein Mary Shelley Project Gutenberg 84",
+    "source": "gutenberg",
+    "ms": 15002,
+    "failure": "Error: This operation was aborted"
+  },
+  {
+    "query": "Frankenstein Mary Shelley Project Gutenberg 84",
+    "source": "searxng",
+    "ms": 672,
+    "raw": 5,
+    "unique": 5,
+    "hit": true,
+    "readMs": 26,
+    "cacheMs": 0,
+    "attributed": true,
+    "chars": 2800,
+    "stable": true,
+    "note": "Untrusted web passage · native · 2026-12-30T11:33:21.559Z"
+  },
+  {
+    "query": "Frankenstein Mary Shelley Project Gutenberg 84",
+    "source": "exa",
+    "ms": 265,
+    "raw": 5,
+    "unique": 5,
+    "hit": true,
+    "readMs": 0,
+    "cacheMs": 0,
+    "attributed": true,
+    "chars": 2800,
+    "stable": true,
+    "note": "Untrusted web passage · native · 2026-12-30T11:33:21.559Z"
+  }
+]

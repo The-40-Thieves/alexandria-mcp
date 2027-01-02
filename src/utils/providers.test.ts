@@ -42,6 +42,10 @@ function startFakeServer(onChat: ChatHandler): Promise<FakeServer> {
           chatCalls += 1;
           chatRequests.push({ body, headers: req.headers });
           const { status, body: respBody } = onChat(chatCalls, body);
+          if (status === 0) {
+            req.socket.destroy();
+            return;
+          }
           res.writeHead(status, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify(respBody));
           return;
@@ -124,13 +128,13 @@ test('roleConfig', async (t) => {
     const router = roleConfig('router');
     assert.equal(router.baseURL, 'https://api.openai.com/v1');
     assert.equal(router.apiKey, 'sk-test');
-    assert.equal(router.model, 'gpt-4o-mini');
+    assert.equal(router.model, 'gpt-6-luna');
     assert.equal(router.fallback, undefined, 'no gateway configured, so no fallback needed');
 
-    assert.equal(roleConfig('synth').model, 'gpt-4o-mini');
-    assert.equal(roleConfig('research').model, 'gpt-4o');
+    assert.equal(roleConfig('synth').model, 'gpt-6-luna');
+    assert.equal(roleConfig('research').model, 'gpt-6-luna');
     assert.equal(roleConfig('embeddings').model, 'text-embedding-3-small');
-    assert.equal(roleConfig('rerank').model, 'gpt-4o-mini', 'rerank defaults to the same as synth');
+    assert.equal(roleConfig('rerank').model, 'gpt-6-luna', 'rerank defaults to the same as synth');
   });
 
   await t.test('with no key anywhere, apiKey is empty and baseURL still defaults', () => {
@@ -208,7 +212,7 @@ test('roleConfig', async (t) => {
       assert.equal(router.fallback?.baseURL, 'https://api.openai.com/v1');
       assert.equal(router.fallback?.apiKey, 'sk-direct');
       // Same default model on both sides here: nothing overrode it.
-      assert.equal(router.fallback?.model, 'gpt-4o-mini');
+      assert.equal(router.fallback?.model, 'gpt-6-luna');
     },
   );
 
@@ -244,11 +248,11 @@ test('roleConfig', async (t) => {
       assert.ok(router.fallback);
       assert.equal(router.fallback?.baseURL, 'https://api.openai.com/v1');
       assert.notEqual(router.fallback?.model, router.model);
-      assert.equal(router.fallback?.model, 'gpt-4o-mini', 'the role default');
+      assert.equal(router.fallback?.model, 'gpt-6-luna', 'the role default');
 
       // Per-role defaults, not the router's, for the other roles.
       process.env.ALEXANDRIA_RESEARCH_MODEL = 'litellm/llama-3.1-70b';
-      assert.equal(roleConfig('research').fallback?.model, 'gpt-4o');
+      assert.equal(roleConfig('research').fallback?.model, 'gpt-6-luna');
       process.env.ALEXANDRIA_EMBEDDINGS_MODEL = 'bge-m3';
       assert.equal(roleConfig('embeddings').fallback?.model, 'text-embedding-3-small');
     },
@@ -259,12 +263,12 @@ test('roleConfig', async (t) => {
     clearAlexandriaEnv();
     process.env.ALEXANDRIA_BASE_URL = 'https://api.openai.com/v1';
     process.env.ALEXANDRIA_API_KEY = 'sk-project-scoped';
-    process.env.ALEXANDRIA_ROUTER_MODEL = 'gpt-4o';
+    process.env.ALEXANDRIA_ROUTER_MODEL = 'custom-model';
     process.env.OPENAI_API_KEY = 'sk-direct';
 
     const router = roleConfig('router');
     assert.ok(router.fallback);
-    assert.equal(router.fallback?.model, 'gpt-4o');
+    assert.equal(router.fallback?.model, 'custom-model');
   });
 
   await t.test('no fallback is attached when there is no gateway configured', () => {
@@ -492,6 +496,118 @@ test('chatJSON', async (t) => {
       openaiBaseUrlOverride.value = 'https://api.openai.com/v1';
     },
   );
+});
+
+interface OpenAIRequest {
+  model: string;
+  reasoning_effort?: string;
+  response_format?: unknown;
+  messages: Array<{ role: string; content: string }>;
+}
+
+void test('direct chat and gateway failover use the right wire contract', async (t) => {
+  const originalEnv = { ...process.env };
+  const originalBase = openaiBaseUrlOverride.value;
+  t.after(() => {
+    process.env = originalEnv;
+    openaiBaseUrlOverride.value = originalBase;
+  });
+  const schema = z.strictObject({ ok: z.boolean() });
+  for (const role of ['router', 'research', 'synth', 'verify', 'rerank'] as const) {
+    await t.test(role, async (t) => {
+      clearAlexandriaEnv();
+      const gateway = await startFakeServer(() => ({
+        status: role === 'router' || role === 'synth' ? 0 : 503,
+        body: { error: { message: 'down' } },
+      }));
+      const direct = await startFakeServer((n) => ({
+        status: 200,
+        body: chatCompletion(
+          role === 'synth' ? 'text' : n === 1 ? '{"ok":true,"extra":1}' : '{"ok":true}',
+        ),
+      }));
+      t.after(() => gateway.close());
+      t.after(() => direct.close());
+      openaiBaseUrlOverride.value = direct.url;
+      process.env.ALEXANDRIA_BASE_URL = gateway.url;
+      process.env.ALEXANDRIA_API_KEY = 'gateway-key';
+      process.env.ALEXANDRIA_GATEWAY_ID = 'gateway-id';
+      process.env.OPENAI_API_KEY = 'direct-key';
+      const configuredRole = role === 'verify' ? 'synth' : role;
+      process.env[`ALEXANDRIA_${configuredRole.toUpperCase()}_MODEL`] = 'gateway/alias';
+      if (role === 'synth') {
+        assert.equal(await chatText(role, 'sys', 'user'), 'text');
+      } else {
+        assert.deepEqual(await chatJSON(role, 'sys', 'user', schema), { ok: true });
+      }
+      assert.equal(gateway.chatRequests.length, 1);
+      const primary = gateway.chatRequests[0];
+      assert.equal(primary.headers.authorization, 'Bearer gateway-key');
+      assert.equal(primary.headers['cf-aig-gateway-id'], 'gateway-id');
+      assert.equal((primary.body as { model: string }).model, 'gateway/alias');
+      assert.ok(!('reasoning_effort' in (primary.body as object)));
+      assert.equal(direct.chatRequests.length, role === 'synth' ? 1 : 2);
+      for (const [i, request] of direct.chatRequests.entries()) {
+        assert.equal(request.headers.authorization, 'Bearer direct-key');
+        assert.equal(request.headers['cf-aig-gateway-id'], undefined);
+        assert.doesNotMatch(JSON.stringify(request.body), /gateway/);
+        const body = request.body as OpenAIRequest;
+        assert.equal(body.model, 'gpt-6-luna');
+        assert.equal(body.reasoning_effort, 'none');
+        assert.deepEqual(
+          body.messages.map((m) => m.role),
+          ['system', 'user'],
+        );
+        if (i === 0) assert.equal(body.messages[1].content, 'user');
+        else assert.match(body.messages[1].content, /previous response was invalid/);
+        assert.deepEqual(
+          body.response_format,
+          role === 'synth' ? undefined : { type: 'json_object' },
+        );
+        if (role !== 'synth') assert.match(body.messages[0].content, /JSON/);
+      }
+    });
+  }
+  await t.test('explicit direct model and same endpoint alternate key survive a 503', async (t) => {
+    clearAlexandriaEnv();
+    const direct = await startFakeServer((n) =>
+      n === 1
+        ? { status: 503, body: { error: { message: 'down' } } }
+        : { status: 200, body: chatCompletion('done') },
+    );
+    t.after(() => direct.close());
+    openaiBaseUrlOverride.value = direct.url;
+    process.env.ALEXANDRIA_RESEARCH_BASE_URL = `${direct.url}/`;
+    process.env.ALEXANDRIA_RESEARCH_MODEL = 'custom-model';
+    process.env.ALEXANDRIA_RESEARCH_API_KEY = 'first';
+    process.env.ALEXANDRIA_GATEWAY_ID = 'unrelated-gateway';
+    process.env.OPENAI_API_KEY = 'second';
+    assert.equal(await chatText('research', 'sys', 'user'), 'done');
+    assert.deepEqual(
+      direct.chatRequests.map((r) => r.headers.authorization),
+      ['Bearer first', 'Bearer second'],
+    );
+    for (const r of direct.chatRequests) {
+      assert.equal(r.headers['cf-aig-gateway-id'], undefined);
+      assert.equal((r.body as OpenAIRequest).model, 'custom-model');
+      assert.equal((r.body as OpenAIRequest).reasoning_effort, undefined);
+    }
+  });
+  await t.test('a second transport failure terminates the chain', async (t) => {
+    clearAlexandriaEnv();
+    const fail = () => ({ status: 503, body: { error: { message: 'down' } } });
+    const gateway = await startFakeServer(fail);
+    const direct = await startFakeServer(fail);
+    t.after(() => gateway.close());
+    t.after(() => direct.close());
+    openaiBaseUrlOverride.value = direct.url;
+    process.env.ALEXANDRIA_BASE_URL = gateway.url;
+    process.env.ALEXANDRIA_API_KEY = 'first';
+    process.env.OPENAI_API_KEY = 'second';
+    await assert.rejects(chatJSON('router', 'sys', 'user', schema), /503/);
+    assert.equal(gateway.chatRequests.length, 1);
+    assert.equal(direct.chatRequests.length, 1);
+  });
 });
 
 test('chatText', async (t) => {

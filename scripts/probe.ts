@@ -22,6 +22,11 @@ export interface ProbeResult {
 export const EXPECTED_EMPTY = new Set<string>(['webfetch']);
 
 export const PROBE_QUERIES: Record<string, string> = {
+  imf: 'export',
+  oecd: 'education',
+  epo: 'solar',
+  uspto: 'solar',
+  hathitrust: 'isbn:9780679783268',
   gallica: 'histoire des sciences',
   projectruneberg: 'Ibsen',
   cervantes: 'Quijote',

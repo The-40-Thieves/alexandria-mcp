@@ -1,9 +1,8 @@
 # Minimal image for the docker/mcp-registry submission (servers/alexandria).
 # Docker builds this from the pinned commit at the repo root, so this file
 # must be committed as `Dockerfile` before the registry PR is opened.
-# Runtime deps are pure JS; SQLite comes from node:sqlite (built in), so
-# node:26-alpine needs no build toolchain.
-FROM node:26-alpine
+# The native ONNX runtime and sqlite-vec require glibc on Linux.
+FROM node:26-bookworm-slim
 
 WORKDIR /app
 

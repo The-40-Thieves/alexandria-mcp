@@ -81,6 +81,11 @@ const DEFAULT_CACHE_MAX = 500;
 // the split point - defined here (not resultCache.ts, which imports FROM
 // this module) so both sides share one source of truth instead of two
 // copies of the literal string drifting apart.
+// freeSearch also probes the store directly. Never reuse or retain Trove rows.
+function liveOnly(key: string) {
+  return key.startsWith('trove|') || key.startsWith('read|trove|');
+}
+
 export const ROUTING_CACHE_KEY_PREFIX = 'routing-decision|';
 
 function isRoutingCacheKey(key: string): boolean {
@@ -147,6 +152,7 @@ export class MemoryStateStore implements StateStore {
   }
 
   getCache<T>(key: string, now = Date.now()): T | undefined {
+    if (liveOnly(key)) return undefined;
     const entry = this.cache.get(key);
     if (!entry) return undefined;
     if (entry.expiresAt <= now) {
@@ -157,6 +163,7 @@ export class MemoryStateStore implements StateStore {
   }
 
   setCache<T>(key: string, value: T, expiresAt: number, now = Date.now()): void {
+    if (liveOnly(key)) return;
     // Expired-but-not-yet-evicted rows must not count against the cap -
     // otherwise a burst of short-TTL entries that have already logically
     // expired can still crowd out a fresh one (final wave, A8/A9). `now`
@@ -251,6 +258,8 @@ export class SqliteStateStore implements StateStore {
     // siblings) with the process umask, so tighten all of them to
     // owner-only here, after they exist (final wave, A5).
     secureSqliteFile(dbPath);
+    // Remove old Trove responses on open, preserving usage counters and other sources.
+    this.db.exec("DELETE FROM cache WHERE key GLOB 'trove|*' OR key GLOB 'read|trove|*'");
   }
 
   getQuota(source: string, day: string): number {
@@ -293,6 +302,7 @@ export class SqliteStateStore implements StateStore {
   }
 
   getCache<T>(key: string, now = Date.now()): T | undefined {
+    if (liveOnly(key)) return undefined;
     const row = this.db.prepare('SELECT value, expiresAt FROM cache WHERE key = ?').get(key) as
       | { value: string; expiresAt: number }
       | undefined;
@@ -319,6 +329,7 @@ export class SqliteStateStore implements StateStore {
   }
 
   setCache<T>(key: string, value: T, expiresAt: number, now = Date.now()): void {
+    if (liveOnly(key)) return;
     // Expired-but-not-yet-evicted rows must not count against the cap
     // (final wave, A8/A9). See MemoryStateStore's setCache for why `now`
     // is threaded through rather than read from the clock a second time.

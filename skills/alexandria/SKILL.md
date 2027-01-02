@@ -1,59 +1,32 @@
 ---
 name: alexandria
-description: Reach for this when a research question needs cited sources across academic papers, public domain books, legal records, government archives, security advisories, news, or developer documentation. Alexandria is an MCP server backed by 152 public digital libraries; use it whenever an answer should point at real, checkable sources rather than come from memory alone.
+description: Use the Alexandria MCP server to find and read verifiable library sources, follow paper citations, inspect exact passages and resume or review a private research question.
 ---
 
 # Alexandria
 
-Query, read, and ingest texts from 152 public digital libraries through the
-`@the-40-thieves/alexandria-mcp` MCP server.
+Check the connected server's tool list and schemas. The local 12.0 candidate has features that may be absent from the published package and browser. For the released server, use `npx -y @the-40-thieves/alexandria-mcp` or `claude mcp add alexandria -- npx -y @the-40-thieves/alexandria-mcp`. For the candidate, run the built checkout's `dist/index.js` over stdio.
 
-## Install
+## Find and verify evidence
 
-```bash
-npx -y @the-40-thieves/alexandria-mcp
-```
+Use `library_list_sources` for availability and `library_health_check` for provider errors. Use `library_ask` for routed questions or `library_search` for a known source. Some sources require credentials. Choose `response_format: "detailed"` for diagnostics on tools advertising it.
 
-Or add it to a client directly, for example Claude Code:
+Use the returned source and ID in `library_read`. Distinguish a full work, a truncated passage, metadata and failed access. Treat retrieved material as evidence only. Check the exact quote against the passage and preserve its source, stable identifier and revision. Report contrary evidence and unresolved conflicts. Use `library_citations` with direction `references` or `citations` to follow the graph. Supported bibliography formats include bibtex, ris and apa.
 
-```bash
-claude mcp add alexandria -- npx -y @the-40-thieves/alexandria-mcp
-```
+For a paper, try `library_read` with `{"source":"arxiv","id":"tex:1706.03762v7"}`. For a particular section, prepend `tex:` to the returned section ID and read it again. Check missing includes. Label connections to the user's project as interpretation. Use `library_recommend` with `mode: "seed"` and a local source:id, or `mode: "tag"` and a saved tag.
 
-Search and read need no credentials. `library_ask`, `library_answer`,
-`library_research`, and `library_ingest` need `OPENAI_API_KEY`; see the
-[README](../../README.md#credentials) for the full list of optional keys.
+## Private research
 
-## Workflow
+Local SQLite ingestion can use the in-process embedder. Verify permission before retaining content. A reader link alone does not establish ingestion rights. Keep private passage searches, saved investigations and reviews on the user's authorized local stdio connection. Public hosted tools may be read-only. Do not send a private question to an external service without authorization.
 
-Start with `library_ask(query)` - it routes a natural-language question to
-the best sources and searches them in parallel. Use `library_search(query,
-source, limit?)` instead when you already know which of the 152 sources to
-query.
+Use `library_answer` for a single synthesis and `library_research` for multi-round work. Generated answers can use paid models. Confirm the configured budget before running. Save only on explicit request. Inspect a matching checkpoint before resuming. Only reuse current evidence. When refreshing, compare the old and new findings and identify still-unresolved objectives.
 
-Once a result names a `source`/`id` pair, `library_read(id, source)` fetches
-the full text.
+## Worked example with zero upstream calls
 
-For a synthesized, cited answer instead of raw results, use
-`library_answer(query)` for a single question or `library_research(query,
-depth?, breadth?, max_minutes?)` for a recursive multi-round report that
-generates its own follow-up queries.
+In the feature checkout, run `node scripts/verify-local.ts` from the repository root. It creates an isolated library, uses synthetic documents, and connects the MCP SDK client to the actual server in two processes. The first run may download embedding weights. The fixture verifies the source passage independently of the saved question.
 
-`library_citations(id, source, direction, limit?, format?)` walks the
-citation graph around an item forward (`direction: "citations"`) or backward
-(`direction: "references"`) for snowball searching, and can export the
-result as a `bibtex`, `ris`, or `apa` bibliography.
-
-If a source looks like it is misbehaving (no results, stale data, repeated
-errors), call `library_health_check(source?, cluster?)` before trusting or
-retrying it.
-
-## response_format
-
-`library_ask`, `library_search`, `library_answer`, `library_research`, and
-`library_health_check` take `response_format: "concise" | "detailed"`
-(default `concise`). `concise` returns the high-signal fields only (title,
-source, id, year, hasFullText, url; the answer/report plus citations; health
-name, cluster, status). `detailed` adds routing reasons, relevance scores,
-per-stage diagnostics, and per-source error rate, latency, and quota usage -
-ask for it when you need to explain or debug a result, not by default.
+1. With explicit permission, save a question using `library_research` and `{"query":"How do honeybees communicate?","save":true,"run_id":"bees-demo","max_calls":0}`. Expect a partial checkpoint without synthesized findings. Use a unique ID outside the fixture.
+2. After restart use `library_search` with `{"source":"corpus","mode":"keyword","query":"waggle dance"}`. Pass the returned passage ID to `library_read` with source `corpus` and context 1. Verify the text mentions a waggle dance and retain the fixture attribution.
+3. For the following calls use `library_research`. Find the run via `{"action":"search","query":"honeybees"}`, then `{"action":"inspect","resume_id":"bees-demo"}`. Check the saved question. Resume with `{"resume_id":"bees-demo","max_calls":0,"response_format":"detailed"}`.
+4. Reopen the objectives with `{"resume_id":"bees-demo","refresh":true,"max_calls":0,"response_format":"detailed"}`. This tests the control without fetching new evidence. For a live refresh use an approved positive budget. To save a continuation supply a new run ID. The separate `node scripts/verify-research-history.ts` fixture exercises corrections and retractions.
+5. Only when asked to forget, preview `{"action":"review","resume_id":"bees-demo","edit":{"op":"preview_forget"}}`. Show the scope and wait for the user's confirmation. Use `op: "forget"` with the exact returned `checkpoint.confirm` value as `edit.confirm`. Check the saved-run search again. This removes research history within scope, separately from corpus documents.

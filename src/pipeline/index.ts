@@ -45,6 +45,34 @@ interface PendingChunk {
   headingChain: string[];
 }
 
+// Bound both spaced prose and long unspaced runs. Prefer a nearby sentence
+// end and leave enough for a short tail to survive the quality filter.
+const MAX_CHARS = 4096;
+function* splitParagraph(text: string) {
+  let offset = 0;
+  while (offset < text.length) {
+    const window = text.slice(offset, offset + MAX_CHARS + 1);
+    const words = Array.from(window.matchAll(/\S+/gu));
+    if (window.length <= MAX_CHARS && words.length <= TARGET_CHUNK_WORDS) {
+      yield window;
+      return;
+    }
+    const limit = Math.min(MAX_CHARS, words.at(TARGET_CHUNK_WORDS)?.index ?? MAX_CHARS);
+    const target = text.length - offset - limit < 100 ? Math.floor(limit * 0.8) : limit;
+    const candidates = words.filter((w) => w.index > target / 2 && w.index <= target);
+    const sentence = candidates
+      .reverse()
+      .find((w) => /[.!?。！？]\s+$/u.test(window.slice(0, w.index)));
+    let cut = sentence?.index ?? candidates.at(0)?.index ?? target;
+    // A single uninterrupted token still has a hard bound. Keep surrogate pairs intact.
+    if (/[\uDC00-\uDFFF]/.test(window.charAt(cut))) cut--;
+    const piece = window.slice(0, cut).trim();
+    if (piece) yield piece;
+    offset += cut;
+    while (offset < text.length && /\s/u.test(text.charAt(offset))) offset++;
+  }
+}
+
 export function chunkSemantic(
   text: string,
   metadata: Omit<ChunkMetadata, 'chunkIndex' | 'totalChunks' | 'qualityScore' | 'section'>,
@@ -71,12 +99,23 @@ export function chunkSemantic(
     currentWords = 0;
   };
 
+  function append(part: string, wordCount: number) {
+    if (
+      currentWords + wordCount > TARGET_CHUNK_WORDS ||
+      currentText.length + part.length + 2 > MAX_CHARS
+    )
+      flush();
+    currentText += (currentText ? '\n\n' : '') + part;
+    currentWords += wordCount;
+  }
+
   for (const para of paragraphs) {
     const trimmed = para.trim();
     if (!trimmed) continue;
 
-    const heading = detectHeading(trimmed);
+    const heading = trimmed.length <= 256 ? detectHeading(trimmed) : null;
     if (heading) {
+      flush();
       const md = heading.match(MARKDOWN_HEADING_RE);
       if (md) {
         const level = md[1].length - 1;
@@ -89,14 +128,15 @@ export function chunkSemantic(
       continue;
     }
 
-    const wordCount = trimmed.split(/\s+/).length;
-
-    if (currentWords + wordCount > TARGET_CHUNK_WORDS && currentText) {
-      flush();
+    // Ordinary paragraphs need a count, not an array of match objects and offsets.
+    if (trimmed.length <= MAX_CHARS) {
+      const count = trimmed.split(/\s+/).length;
+      if (count <= TARGET_CHUNK_WORDS) {
+        append(trimmed, count);
+        continue;
+      }
     }
-
-    currentText += (currentText ? '\n\n' : '') + trimmed;
-    currentWords += wordCount;
+    for (const part of splitParagraph(trimmed)) append(part, part.split(/\s+/).length);
   }
 
   flush();
@@ -197,6 +237,7 @@ export async function ingestText(
   // pipeline tests) can pass a fake embedder/store instead of the real
   // OpenAI/Supabase ones resolveConfig() would otherwise build.
   providers?: { embedder?: EmbeddingProvider; store?: VectorStoreProvider },
+  refresh = false,
 ): Promise<IngestResult> {
   const config = resolveConfig();
   const embedder = providers?.embedder ?? (await buildEmbeddingProvider(config.embedding));
@@ -205,7 +246,8 @@ export async function ingestText(
   const mcpName = `${MCP_NAME_PREFIX}-${source}`;
 
   // Dedup check
-  const duplicate = await store.isDuplicate(sourceId, mcpName);
+  if (refresh && !store.refresh) throw Error('Explicit refresh requires a private SQLite library.');
+  const duplicate = !refresh && (await store.isDuplicate(sourceId, mcpName));
   if (duplicate) {
     return {
       sourceId,
@@ -253,8 +295,14 @@ export async function ingestText(
 
   // Task 11: embed embedText (title + heading-chain prefix) when present,
   // but store/display c.text - see Chunk.embedText's doc comment.
-  const embeddings = await embedder.embed(passed.map((c) => c.embedText ?? c.text));
-  const written = await store.upsert(passed, embeddings, mcpName);
+  const written =
+    refresh && store.refresh
+      ? await store.refresh(passed, embedder, mcpName)
+      : await store.upsert(
+          passed,
+          await embedder.embed(passed.map((c) => c.embedText ?? c.text)),
+          mcpName,
+        );
 
   return {
     sourceId,
@@ -262,6 +310,6 @@ export async function ingestText(
     title,
     chunksWritten: written,
     chunksDropped: dropped,
-    skippedDuplicate: false,
+    skippedDuplicate: written === 0,
   };
 }

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1706.03762",
+    "query": "Attention Is All You Need",
+    "ids": [
+      "1706.03762",
+      "2104.04692",
+      "2501.05730",
+      "2501.06425",
+      "2010.13154"
+    ],
+    "rank": 1,
+    "ms": 377
+  },
+  {
+    "id": "2005.14165",
+    "query": "Language Models are Few-Shot Learners",
+    "ids": [
+      "2005.14165",
+      "2302.12692",
+      "2012.15723",
+      "2209.01975",
+      "2512.23808"
+    ],
+    "rank": 1,
+    "ms": 187
+  },
+  {
+    "id": "1512.03385",
+    "query": "Deep Residual Learning for Image Recognition",
+    "ids": [
+      "1512.03385"
+    ],
+    "rank": 1,
+    "ms": 422
+  },
+  {
+    "id": "2006.11239",
+    "query": "Denoising Diffusion Probabilistic Models",
+    "ids": [
+      "2006.11239",
+      "2306.17046",
+      "2102.09672",
+      "2505.04338",
+      "2208.01864"
+    ],
+    "rank": 1,
+    "ms": 161
+  },
+  {
+    "id": "2010.11929",
+    "query": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "ids": [
+      "2010.11929"
+    ],
+    "rank": 1,
+    "ms": 216
+  },
+  {
+    "id": "1406.2661",
+    "query": "Generative Adversarial Networks",
+    "ids": [
+      "1406.2661",
+      "2203.00667",
+      "2104.09630",
+      "1901.09465",
+      "1705.07505"
+    ],
+    "rank": 1,
+    "ms": 155
+  }
+]

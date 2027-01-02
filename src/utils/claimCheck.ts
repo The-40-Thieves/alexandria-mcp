@@ -17,17 +17,30 @@
 // fails closed: supported: false, with a note explaining why, rather than
 // being skipped or assumed fine.
 import { z } from 'zod';
-import { extractCitationNumbers, splitSentences } from '../tools/libraryAnswer.ts';
+import { config } from '../config.ts';
+import {
+  extractCitationNumbers,
+  removeCitationMarkers,
+  splitSentences,
+} from '../tools/libraryAnswer.ts';
+import {
+  endsWithMarkers,
+  isTitleClaim,
+  quotedTitleClaims,
+  titleMismatch,
+} from './citationTitle.ts';
+import { verifyLocal } from './localVerifier.ts';
 import { dataBlock, escapeSourceText, UNTRUSTED_DATA_SENTENCE } from './promptData.ts';
 import { chatJSON } from './providers.ts';
 
-// A structural subset of tools/libraryAnswer.ts's Citation - only `n` is
+// A structural subset of tools/libraryAnswer.ts's Citation. The number is
 // needed to know which marker numbers are real citations vs. prose (a
 // bare "[9]" the model wrote with no matching source). Kept local rather
 // than importing the full Citation type so this module only depends on
 // libraryAnswer.ts's plain function exports, not its exported types too.
 export interface CitationRef {
   n: number;
+  title?: string;
 }
 
 const BATCH_SIZE = 8;
@@ -53,6 +66,8 @@ For each numbered CLAIM / SOURCE TEXT pair, decide two things:
    - strength: a source that says something "may" happen or "is associated with" X does not warrant a claim that X definitely happens or is caused.
    - scope: a source about one country, dataset, version, or population does not warrant a claim generalized beyond it.
    - time: a source describing a past or point-in-time state does not warrant a claim about the current, ongoing, or future state, unless the source itself says so.
+   - conditions: keep every material precondition, bound, comparator and subject. Lack of support for an effect does not establish its absence. Preserve partial findings and distinguish suggestions from established results.
+   - accept faithful paraphrases and narrower conclusions when the cited evidence entails them. Resolve pronouns from the supplied context only.
    If "supported" is false, "strengthWarranted" must also be false.
 
 Optionally include a brief "note" explaining an unsupported or over-strength judgment.
@@ -117,7 +132,16 @@ async function judgeBatch(batch: JudgeableClaim[]): Promise<Map<number, Judgment
   const user = batch.map((c, i) => claimPair(i, c)).join('\n\n---\n\n');
   const result = await chatJSON('verify', WARRANT_SYSTEM_PROMPT, user, BatchResultSchema);
   const byIndex = new Map<number, Judgment>();
+  const seen = new Set<number>();
   for (const r of result.results) {
+    if (r.index < 0 || r.index >= batch.length) continue;
+    // A duplicate has no authoritative verdict. Fail closed for this claim
+    // without discarding unrelated, well-formed judgments in the same batch.
+    if (seen.has(r.index)) {
+      byIndex.delete(r.index);
+      continue;
+    }
+    seen.add(r.index);
     byIndex.set(r.index, {
       supported: r.supported,
       strengthWarranted: r.supported && r.strengthWarranted,
@@ -131,25 +155,66 @@ interface Candidate {
   sentence: string;
   citations: number[];
   evidence?: string;
+  mismatch: boolean;
+}
+
+// A question mark inside a quoted title is not a sentence boundary.
+// Keep the original substring so citation removal can find the exact sentence.
+function claimSentences(answer: string) {
+  const result: string[] = [];
+  let start = 0;
+  for (const match of quotedTitleClaims(answer)) {
+    result.push(...splitSentences(answer.slice(start, match.start)), match.sentence);
+    start = match.end;
+  }
+  return result.concat(splitSentences(answer.slice(start)));
+}
+
+// Keep an embedded question in a quoted paper title attached to its claim.
+// Split at line boundaries so that report headings never become evidence.
+function localSentences(answer: string) {
+  const out: string[] = [];
+  for (const line of answer.split(/\r?\n/)) {
+    let start = 0;
+    for (const part of line.matchAll(/"[^"]*"|“[^”]*”|[.!?](?=\s|$)/gu)) {
+      if (part[0].length !== 1) continue;
+      const end = part.index + 1;
+      // Keep terminal citation markers and dotted abbreviations with the fact.
+      if (endsWithMarkers(line.slice(end)) || /(?:\b[A-Za-z]\.){2}$/.test(line.slice(start, end)))
+        continue;
+      out.push(line.slice(start, end).trim());
+      start = end;
+    }
+    if (line.slice(start).trim()) out.push(line.slice(start).trim());
+  }
+  return out;
 }
 
 export async function checkClaims(
   answer: string,
   citations: CitationRef[],
   chunks: ClaimCheckChunk[],
+  verifyBatch: typeof judgeBatch = judgeBatch,
 ): Promise<ClaimVerdict[]> {
-  const validNumbers = new Set(citations.map((c) => c.n));
+  const local = config.ALEXANDRIA_CLAIM_CHECK === 'local-qwen' && verifyBatch === judgeBatch;
+  const titles = new Map(citations.map((c) => [c.n, c.title]));
   const textByN = new Map(chunks.map((c) => [c.n, c.text]));
 
   const candidates: Candidate[] = [];
-  for (const sentence of splitSentences(answer)) {
-    const nums = [...new Set(extractCitationNumbers(sentence))].filter((n) => validNumbers.has(n));
+  for (const sentence of local ? localSentences(answer) : claimSentences(answer)) {
+    const nums = [...new Set(extractCitationNumbers(sentence))].filter(
+      (n) => local || titles.has(n),
+    );
     if (nums.length === 0) continue;
-    const texts = nums.map((n) => textByN.get(n)).filter((t): t is string => Boolean(t));
+    const texts = nums.map((n) => textByN.get(n)).filter((t): t is string => Boolean(t?.trim()));
     candidates.push({
       sentence,
       citations: nums,
-      evidence: texts.length > 0 ? texts.join('\n\n---\n\n') : undefined,
+      mismatch: nums.some((n) => titleMismatch(sentence, textByN.get(n) ?? '', titles.get(n))),
+      evidence:
+        texts.length > 0 && texts.length === nums.length && nums.every((n) => titles.has(n))
+          ? texts.join('\n\n---\n\n')
+          : undefined,
     });
   }
 
@@ -158,10 +223,38 @@ export async function checkClaims(
     citations: c.citations,
     supported: false,
     strengthWarranted: false,
-    ...(c.evidence ? {} : { note: 'no source text available to verify this citation' }),
+    ...(!c.evidence
+      ? { note: 'no source text available to verify this citation' }
+      : c.mismatch
+        ? { note: 'claimed title does not match the cited work' }
+        : {}),
   }));
 
-  const judgeableIndexes = candidates.map((_, i) => i).filter((i) => candidates[i].evidence);
+  const judgeableIndexes = candidates.flatMap((c, i) => (c.evidence && !c.mismatch ? [i] : []));
+
+  if (local) {
+    for (const idx of judgeableIndexes) {
+      const v = verdicts.at(idx);
+      if (!v) throw Error('Missing citation verdict');
+      const claim = removeCitationMarkers(v.sentence);
+      // A valid reference must not rescue a second, unrelated citation.
+      for (const n of v.citations) {
+        const title = titles.get(n);
+        const text = textByN.get(n) as string;
+        // A matching title still needs both votes. Use the metadata field itself
+        // so unrelated abstract prose cannot obscure an exact title.
+        const evidence = title?.trim()
+          ? isTitleClaim(claim)
+            ? `The title is ${title}`
+            : `Title: ${title}\n${text}`
+          : text;
+        const result = await verifyLocal(evidence, claim);
+        Object.assign(v, result);
+        if (!result.supported) break;
+      }
+    }
+    return verdicts;
+  }
 
   for (let i = 0; i < judgeableIndexes.length; i += BATCH_SIZE) {
     const batchIndexes = judgeableIndexes.slice(i, i + BATCH_SIZE);
@@ -169,7 +262,7 @@ export async function checkClaims(
       sentence: candidates[idx].sentence,
       evidence: candidates[idx].evidence as string,
     }));
-    const judged = await judgeBatch(batch);
+    const judged = await verifyBatch(batch);
     batchIndexes.forEach((idx, localI) => {
       const result = judged.get(localI);
       if (result) {

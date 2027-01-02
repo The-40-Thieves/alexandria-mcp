@@ -34,6 +34,62 @@ test('SupabaseVectorStoreProvider', async (t) => {
   process.env.SUPABASE_URL = 'https://fake.supabase.test';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'fake-key';
 
+  await t.test('failed lookups and failed document commits cannot report success', async () => {
+    let calls = 0;
+    const client = {
+      from() {
+        return this;
+      },
+      select() {
+        return this;
+      },
+      eq() {
+        return this;
+      },
+      limit() {
+        return Promise.resolve({ data: null, error: { code: 'unavailable' } });
+      },
+      async rpc() {
+        calls++;
+        return { data: null, error: { code: '23514' } };
+      },
+    };
+    const store = new SupabaseVectorStoreProvider(client as unknown as SupabaseClient);
+    await assert.rejects(store.isDuplicate('doc1', 'library-x'), /lookup failed/);
+    assert.equal(calls, 0);
+    await assert.rejects(
+      store.upsert([{ text: 'test', metadata: metadata() }], [[1]], 'library-x'),
+      /transaction failed.*23514/,
+    );
+    assert.equal(calls, 1);
+  });
+
+  await t.test(
+    '51 chunks are registered in one RPC and a raced duplicate writes zero',
+    async () => {
+      let calls = 0;
+      const store = new SupabaseVectorStoreProvider(
+        fakeClient(async (name, args) => {
+          assert.equal(name, 'ingest_library_document');
+          assert.equal((args.chunks as unknown[]).length, 51);
+          assert.equal(args.doc_key, 'doc1');
+          return { data: calls++ === 0 ? 51 : 0, error: null };
+        }),
+      );
+      const chunks = Array.from({ length: 51 }, (_, i) => ({
+        text: 'passage',
+        metadata: metadata({ chunkIndex: i, totalChunks: 51 }),
+      }));
+      const write = () =>
+        store.upsert(
+          chunks,
+          chunks.map(() => [1]),
+          'library-test',
+        );
+      assert.deepEqual(await Promise.all([write(), write()]), [51, 0]);
+    },
+  );
+
   await t.test('throws without SUPABASE_URL rather than reaching the network', () => {
     delete process.env.SUPABASE_URL;
     assert.throws(() => new SupabaseVectorStoreProvider(), /SUPABASE_URL is not set/);

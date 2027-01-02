@@ -1,7 +1,6 @@
-import { parse } from 'node-html-parser';
 import type { LibraryResult } from '../types.ts';
-import { fetchJSON, fetchText } from '../utils/http.ts';
-import { normaliseWhitespace } from '../utils/text-clean.ts';
+import { fetchJSON } from '../utils/http.ts';
+import { fetchSourceHtml } from '../web/fetchSourceHtml.ts';
 import { register, truncateText } from './registry.ts';
 
 const BASE = 'https://www.marxists.org';
@@ -153,12 +152,7 @@ export async function marxistsRead(id: string): Promise<{
     throw new Error(`Invalid URL: ${url}`);
   }
 
-  const html = await fetchText(url);
-  const root = parse(html);
-  for (const el of root.querySelectorAll('script, style, .navigation, .updat, .footer, table'))
-    el.remove();
-  const body = root.querySelector('body');
-  const text = normaliseWhitespace(body?.text ?? '');
+  const text = await fetchSourceHtml(url, { op: 'marxists' });
 
   return { text, title: entry?.title ?? url, authors: entry?.authors ?? [] };
 }

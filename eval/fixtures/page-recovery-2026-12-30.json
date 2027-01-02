@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-30",
+  "reads": [
+    {
+      "engine": "local",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": false,
+      "at": "2026-12-30T14:58:29.469Z",
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "cache": "miss",
+      "ms": 317,
+      "chars": 727,
+      "match": false,
+      "hash": "f00d1bb6518557491ffbefed5cb4e99e8fc74eedd8f9f0de2a03873b9a83f1e2"
+    },
+    {
+      "engine": "exa",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": false,
+      "at": "2026-12-30T14:58:29.786Z",
+      "http": 200,
+      "cache": "crawled",
+      "usd": 0.001,
+      "status": "success",
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "ms": 498,
+      "chars": 673,
+      "match": true,
+      "hash": "101050732318bfea460ad097e93766622cde324c211d8660cb0dea137001a5eb"
+    },
+    {
+      "engine": "firecrawl",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": false,
+      "at": "2026-12-30T14:58:30.284Z",
+      "http": 200,
+      "origin": 200,
+      "credits": 1,
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "ms": 901,
+      "chars": 882,
+      "match": true,
+      "hash": "01471dca1b66a8b9aeda2f4a85d72ba4b12f29d27bda015abf337e78911856c3"
+    },
+    {
+      "engine": "local",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": true,
+      "at": "2026-12-30T14:58:31.185Z",
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "cache": "hit",
+      "ms": 0,
+      "chars": 727,
+      "match": false,
+      "hash": "f00d1bb6518557491ffbefed5cb4e99e8fc74eedd8f9f0de2a03873b9a83f1e2"
+    },
+    {
+      "engine": "exa",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": true,
+      "at": "2026-12-30T14:58:31.185Z",
+      "http": 200,
+      "cache": "cached",
+      "usd": 0.001,
+      "status": "success",
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "ms": 101,
+      "chars": 673,
+      "match": true,
+      "hash": "101050732318bfea460ad097e93766622cde324c211d8660cb0dea137001a5eb"
+    },
+    {
+      "engine": "firecrawl",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": true,
+      "at": "2026-12-30T14:58:31.286Z",
+      "http": 200,
+      "origin": 200,
+      "cache": "hit",
+      "credits": 1,
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "ms": 159,
+      "chars": 882,
+      "match": true,
+      "hash": "01471dca1b66a8b9aeda2f4a85d72ba4b12f29d27bda015abf337e78911856c3"
+    },
+    {
+      "engine": "local",
+      "url": "https://quotes.toscrape.com/js/",
+      "warm": false,
+      "at": "2026-12-30T14:58:31.445Z",
+      "failure": "Error",
+      "ms": 381,
+      "chars": 0,
+      "match": false,
+      "hash": null
+    },
+    {
+      "engine": "chromium",
+      "url": "https://quotes.toscrape.com/js/",
+      "warm": false,
+      "at": "2026-12-30T14:58:31.826Z",
+      "origin": 200,
+      "finalUrl": "https://quotes.toscrape.com/js/",
+      "ms": 4125,
+      "chars": 1499,
+      "match": true,
+      "hash": "3ebebfe513f7a7be96cd3954bb21574be91c3bad15d15276dc07e151002d3604"
+    },
+    {
+      "engine": "firecrawl",
+      "url": "https://quotes.toscrape.com/js/",
+      "warm": false,
+      "at": "2026-12-30T14:58:35.951Z",
+      "http": 200,
+      "origin": 200,
+      "credits": 1,
+      "finalUrl": "https://quotes.toscrape.com/js/",
+      "ms": 1295,
+      "chars": 1505,
+      "match": true,
+      "hash": "faaaf7a7f8c5538cea971994dd651ea3b88c565ffd10ea2dfcece08c97b7f188"
+    },
+    {
+      "engine": "local",
+      "url": "https://quotes.toscrape.com/js/page/2/",
+      "warm": false,
+      "at": "2026-12-30T14:58:37.246Z",
+      "failure": "Error",
+      "ms": 78,
+      "chars": 0,
+      "match": false,
+      "hash": null
+    },
+    {
+      "engine": "chromium",
+      "url": "https://quotes.toscrape.com/js/page/2/",
+      "warm": false,
+      "at": "2026-12-30T14:58:37.324Z",
+      "origin": 200,
+      "finalUrl": "https://quotes.toscrape.com/js/page/2/",
+      "ms": 444,
+      "chars": 3280,
+      "match": true,
+      "hash": "b86511d59e9897c790616389094edcbfeaf688eed6d987ae93e5c801151ece88"
+    },
+    {
+      "engine": "firecrawl",
+      "url": "https://quotes.toscrape.com/js/page/2/",
+      "warm": false,
+      "at": "2026-12-30T14:58:37.768Z",
+      "http": 200,
+      "origin": 200,
+      "credits": 1,
+      "finalUrl": "https://quotes.toscrape.com/js/page/2/",
+      "ms": 1148,
+      "chars": 3267,
+      "match": true,
+      "hash": "c90126b8ff5f4001231735dd2eb1d3f87a019df8f7bc9dfdd2250ae5f6ad56d3"
+    },
+    {
+      "engine": "local",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": false,
+      "at": "2026-12-30T14:59:37.471Z",
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "cache": "miss",
+      "ms": 77,
+      "chars": 727,
+      "match": false,
+      "hash": "f00d1bb6518557491ffbefed5cb4e99e8fc74eedd8f9f0de2a03873b9a83f1e2"
+    },
+    {
+      "engine": "exa",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": false,
+      "at": "2026-12-30T14:59:37.548Z",
+      "http": 200,
+      "cache": "crawled",
+      "usd": 0.001,
+      "status": "success",
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "ms": 445,
+      "chars": 673,
+      "match": true,
+      "hash": "101050732318bfea460ad097e93766622cde324c211d8660cb0dea137001a5eb"
+    },
+    {
+      "engine": "firecrawl",
+      "url": "https://www.iana.org/help/example-domains",
+      "warm": false,
+      "at": "2026-12-30T14:59:37.993Z",
+      "http": 200,
+      "origin": 200,
+      "credits": 1,
+      "finalUrl": "https://www.iana.org/help/example-domains",
+      "ms": 1291,
+      "chars": 882,
+      "match": true,
+      "hash": "01471dca1b66a8b9aeda2f4a85d72ba4b12f29d27bda015abf337e78911856c3"
+    }
+  ],
+  "kitesurf": [
+    {
+      "engine": "kitesurf",
+      "url": "https://quotes.toscrape.com/js/",
+      "http": 200,
+      "ms": 1425,
+      "chars": 1592,
+      "match": true
+    },
+    {
+      "engine": "kitesurf",
+      "url": "https://quotes.toscrape.com/js/page/2/",
+      "http": 200,
+      "ms": 970,
+      "chars": 3383,
+      "match": true
+    }
+  ],
+  "cloudflare": [
+    {
+      "success": true,
+      "origin": 200,
+      "final": "https://www.iana.org/help/example-domains",
+      "chars": 2656,
+      "match": true,
+      "cacheTTL": 0,
+      "ms": 979,
+      "fields": [
+        "success",
+        "result",
+        "meta"
+      ],
+      "meta": [
+        "status",
+        "title",
+        "headers",
+        "finalUrl"
+      ]
+    },
+    {
+      "success": true,
+      "origin": 200,
+      "final": "https://www.iana.org/help/example-domains",
+      "chars": 2656,
+      "match": true,
+      "cacheTTL": 60,
+      "ms": 406,
+      "fields": [
+        "success",
+        "result",
+        "meta"
+      ],
+      "meta": [
+        "status",
+        "title",
+        "headers",
+        "finalUrl"
+      ]
+    },
+    {
+      "success": true,
+      "origin": 200,
+      "final": "https://www.iana.org/help/example-domains",
+      "chars": 2656,
+      "match": true,
+      "cacheTTL": 60,
+      "ms": 103,
+      "fields": [
+        "success",
+        "result",
+        "meta"
+      ],
+      "meta": [
+        "status",
+        "title",
+        "headers",
+        "finalUrl"
+      ]
+    }
+  ],
+  "developer": [
+    {
+      "query": "Node.js v22.12.0 require esm enabled by default release notes require(esm) experimental warning",
+      "urls": [
+        "https://nodejs.org/api/modules.html",
+        "https://nodejs.org/dist/latest/docs/api/all.html",
+        "https://nodejs.org/download/release/v22.12.0/docs/api/esm.html",
+        "https://github.com/nodejs/nodejs.org/blob/main/apps/site/pages/en/blog/release/v22.12.0.md",
+        "https://github.com/nodejs/node/issues/52697"
+      ]
+    },
+    {
+      "query": "nodejs/node issue #52697 require esm tracking issue synchronous require",
+      "urls": [
+        "https://github.com/nodejs/node/issues/52697",
+        "https://github.com/nodejs/node/blob/d15ad82c29bdd69f610b455adc56300ff12b7cfc/lib/internal/modules/esm/loader.js",
+        "https://github.com/nodejs/node/blob/d15ad82c29bdd69f610b455adc56300ff12b7cfc/doc/changelogs/CHANGELOG_V20.md",
+        "https://github.com/nodejs/node/issues/59666",
+        "https://github.com/nodejs/node/blob/d15ad82c29bdd69f610b455adc56300ff12b7cfc/doc/changelogs/CHANGELOG_V22.md"
+      ]
+    },
+    {
+      "query": "nodejs/node pull request #55217 module enable require(esm) by default merged",
+      "urls": [
+        "https://github.com/nodejs/node/issues/55217",
+        "https://github.com/nodejs/node/blob/d15ad82c29bdd69f610b455adc56300ff12b7cfc/doc/changelogs/CHANGELOG_V22.md",
+        "https://github.com/nodejs/node/commit/f1b9791694",
+        "https://github.com/nodejs/node/commit/6ac3400960",
+        "https://github.com/nodejs/node/commit/cb527a925d"
+      ]
+    },
+    {
+      "query": "nodejs/node #54563 module support module.exports interop export name in require(esm) merged pull request",
+      "urls": [
+        "https://github.com/nodejs/node/issues/54563",
+        "https://github.com/nodejs/node/blob/d15ad82c29bdd69f610b455adc56300ff12b7cfc/doc/changelogs/CHANGELOG_V22.md",
+        "https://nodejs.org/dist/latest/docs/api/esm.html",
+        "https://github.com/denoland/deno/issues/28376",
+        "https://github.com/nodejs/node/commit/545c069eb5"
+      ]
+    },
+    {
+      "query": "microsoft/TypeScript pull request #57465 inferred type predicates introduced in TypeScript 5.5",
+      "urls": [
+        "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html",
+        "https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/",
+        "https://github.com/microsoft/TypeScript/issues/58999",
+        "https://devblogs.microsoft.com/typescript/announcing-typescript-5-5-rc/",
+        "https://github.com/microsoft/typescript/issues/64303"
+      ]
+    }
+  ]
+}

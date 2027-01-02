@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-30",
+  "phase": "local feature branch, public and synthetic inputs",
+  "graph": [
+    {
+      "id": "1409.3215",
+      "native": 1,
+      "oa": [
+        "W2130942839"
+      ],
+      "firecrawl": [
+        "arxiv:1409.3215"
+      ],
+      "top1": 1
+    },
+    {
+      "id": "1409.3215",
+      "kind": "baseline",
+      "calls": 4,
+      "costNanos": 200000,
+      "raw": 20,
+      "unique": 20,
+      "failures": [],
+      "conflicts": 0,
+      "verified": [
+        "W2064675550",
+        "W1498436455",
+        "W179875071",
+        "W1815076433",
+        "W1810943226",
+        "W1753482797",
+        "W1562955078",
+        "W1908388472",
+        "W1578042930",
+        "W2626778328",
+        "W2133564696",
+        "W2981852735",
+        "W3030520226",
+        "W2076063813",
+        "W2402144811",
+        "W1924770834",
+        "W4297808394",
+        "W3177813494",
+        "W3037932933"
+      ],
+      "added": 19,
+      "verificationCalls": 1,
+      "verificationNanos": 100000,
+      "directions": [
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "1409.3215",
+      "kind": "firecrawl",
+      "calls": 3,
+      "costNanos": 0,
+      "raw": 30,
+      "unique": 26,
+      "failures": [],
+      "conflicts": 0,
+      "verified": [
+        "W1828163288",
+        "W1562955078",
+        "W2950789693",
+        "W1810943226",
+        "W2950635152",
+        "W2951128674",
+        "W2107878631",
+        "W1815076433",
+        "W1614298861",
+        "W7140289387",
+        "W7162658116",
+        "W7164806703",
+        "W7165030134",
+        "W7165759561",
+        "W2626778328",
+        "W2133564696",
+        "W2613904329",
+        "W1924770834",
+        "W1522301498"
+      ],
+      "added": 13,
+      "verificationCalls": 1,
+      "verificationNanos": 100000,
+      "directions": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "1502.03167",
+      "native": 1,
+      "oa": [
+        "W1836465849"
+      ],
+      "firecrawl": [
+        "arxiv:1502.03167"
+      ],
+      "top1": 1
+    },
+    {
+      "id": "1502.03167",
+      "kind": "baseline",
+      "calls": 4,
+      "costNanos": 200000,
+      "raw": 20,
+      "unique": 20,
+      "failures": [],
+      "conflicts": 0,
+      "verified": [
+        "W1815076433",
+        "W2034368206",
+        "W1779452081",
+        "W1915968771",
+        "W1814328102",
+        "W2084894614",
+        "W2194775991",
+        "W3094502228",
+        "W3135367836",
+        "W2963446712",
+        "W2752782242",
+        "W2183341477",
+        "W2612445135",
+        "W2946948417",
+        "W2541884796",
+        "W2552465644"
+      ],
+      "added": 16,
+      "verificationCalls": 1,
+      "verificationNanos": 100000,
+      "directions": [
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "1502.03167",
+      "kind": "firecrawl",
+      "calls": 3,
+      "costNanos": 0,
+      "raw": 30,
+      "unique": 30,
+      "failures": [],
+      "conflicts": 0,
+      "verified": [
+        "W1814328102",
+        "W1779452081",
+        "W1915968771",
+        "W1563686443",
+        "W2300805302",
+        "W2125930537",
+        "W1815076433",
+        "W2123045220",
+        "W2408279554",
+        "W7156970745",
+        "W7163025225",
+        "W7164922826",
+        "W7164903684",
+        "W7165664236",
+        "W7167599673",
+        "W3037932933",
+        "W1522301498",
+        "W2949650786",
+        "W1686810756",
+        "W2963685250",
+        "W3036825277",
+        "W2952232639"
+      ],
+      "added": 18,
+      "verificationCalls": 1,
+      "verificationNanos": 100000,
+      "directions": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "1409.0473",
+      "native": 1,
+      "oa": [
+        "W2133564696"
+      ],
+      "firecrawl": [
+        "arxiv:1409.0473"
+      ],
+      "top1": 1
+    },
+    {
+      "id": "1409.0473",
+      "kind": "baseline",
+      "calls": 4,
+      "costNanos": 200000,
+      "raw": 20,
+      "unique": 20,
+      "failures": [],
+      "conflicts": 0,
+      "verified": [
+        "W6908809",
+        "W1815076433",
+        "W1810943226",
+        "W1828163288",
+        "W1753482797",
+        "W1606347560",
+        "W1562955078",
+        "W1908388472",
+        "W1571227886",
+        "W2626778328",
+        "W2919115771",
+        "W2981852735",
+        "W3030520226",
+        "W2766453196",
+        "W2130942839",
+        "W1924770834",
+        "W4389326242",
+        "W3195577433",
+        "W3159481202"
+      ],
+      "added": 19,
+      "verificationCalls": 1,
+      "verificationNanos": 100000,
+      "directions": [
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "1409.0473",
+      "kind": "firecrawl",
+      "calls": 3,
+      "costNanos": 0,
+      "raw": 30,
+      "unique": 28,
+      "failures": [],
+      "conflicts": 0,
+      "verified": [
+        "W1828163288",
+        "W1562955078",
+        "W1889624880",
+        "W1815076433",
+        "W1606347560",
+        "W6908809",
+        "W1810943226",
+        "W2950635152",
+        "W7149007078",
+        "W7165022362",
+        "W7165682130",
+        "W7165650787",
+        "W7165804144",
+        "W2626778328",
+        "W2130942839",
+        "W1522301498",
+        "W2949650786",
+        "W2949335953",
+        "W1514535095",
+        "W1686810756"
+      ],
+      "added": 12,
+      "verificationCalls": 1,
+      "verificationNanos": 100000,
+      "directions": [
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  "pdf": [
+    {
+      "pdfHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "title": "Attention Is All You Need",
+      "references": 40,
+      "paragraphs": 82,
+      "reviewCandidates": [
+        {
+          "paragraphIndex": 0,
+          "pages": [
+            1
+          ],
+          "start": 241,
+          "end": 395,
+          "quoteHash": "ed7631200a18f20fc81a069dbaec1e4780737fd416877c9496ab815a38eb1fd7",
+          "status": "supported"
+        },
+        {
+          "paragraphIndex": 0,
+          "pages": [
+            1
+          ],
+          "start": 975,
+          "end": 1138,
+          "quoteHash": "539935d129d5af6d8cc7ce992c8d2ee16e89c107b8039501465e4bb5fd6f4fc0",
+          "status": "supported"
+        }
+      ],
+      "file": "1706.03762v7",
+      "grobidMs": 19391,
+      "langExtractMs": 1649,
+      "located": 82,
+      "firstLocated": true,
+      "exactCandidates": 2,
+      "exactFirstSentence": false
+    },
+    {
+      "pdfHash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "references": 55,
+      "paragraphs": 127,
+      "reviewCandidates": [
+        {
+          "paragraphIndex": 0,
+          "pages": [
+            1
+          ],
+          "start": 0,
+          "end": 135,
+          "quoteHash": "6ce9b73bcc553ef185016e830dd503bc28f3ee128e1694da89002321c50b709f",
+          "status": "supported"
+        }
+      ],
+      "file": "1810.04805v2",
+      "grobidMs": 3253,
+      "langExtractMs": 617,
+      "located": 127,
+      "firstLocated": true,
+      "exactCandidates": 1,
+      "exactFirstSentence": true
+    }
+  ],
+  "crawlers": [
+    {
+      "engine": "Spider",
+      "pages": 3,
+      "matched": [
+        "/",
+        "/study"
+      ],
+      "footerLeaks": 0,
+      "ms": 902
+    },
+    {
+      "engine": "Crawlee",
+      "pages": 3,
+      "matched": [
+        "/",
+        "/study"
+      ],
+      "footerLeaks": 0,
+      "ms": 4022
+    },
+    {
+      "engine": "Lightpanda",
+      "pages": 1,
+      "matched": [
+        "/js"
+      ],
+      "footerLeaks": 0,
+      "ms": 740
+    }
+  ],
+  "archive": [
+    {
+      "url": "https://example.com/",
+      "cutoff": "2026-12-15T00:00:00Z",
+      "retrievedAt": "2026-12-30T14:44:56.065Z",
+      "matchCount": 52,
+      "latest": {
+        "cutoff": "2026-12-15T00:00:00Z",
+        "retrievedAt": "2026-12-30T14:44:56.065Z",
+        "snapshotAt": "2026-12-14T06:23:14Z",
+        "available": true,
+        "digest": "7R2CIN6GF6Q6ESDIBYADLOX3YVMSGQR3",
+        "filename": "crawl-data/CC-MAIN-2026-51/segments/1796107186877.93/warc/CC-MAIN-20261214053856-20261214083856-00162.warc.gz",
+        "offset": "223918398",
+        "length": "995"
+      },
+      "verified": true,
+      "calls": 12,
+      "bytes": 401475
+    },
+    {
+      "url": "https://www.iana.org/help/example-domains",
+      "cutoff": "2026-12-15T00:00:00Z",
+      "retrievedAt": "2026-12-30T14:44:56.458Z",
+      "matchCount": 0,
+      "latest": null,
+      "verified": false,
+      "calls": 26,
+      "bytes": 847304
+    }
+  ],
+  "manual": {
+    "page": "https://www.iana.org/help/example-domains",
+    "reads": 2,
+    "change": false
+  },
+  "firecrawl": {
+    "page": "https://www.iana.org/help/example-domains",
+    "summary": {
+      "totalPages": 1,
+      "same": 0,
+      "changed": 0,
+      "new": 1,
+      "removed": 0,
+      "error": 0
+    },
+    "actualCredits": 1,
+    "afterDelete": 404
+  },
+  "exa": {
+    "created": false,
+    "reason": "public callback hostname did not resolve",
+    "snapshot": {
+      "cutoff": "2026-12-15T00:00:00Z",
+      "retrievedAt": "2026-12-30T14:41:04.580Z",
+      "snapshotAt": null,
+      "available": false,
+      "status": 403
+    }
+  }
+}

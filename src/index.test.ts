@@ -306,6 +306,16 @@ test('POST /mcp: the body cap and media-type check apply to every content type',
     assert.equal(parsed.error?.code, -32000);
   });
 
+  await t.test('exactly 100 KiB still reaches the media-type check', async () => {
+    const res = await fetch(`http://127.0.0.1:${port}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'text/plain' },
+      body: 'x'.repeat(100 * 1024),
+    });
+    assert.equal(res.status, 415);
+    await res.arrayBuffer();
+  });
+
   await t.test('a small text/plain body is rejected with 415', async () => {
     const res = await fetch(`http://127.0.0.1:${port}/mcp`, {
       method: 'POST',
@@ -484,82 +494,55 @@ test('HEAD /health and HEAD /metrics answer with headers and no body', async (t)
   }
 });
 
-/**
- * Final wave, A10 (review round 2): readCappedBody() used to just throw on
- * an oversized body, leaving the request stream (and its socket) open to
- * keep receiving whatever the client still had queued up to its declared
- * Content-Length. The first attempt at a fix (destroying `req` from
- * inside the catch block) looked right and even passed a test - but the
- * test's request line declared `Connection: close`, so Node's own HTTP
- * server closes the socket after responding regardless of whether the
- * fix does anything at all, and the fix itself was a no-op: by the time
- * readCappedBody()'s `for await` throws, Node's async-iterator protocol has
- * already destroyed `req`'s readable side as part of unwinding the loop
- * (so `req.destroyed` is already true and `req.socket` already
- * detached), so `if (!req.destroyed) req.destroy()` never runs, and even
- * unguarded would have nothing left to close. This request line does NOT
- * declare Connection: close, so an early close here can only be the
- * server's own action (handleMcpRequest's captured `sock` +
- * `res.on('finish', () => sock?.destroy())`), and the promise below has
- * no soft "closed: true" fallback on timeout - if the server does not
- * close the connection, this test fails instead of quietly passing.
- */
-test('an oversized POST body gets the 413 envelope and the server closes the connection', async (t) => {
-  const app = createHttpApp();
-  const server = app.listen(0);
-  await new Promise<void>((resolve) => server.once('listening', resolve));
-  const port = (server.address() as AddressInfo).port;
-  t.after(() => new Promise<void>((resolve) => server.close(() => resolve())));
+// Neither client sends Connection: close or completes its upload. The server
+// must return a complete error and close without waiting for more bytes.
+for (const [framing, header, body] of [
+  ['Content-Length', 'Content-Length: 10485760', 'x'.repeat(150 * 1024)],
+  ['chunked', 'Transfer-Encoding: chunked', `19001\r\n${'x'.repeat(100 * 1024 + 1)}\r\n`],
+] as const) {
+  void test(`oversized unfinished POST (${framing}) gets the 413 envelope before close`, async (t) => {
+    const server = createHttpApp().listen(0);
+    await new Promise<void>((resolve) => server.once('listening', resolve));
+    const port = (server.address() as AddressInfo).port;
+    t.after(() => new Promise<void>((resolve) => server.close(() => resolve())));
 
-  const oversizedChunk = 'x'.repeat(150 * 1024); // already over the 100kb cap alone
-  const declaredLength = 10 * 1024 * 1024; // far more than what's actually sent
+    const socket = netConnect(port, '127.0.0.1');
+    let data = '';
+    try {
+      await new Promise<void>((resolve, reject) => {
+        socket.setTimeout(2000, () => {
+          reject(new Error('server did not close the connection'));
+        });
+        socket.on('data', (chunk) => {
+          data += chunk.toString();
+        });
+        socket.once('error', reject);
+        socket.once('close', () => {
+          resolve();
+        });
+        socket.write(
+          `POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n${header}\r\n\r\n`,
+        );
+        socket.write(body);
+      });
+    } finally {
+      socket.destroy();
+    }
 
-  const socket = netConnect(port, '127.0.0.1');
-  t.after(() => {
-    if (!socket.destroyed) socket.destroy();
+    const [headers, payload] = data.split('\r\n\r\n');
+    assert.match(headers, /^HTTP\/1\.1 413 /);
+    assert.match(headers, /^connection: close$/im);
+    assert.equal(
+      Number(/^content-length: (\d+)$/im.exec(headers)?.[1]),
+      Buffer.byteLength(payload),
+    );
+    assert.deepEqual(JSON.parse(payload), {
+      jsonrpc: '2.0',
+      error: { code: -32000, message: 'request entity too large (limit 102400 bytes)' },
+      id: null,
+    });
   });
-  await new Promise<void>((resolve) => socket.once('connect', resolve));
-
-  let data = '';
-  socket.on('data', (chunk) => {
-    data += chunk.toString();
-  });
-
-  // Deliberately NOT `Connection: close` - see the comment above for why
-  // that would make this test pass regardless of whether the production
-  // fix does anything.
-  socket.write(
-    `POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: ${declaredLength}\r\n\r\n`,
-  );
-  socket.write(oversizedChunk); // never writes the rest of the declared length
-
-  // No soft fallback: 'close', 'end', and 'error' all count as the
-  // connection being torn down; a plain timeout is a hard test failure
-  // (an unhandled rejection / the awaited promise never settling), not a
-  // silently-accepted "the server left it open".
-  await Promise.race([
-    new Promise<void>((resolve) => socket.once('close', () => resolve())),
-    new Promise<void>((resolve) => socket.once('end', () => resolve())),
-    new Promise<void>((resolve) => socket.once('error', () => resolve())),
-    new Promise<never>((_, reject) =>
-      setTimeout(
-        () => reject(new Error('the server did not close the connection within 2000ms')),
-        2000,
-      ),
-    ),
-  ]);
-
-  assert.match(data, /^HTTP\/1\.1 413 /, data);
-  assert.match(data, /"code":-32000/, data);
-
-  // No further bytes accepted: the socket must already be torn down, not
-  // merely half-closed and still willing to read more of the declared
-  // Content-Length.
-  assert.ok(
-    socket.destroyed || socket.readyState === 'closed',
-    `expected the socket to be destroyed/closed, got readyState=${socket.readyState}`,
-  );
-});
+}
 
 test('createServer returns a fresh instance each call', () => {
   const a = createServer();
@@ -645,6 +628,12 @@ test('library_search structuredContent validates against outputSchema, concise a
           hasFullText: true,
           url: 'https://example.org/x1',
           description: 'a fixture description',
+          doi: '10.1000/fixture',
+          withdrawn: false,
+          reporter: '347 U.S. 483',
+          fullText: 'Fixture page',
+          attribution: 'exa',
+          license: 'CC0',
         },
       ];
     },
@@ -716,6 +705,10 @@ test('library_search structuredContent validates against outputSchema, concise a
     const row = result?.structuredContent?.results[0];
     assert.equal((row?.authors as string[] | undefined)?.[0], 'A. Author');
     assert.equal(row?.description, 'a fixture description');
+    assert.equal(row?.doi, '10.1000/fixture');
+    assert.equal(row?.withdrawn, false);
+    assert.equal(row?.attribution, 'exa');
+    assert.equal(row?.fullText, 'Fixture page');
   });
 });
 
@@ -857,6 +850,17 @@ test('library_ingest and library_index honor the source ingestPolicy', async (t)
     },
   });
 
+  register('t_partial_book', {
+    description: 'Partial fixture',
+    supportsIngest: true,
+    async search() {
+      return [];
+    },
+    async read() {
+      return { title: 'Partial', authors: [], text: LONG_TEXT, truncated: true };
+    },
+  });
+
   register('t_index_attribution', {
     description: 'fixture source with an attribution ingest policy',
     supportsIngest: true,
@@ -898,6 +902,14 @@ test('library_ingest and library_index honor the source ingestPolicy', async (t)
       };
     };
   };
+
+  for (const name of ['library_index', 'library_ingest']) {
+    await t.test(`${name} rejects a partial document`, async () => {
+      const { result } = await call(name, { id: 'partial', source: 't_partial_book' });
+      assert.equal(result?.isError, true);
+      assert.match(result?.content?.[0]?.text ?? '', /truncated text/);
+    });
+  }
 
   await t.test('library_ingest refuses a forbidden source before calling read()', async () => {
     const { result } = await call('library_ingest', { id: 'x1', source: 't_ingest_forbidden' });

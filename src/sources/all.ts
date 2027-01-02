@@ -2,6 +2,10 @@
 // effect. Both src/index.ts and scripts/probe.ts import it instead of
 // duplicating the per-source import list.
 import './gutenberg.ts';
+import './openweb.ts';
+import './firecrawlResearch.ts';
+import './patentsStats.ts';
+import './culturalReads.ts';
 import './openlibrary.ts';
 import './archive.ts';
 import './sacredtexts.ts';

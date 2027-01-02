@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import test from 'node:test';
+import test, { after } from 'node:test';
 import { destinationOverride } from '../log.ts';
 import {
   createStateStore,
@@ -13,9 +13,36 @@ import {
   type StateStore,
 } from './stateStore.ts';
 
+const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'alexandria-state-tests-'));
+after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+
 function tmpDbPath(name: string): string {
-  return path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'alexandria-state-')), name);
+  return path.join(fs.mkdtempSync(path.join(tmpRoot, 'state-')), name);
 }
+
+void test('Trove results bypass cache and legacy SQLite rows are purged on reopen', () => {
+  const file = tmpDbPath('trove.db');
+  for (const store of [new MemoryStateStore(), new SqliteStateStore(file)]) {
+    for (const key of ['trove|example|1', 'read|trove|15']) {
+      store.setCache(key, 'restricted', 100, 0);
+      assert.equal(store.getCache(key, 1), undefined);
+    }
+    assert.equal(store.cacheSize(), 0);
+    store.setCache('other|trove|1', 'ordinary', 100, 0);
+    store.reserveQuota('trove', '2026-12-30', 5);
+    store.close();
+  }
+  const db = new DatabaseSync(file);
+  for (const key of ['trove|work|1', 'read|trove|old']) {
+    db.prepare('INSERT INTO cache VALUES(?,?,?)').run(key, JSON.stringify('old'), 100);
+  }
+  db.close();
+  const reopened = new SqliteStateStore(file);
+  assert.equal(reopened.cacheSize(), 1);
+  assert.equal(reopened.getCache('other|trove|1', 1), 'ordinary');
+  assert.equal(reopened.getQuota('trove', '2026-12-30'), 1);
+  reopened.close();
+});
 
 // Same behavioral contract, run against both implementations.
 function sharedContract(label: string, makeStore: () => StateStore) {
@@ -257,7 +284,7 @@ test('SqliteStateStore', async (t) => {
   });
 
   await t.test('creates the parent directory if it does not exist', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'alexandria-state-'));
+    const dir = fs.mkdtempSync(path.join(tmpRoot, 'state-'));
     const dbPath = path.join(dir, 'nested', 'deeper', 'alexandria.db');
     const store = new SqliteStateStore(dbPath);
     assert.ok(fs.existsSync(dbPath));
@@ -276,25 +303,34 @@ test('SqliteStateStore', async (t) => {
     assert.ok(!fs.existsSync(`${dbPath}-wal`));
   });
 
-  // Final wave, A5: alexandria.db holds the quota ledger and cached
-  // search/routing decisions; the parent directory and the db file (plus
-  // its WAL sidecar) must be owner-only, not the process umask's default
-  // (typically 775/644).
-  await t.test('creates the parent directory as owner-only (0700)', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'alexandria-state-mode-'));
-    const nested = path.join(dir, 'nested', 'alexandria.db');
-    const store = new SqliteStateStore(nested);
-    assert.equal(fs.statSync(path.dirname(nested)).mode & 0o777, 0o700);
-    store.close();
+  await t.test('creates a writable directory with owner-only mode on POSIX', (subtest) => {
+    const dir = tmpDbPath('nested');
+    const store = new SqliteStateStore(path.join(dir, 'alexandria.db'));
+    subtest.after(() => {
+      store.close();
+    });
+    const directory = fs.lstatSync(dir);
+    assert.ok(directory.isDirectory());
+    fs.accessSync(dir, fs.constants.R_OK | fs.constants.W_OK);
+    if (process.platform !== 'win32') {
+      assert.equal(directory.mode & 0o777, 0o700);
+    }
   });
 
-  await t.test('opens the db file (and its WAL sidecar) as owner-only (0600)', () => {
+  await t.test('opens writable db and WAL files with owner-only modes on POSIX', (subtest) => {
     const dbPath = tmpDbPath('mode.db');
     const store = new SqliteStateStore(dbPath);
+    subtest.after(() => store.close());
     store.reserveQuota('src', '2026-09-01', 10);
-    assert.equal(fs.statSync(dbPath).mode & 0o777, 0o600);
-    assert.equal(fs.statSync(`${dbPath}-wal`).mode & 0o777, 0o600);
-    store.close();
+    assert.equal(store.getQuota('src', '2026-09-01'), 1);
+    for (const file of [dbPath, `${dbPath}-wal`]) {
+      const info = fs.lstatSync(file);
+      assert.ok(info.isFile());
+      fs.accessSync(file, fs.constants.R_OK | fs.constants.W_OK);
+      if (process.platform !== 'win32') {
+        assert.equal(info.mode & 0o777, 0o600);
+      }
+    }
   });
 
   // Final wave, A7: a corrupt or truncated cache row (a partial write, a
@@ -376,7 +412,7 @@ test('createStateStore selection', async (t) => {
 // imported with a real temp path so this asserts against the actual
 // `stateStore` export, not a stand-in.
 test('the stateStore singleton is lazy: importing the module never touches disk', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'alexandria-lazy-'));
+  const dir = fs.mkdtempSync(path.join(tmpRoot, 'lazy-'));
   const dbPath = path.join(dir, 'alexandria.db');
   const originalEnv = process.env.ALEXANDRIA_STATE_DB;
   process.env.ALEXANDRIA_STATE_DB = dbPath;

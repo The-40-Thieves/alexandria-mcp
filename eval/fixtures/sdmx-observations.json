@@ -1,0 +1,41 @@
+[
+  {
+    "flow": "OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL(1.0)",
+    "dimensions": {
+      "REF_AREA": "USA",
+      "FREQ": "A",
+      "METHODOLOGY": "N",
+      "MEASURE": "CPI",
+      "UNIT_MEASURE": "PA",
+      "EXPENDITURE": "_T",
+      "ADJUSTMENT": "N",
+      "TRANSFORMATION": "GY"
+    },
+    "period": "2022",
+    "value": "8.0028",
+    "unit": "PA",
+    "frequency": "A",
+    "scale": null,
+    "referencePeriod": null,
+    "status": "A",
+    "sourceUpdated": null,
+    "checked": "2026-12-30T12:48:11.137Z"
+  },
+  {
+    "flow": "IMF.RES:WEO(9.0.0)",
+    "dimensions": {
+      "COUNTRY": "USA",
+      "INDICATOR": "NGDP_RPCH",
+      "FREQUENCY": "A"
+    },
+    "period": "2022",
+    "value": "2.429602",
+    "unit": "PT",
+    "frequency": "A",
+    "scale": "0",
+    "referencePeriod": null,
+    "status": null,
+    "sourceUpdated": "9/30/2026",
+    "checked": "2026-12-30T12:48:11.508Z"
+  }
+]

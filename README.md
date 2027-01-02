@@ -7,17 +7,19 @@
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/The-40-Thieves/alexandria-mcp?utm_source=badge)
 [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=alexandria&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB0aGUtNDAtdGhpZXZlcy9hbGV4YW5kcmlhLW1jcCJdfQ==)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=alexandria&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40the-40-thieves%2Falexandria-mcp%22%5D%7D)
-[Install in Goose](goose://extension?cmd=npx&arg=-y&arg=%40the-40-thieves%2Falexandria-mcp&id=alexandria&name=Alexandria&description=Query%2C%20read%2C%20and%20ingest%20texts%20from%20152%20public%20digital%20libraries)
+[Install in Goose](goose://extension?cmd=npx&arg=-y&arg=%40the-40-thieves%2Falexandria-mcp&id=alexandria&name=Alexandria&description=Query%2C%20read%2C%20and%20ingest%20texts%20from%20158%20public%20digital%20libraries)
 
 [Project page](https://the40thieves.dev/alexandria-mcp/) · [Demo](https://the40thieves.dev/alexandria-mcp/#demo) · [Docs](https://docs.the40thieves.dev/alexandria-mcp) · [Install](https://the40thieves.dev/alexandria-mcp/#install) · [Releases](https://github.com/The-40-Thieves/alexandria-mcp/releases) · [Issues](https://github.com/The-40-Thieves/alexandria-mcp/issues)
 
-A Model Context Protocol (MCP) server for querying, reading, and ingesting texts from 152 public digital libraries. Works with any MCP-compatible client (Claude Desktop, Cursor, VS Code Copilot, etc.).
+A Model Context Protocol (MCP) server for querying, reading, and ingesting texts from 159 public digital libraries. Works with any MCP-compatible client (Claude Desktop, Cursor, VS Code Copilot, etc.).
+
+See the [technology stack and compatibility notes](docs/technology-stack.md) for tested versions and pending 12.0 integrations.
 
 ## Tools
 
 | Tool | Description |
 |---|---|
-| `library_list_sources` | List all 152 sources with descriptions and full-text capabilities |
+| `library_list_sources` | List all 159 sources with descriptions and full-text capabilities |
 | `library_ask(query, max_sources?, results_per_source?)` | **Natural language search** — routes your query to the best sources, searches in parallel, returns unified deduplicated results |
 | `library_search(query, source, limit?)` | Search a specific source by title, author, or keywords |
 | `library_read(id, source)` | Fetch full text or metadata for an item (200k char limit) |
@@ -25,9 +27,11 @@ A Model Context Protocol (MCP) server for querying, reading, and ingesting texts
 | `library_ingest(id, source)` | Chunk → embed → store in your vector database. Idempotent. |
 | `library_recommend(id, limit?)` | Get similar papers via Semantic Scholar's recommendation engine (up to 500) |
 | `library_answer(query, max_sources?, results_per_source?, read_top?)` | Ask a question and get a synthesized answer with inline `[n]` citations, fused across sources with reciprocal rank fusion; `warnings[]` flags an uncited or all-dropped answer |
-| `library_research(query, depth?, breadth?, max_minutes?)` | Recursive multi-round research: generates queries, answers each, extracts learnings, and writes a final cited report over every source found |
+| `library_research(query?, depth?, breadth?, max_minutes?, save?, run_id?, action?, resume_id?, refresh?, max_calls?, limit?)` | Recursive multi-round research: generates queries, answers each, extracts learnings, and writes a final cited report over every source found |
 | `library_health_check(source?, cluster?)` | Report per-source health (`ok`, `degraded`, `down`, `key_missing`, `unknown`), merging this process's live error rate/latency with the last off-process probe run |
 | `library_citations(id, source, direction, limit?, format?)` | List the works an item cites (`direction: "references"`) or the works that cite it (`direction: "citations"`), via OpenAlex's citation graph with OpenCitations as a fallback; `format: "bibtex" \| "ris" \| "apa"` also returns a `formatted` bibliography string |
+
+With `library_search` and `source="arxiv"`, wrap a complete title in double quotes to search the title field. For example, send `{"source":"arxiv","query":"\"Attention Is All You Need\"","limit":5}`. Unquoted topics still search all fields. A title phrase can match more than one paper, so check the returned arXiv ID before citing it.
 
 `library_ask` is the primary entry point. `library_search` is for targeted queries against a known source. `library_index` / `library_ingest` are for building a vector knowledge base from retrieved texts. `library_answer` and `library_research` synthesize a cited answer or report instead of returning raw results. `library_health_check` tells you whether a source is worth calling before you call it. `library_citations` walks the citation graph around an item and can export it as a bibliography.
 
@@ -47,33 +51,35 @@ Three ready-made research workflows, surfaced by MCP clients as slash commands (
 
 `library://doc/{source}/{id}` reads the same text `library_read(id, source)` returns (including the open-access fallback below), addressed by the `source`/`id` pair `library_search` or `library_ask` returned. Clients that support MCP resources (Claude Code's `@srv:uri`, VS Code's Add Context) can pull an item's full text directly.
 
-<!-- sources:start -->
-## Sources (152)
+See the [private memory and migration controls](docs/research-controls.md) and [experimental research tools and measurements](docs/research-trials.md) for the unreleased feature branch.
 
-152 sources across 19 clusters (36 hidden pending a key or config not present in this deployment). Full per-source detail, including auth env vars and last-verified dates, is generated in [docs/sources.md](docs/sources.md).
+<!-- sources:start -->
+## Sources (159)
+
+159 sources across 19 clusters (51 hidden from default routing due to configuration or availability). Full per-source detail, including auth env vars and last-verified dates, is generated in [docs/sources.md](docs/sources.md).
 
 | Cluster | Sources | Hidden |
 |---|---|---|
-| academic | 22 | 3 |
+| academic | 23 | 7 |
 | ai_research | 3 | 0 |
-| archives | 4 | 2 |
-| culture | 8 | 3 |
+| archives | 5 | 5 |
+| culture | 8 | 5 |
 | developer | 17 | 5 |
-| economics | 11 | 3 |
+| economics | 13 | 5 |
 | geopolitical | 3 | 3 |
 | government | 7 | 3 |
-| law | 4 | 1 |
+| law | 6 | 3 |
 | literature | 16 | 2 |
 | markets | 2 | 1 |
 | news_global | 5 | 2 |
-| news_regional | 15 | 0 |
+| news_regional | 15 | 1 |
 | real_estate | 2 | 2 |
 | science | 8 | 2 |
 | security | 14 | 0 |
 | standards | 3 | 0 |
 | video | 1 | 1 |
-| web | 7 | 3 |
-| **Total** | 152 | 36 |
+| web | 8 | 4 |
+| **Total** | 159 | 51 |
 
 <!-- sources:end -->
 
@@ -83,22 +89,22 @@ Most tools query external library APIs directly and need no credentials at all. 
 
 ### OpenAI, optional ([platform.openai.com](https://platform.openai.com/api-keys))
 
-Required by two tools only:
+Optional hosted features use this key.
 
-- **`library_ask`**: uses `gpt-4o-mini` to route your natural language query to the right sources and generate optimized per-source search terms. Without this key, use `library_search` to query sources directly.
-- **`library_ingest`**: uses `text-embedding-3-small` to embed chunked text before writing to the vector store.
+- **`library_ask`**: uses `gpt-6-luna` by default to route your natural language query to the right sources and generate optimized per-source search terms. Without this key, use `library_search` to query sources directly.
+- **Hosted `library_ingest`** uses `text-embedding-3-small` to embed chunked text before writing to the vector store.
 
 `library_list_sources`, `library_search`, `library_read`, `library_index`, and `library_recommend` all work without an OpenAI key.
 
 #### Pointing roles at a gateway instead of OpenAI directly
 
-Every LLM/embedding call (routing in `library_ask`, embeddings in `library_ingest`) goes through a small per-role provider table (`src/utils/providers.ts`, THE-318) instead of talking to OpenAI's SDK directly. There are five roles: `router`, `synth`, `research`, `embeddings`, `rerank`. Each is resolved from env in this order:
+Every hosted LLM/embedding call (routing in `library_ask`, embeddings in `library_ingest`) goes through a small per-role provider table (`src/utils/providers.ts`, THE-318) instead of talking to OpenAI's SDK directly. There are five roles: `router`, `synth`, `research`, `embeddings`, `rerank`. Each is resolved from env in this order:
 
 1. `ALEXANDRIA_<ROLE>_BASE_URL`, `ALEXANDRIA_<ROLE>_API_KEY`, `ALEXANDRIA_<ROLE>_MODEL` (per-role overrides; `<ROLE>` is the role name upper-cased, e.g. `ALEXANDRIA_ROUTER_BASE_URL`)
 2. `ALEXANDRIA_BASE_URL`, `ALEXANDRIA_API_KEY` (shared defaults across every role)
 3. `OPENAI_API_KEY`, with `baseURL` defaulted to `https://api.openai.com/v1`
 
-With only `OPENAI_API_KEY` set, every role resolves through step 3, which is exactly today's behavior (`gpt-4o-mini` for `router`/`synth` against `api.openai.com`, `text-embedding-3-small` for `embeddings`).
+With only `OPENAI_API_KEY` set, every role resolves through step 3, using `gpt-6-luna` for chat and `text-embedding-3-small` for hosted embeddings. Direct Luna requests use `reasoning_effort=none`. Explicit model settings still take precedence. If a gateway fails, a separate direct OpenAI endpoint uses the role default instead of forwarding a gateway alias. A key change on the same endpoint preserves the selected model.
 
 To route every role through a LiteLLM gateway instead:
 
@@ -122,9 +128,9 @@ When `ALEXANDRIA_<ROLE>_BASE_URL`/`ALEXANDRIA_BASE_URL` is set *and* `OPENAI_API
 
 ### Supabase — optional ([supabase.com](https://supabase.com/dashboard))
 
-Required by one tool only:
+The hosted storage profile uses Supabase.
 
-- **`library_ingest`** — writes chunked, embedded text into a pgvector table for semantic search. Without this, retrieved texts stay in-context and are not persisted anywhere.
+- **`library_ingest`** — writes chunked, embedded text into a pgvector table for semantic search. Local ingestion uses SQLite instead.
 
 Everything else — searching, reading, browsing, getting recommendations — queries external sources in real time and needs no database.
 
@@ -160,16 +166,14 @@ the Alexandria project.
 - Queries go to the upstream public library sources the agent selects for a
   given request, using each source's own public API under that source's own
   terms.
-- `library_ask`, `library_answer`, `library_research`, and `library_ingest`,
+- `library_ask`, `library_answer`, `library_research`, and hosted `library_ingest`,
   when an OpenAI (or OpenAI-compatible gateway) key is configured, also send
   your query text and retrieved excerpts to the LLM and embeddings provider
   the operator set up. See [docs/cloudflare.md](docs/cloudflare.md) for the
   Cloudflare AI Gateway routing path and
   [docs/fetch-tier-runtime.md](docs/fetch-tier-runtime.md) for how outbound
   fetches to library sources are guarded.
-- Nothing is stored by the project itself. The operator's own `data/`
-  directory holds local caches (state DB, per-process read cache) on the
-  machine running the server, and nowhere else.
+- Local ingestion stores passages, metadata and vectors in the operator’s private library. See [Local ingestion](#local-ingestion) for paths and retention.
 
 Full text: [PRIVACY.md](PRIVACY.md).
 
@@ -182,7 +186,7 @@ npm install
 npm run build
 ```
 
-Copy `.env.example` to `.env`. Minimum configuration to run with no credentials (search and read only):
+Configure the environment of your MCP server using `.env.example` as a reference. Search, reading and local ingestion work without cloud keys.
 
 ```env
 TRANSPORT=stdio
@@ -195,7 +199,31 @@ TRANSPORT=stdio
 OPENAI_API_KEY=sk-...
 ```
 
-To enable `library_ingest`:
+### Local ingestion
+
+For research, `library_research` accepts `save: true` over stdio. It records the question and evidence in the local SQLite library. Use `{"action":"search","query":"Birch"}` to find a run and `{"action":"inspect","resume_id":"trial-01"}` to check its evidence. Continue with `{"resume_id":"trial-01","max_calls":20,"response_format":"detailed"}`. See [research memory](docs/private-storage.md#research-memory) for limits, [cost controls](docs/research-costs.md) for optional daily USD limits, and [evaluation](docs/research-evaluation.md) for replay results.
+
+With stdio and no Supabase URL or explicit hosted provider, `library_ingest` stores eligible full text in `~/.alexandria/corpus.sqlite`. The first ingest downloads about 137 MB of verified ONNX weights to `~/.alexandria/models`. Subsequent inference works offline. Fetching a new source and generating a cited answer can still require network access or separate credentials.
+
+Set these environment variables in your MCP client to select local storage explicitly and also use the local model for catalog routing.
+
+```env
+TRANSPORT=stdio
+EMBEDDING_PROVIDER=local
+VECTOR_STORE_PROVIDER=sqlite
+```
+
+- Set `ALEXANDRIA_LOCAL_DIR` to a private, persistent directory to change both paths. Keep independent libraries in separate directories. Each server process uses one library. Keep local mode off shared HTTP endpoints. HTTP defaults to the hosted profile.
+- Select a full-text source with `library_list_sources`, then call `library_ingest` with its source and ID. Repeating the same pair skips the saved document. Truncated responses are refused. Eligible passages are available to `library_answer` after a restart. Preview, metadata-only and restricted content cannot bypass the source policy.
+- The pinned embedder package 2.0.1 uses `nomic-embed-text-v1.5`, revision `e9b6763023c676ca8431644204f50c2b100d9aab`, q8, 768 dimensions. If the index model changes, choose a new directory and re-ingest the originals. Retain the old directory until you have checked the new corpus.
+- Use Node 24 or later with npm optional dependencies on a supported platform (Windows x64, macOS x64/arm64 or glibc Linux x64/arm64). The model and sqlite-vec load on demand. No implicit fallback sends local documents to an embedding API.
+- From a source checkout, `node scripts/verify-local.ts` uses a temporary library, a fresh model download and two processes to check ingestion and offline retrieval. For local routing evaluation, set the variables above and run `node scripts/eval-routing.ts` without a router key.
+
+### Hosted ingestion
+
+For optional cloud storage, see [Neon, Supabase and self-hosted PostgreSQL](docs/private-storage.md). Storage and embedding profiles are independent on SQLite and direct PostgreSQL.
+
+Existing Supabase deployments keep their hosted configuration. To select it explicitly, use `EMBEDDING_PROVIDER=openai` and `VECTOR_STORE_PROVIDER=supabase` with the following settings.
 
 ```env
 TRANSPORT=stdio
@@ -206,7 +234,7 @@ SUPABASE_SERVICE_ROLE_KEY=eyJ...
 
 ## Supabase Schema
 
-Required only if using `library_ingest`:
+Required only for hosted ingestion.
 
 ```sql
 create table if not exists knowledge_chunks (
@@ -233,6 +261,8 @@ create index if not exists knowledge_chunks_embedding_hnsw_idx
   on knowledge_chunks using hnsw (embedding vector_cosine_ops);
 ```
 
+Before upgrading a Supabase writer, stop old writers and apply [the atomic ingestion function](docs/sql/ingest_library_document.sql) in the SQL editor. Substitute the configured table name throughout for custom installations. Read-only RPCs remain unchanged. Each document is one transaction. A missing function, a failed lookup or a rejected write fails closed. Retry the same ID after errors. The first committed version wins, even if later input changes. To replace a document, use a new revision ID. Very large RPC payloads may exceed gateway limits.
+
 If you set this schema up before Task 12, you had an `ivfflat` index instead
 (`knowledge_chunks_embedding_idx`) - `docs/sql/match_chunks.sql` drops it and
 creates the `hnsw` one shown above, since HNSW builds incrementally and needs
@@ -243,14 +273,14 @@ see the commented recommendation in `docs/sql/match_chunks.sql`.
 
 ### Corpus as cache
 
-`library_answer` can also read straight from `knowledge_chunks` - previously
+`library_answer` can also read straight from the local corpus or hosted `knowledge_chunks` - previously
 ingested text, already embedded - as one more ranked list next to the live
 per-source search, skipping the network entirely for a hit it already has
 the full text for. This only ever serves chunks from a source whose registry
 freshness is `static` or `daily` (never `realtime`), and only above
-`ALEXANDRIA_CORPUS_MIN_SIM` cosine similarity (default `0.92`).
+`ALEXANDRIA_CORPUS_MIN_SIM` cosine similarity (default `0.60` local, `0.92` hosted).
 
-It needs one more piece of schema beyond the table above: run
+For Supabase only, run
 `docs/sql/match_chunks.sql` in the Supabase SQL editor. It defines
 `match_knowledge_chunks()`, the nearest-neighbor search function
 `SupabaseVectorStoreProvider.query()` calls via `.rpc()`, and the `hnsw`
@@ -266,7 +296,7 @@ claude mcp add --env OPENAI_API_KEY=sk-... alexandria -- npx -y @the-40-thieves/
 
 Search and read work with no environment variables at all; the `--env` flag
 above is only needed to enable `library_ask`, `library_answer`,
-`library_research`, and `library_ingest`. See [Credentials](#credentials)
+`library_research`, and hosted `library_ingest`. See [Credentials](#credentials)
 for the full list of optional keys.
 
 ## Claude Desktop (stdio)
@@ -287,7 +317,7 @@ Minimum config (search and read only), using the published package via `npx`:
 }
 ```
 
-With `library_ask` and `library_ingest` enabled:
+With hosted routing and ingestion enabled:
 
 ```json
 {
@@ -388,7 +418,7 @@ Register in Claude Desktop:
 }
 ```
 
-Health check: `GET /health` returns `{ status: "ok", version: "11.0.0", sources: { total: 152, visible: 116, hidden: 36, calls: 0, errors: 0 }, byKind: { rest: 118, hub: 0, rss: 22, mcp: 6, scrape: 6 }, quota: { day: "2026-09-02", reserved: 0, sources: 0, backend: "state" }, cache: { entries: 0 }, tools: 11 }`.
+Health check: `GET /health` returns `{ status: "ok", version: "11.0.0", sources: { total: 159, visible: 108, hidden: 51, calls: 0, errors: 0 }, byKind: { rest: 125, hub: 0, rss: 22, mcp: 6, scrape: 6 }, quota: { day: "2026-09-02", reserved: 0, sources: 0, backend: "state" }, cache: { entries: 0 }, tools: 11 }`.
 
 Metrics: `GET /metrics` returns per-source counters (calls, errors, timeouts, cacheHits, quotaRejections, latencyMsTotal) and per-tool counters (invocations, llmCalls) as JSON, e.g. `{ "sources": { "arxiv": { "calls": 12, "errors": 0, "timeouts": 0, "cacheHits": 3, "quotaRejections": 0, "latencyMsTotal": 4210 } }, "tools": { "library_ask": { "invocations": 5, "llmCalls": 5 } } }`. Only sources/tools actually called since the process started appear.
 
@@ -396,7 +426,7 @@ Metrics: `GET /metrics` returns per-source counters (calls, errors, timeouts, ca
 
 All of these run the published package via `npx`; search and read work with
 no environment variables, and `--env`/env block additions enable
-`library_ask`, `library_answer`, `library_research`, and `library_ingest` the
+`library_ask`, `library_answer`, `library_research`, and hosted `library_ingest` the
 same way the Claude Code and Claude Desktop sections above do.
 
 **GitHub Copilot** - `.vscode/mcp.json`:

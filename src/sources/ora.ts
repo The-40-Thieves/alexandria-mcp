@@ -89,6 +89,9 @@ export async function oraRead(id: string): Promise<{
 }
 
 register('ora', {
+  // Repeated weekly regressions and isolated recheck on 2026-12-30 (HTTP 403).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     'Oxford ORA: Oxford University Research Archive. Oxford theses, preprints, working papers, and the Oxford Text Archive (classical texts, TEI/XML). No auth required.',
   supportsIngest: true,

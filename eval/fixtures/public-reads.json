@@ -1,0 +1,181 @@
+{
+  "control": [
+    {
+      "source": "hathitrust",
+      "outcome": "unavailable",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "loc",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15020
+    },
+    {
+      "source": "gallica",
+      "outcome": "HTTP 403",
+      "matched": false,
+      "chars": 0,
+      "ms": 123
+    },
+    {
+      "source": "dpla",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "europeana",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "trove",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "gutenberg",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15002
+    },
+    {
+      "source": "courtlistener",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "govinfo",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "eurlex",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 1395
+    }
+  ],
+  "feature": [
+    {
+      "source": "hathitrust",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 371
+    },
+    {
+      "source": "loc",
+      "outcome": "HTTP 503",
+      "matched": false,
+      "chars": 0,
+      "ms": 12397
+    },
+    {
+      "source": "gallica",
+      "outcome": "HTTP 403",
+      "matched": false,
+      "chars": 0,
+      "ms": 69
+    },
+    {
+      "source": "dpla",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "europeana",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "trove",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "gutenberg",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15001
+    },
+    {
+      "source": "courtlistener",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "govinfo",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "eurlex",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 1270
+    },
+    {
+      "source": "imf",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 665
+    },
+    {
+      "source": "oecd",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 241
+    },
+    {
+      "source": "uspto",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "epo",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "openalex",
+      "outcome": "text",
+      "matched": true,
+      "chars": 1136,
+      "ms": 733
+    }
+  ]
+}

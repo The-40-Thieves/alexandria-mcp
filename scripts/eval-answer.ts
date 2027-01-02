@@ -362,8 +362,14 @@ function printReport(byCluster: Map<string, AggregateStats>, overall: AggregateS
 
 export async function main(): Promise<void> {
   const gate = process.argv.includes('--gate');
-  installDispatcher();
   const golden = loadAnswerGolden();
+  if (process.argv.includes('--offline')) {
+    if (process.env.ALEXANDRIA_STATE_DB !== ':memory:')
+      throw Error('Offline checks require in-memory storage');
+    console.log('answer fixtures validated', golden.length);
+    return;
+  }
+  installDispatcher();
   const clusterByName = new Map(listSources().map((s) => [s.name, s.cluster as string]));
 
   const synthConfigured = Boolean(roleConfig('synth').apiKey);

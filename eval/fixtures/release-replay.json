@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-30",
+  "fixture": "eval/research-v1.json",
+  "judge": "scripted-v1",
+  "controlRevision": "8433a70",
+  "control": [
+    {
+      "id": "Quartz",
+      "coverage": 0.6666666666666667,
+      "missing": [
+        "objection"
+      ],
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1844,
+      "ms": 56
+    },
+    {
+      "id": "Willow",
+      "coverage": 1,
+      "missing": [],
+      "calls": 4,
+      "chat": 13,
+      "tokens": 3534,
+      "ms": 32
+    },
+    {
+      "id": "Cedar",
+      "coverage": 1,
+      "missing": [],
+      "calls": 4,
+      "chat": 13,
+      "tokens": 3525,
+      "ms": 26
+    },
+    {
+      "id": "Slate",
+      "coverage": 0.6666666666666667,
+      "missing": [
+        "objection"
+      ],
+      "calls": 2,
+      "chat": 7,
+      "tokens": 1841,
+      "ms": 17
+    },
+    {
+      "id": "Sage",
+      "coverage": 1,
+      "missing": [],
+      "calls": 4,
+      "chat": 13,
+      "tokens": 3508,
+      "ms": 22
+    },
+    {
+      "id": "Elm",
+      "coverage": 1,
+      "missing": [],
+      "calls": 4,
+      "chat": 13,
+      "tokens": 3497,
+      "ms": 23
+    }
+  ],
+  "candidate": [
+    {
+      "id": "Quartz",
+      "coverage": 1,
+      "missing": [],
+      "calls": 3,
+      "chat": 11,
+      "tokens": 3091,
+      "ms": 91
+    },
+    {
+      "id": "Willow",
+      "coverage": 1,
+      "missing": [],
+      "calls": 3,
+      "chat": 10,
+      "tokens": 2814,
+      "ms": 45
+    },
+    {
+      "id": "Cedar",
+      "coverage": 1,
+      "missing": [],
+      "calls": 3,
+      "chat": 10,
+      "tokens": 2806,
+      "ms": 39
+    },
+    {
+      "id": "Slate",
+      "coverage": 1,
+      "missing": [],
+      "calls": 3,
+      "chat": 11,
+      "tokens": 3080,
+      "ms": 38
+    },
+    {
+      "id": "Sage",
+      "coverage": 1,
+      "missing": [],
+      "calls": 3,
+      "chat": 10,
+      "tokens": 2795,
+      "ms": 36
+    },
+    {
+      "id": "Elm",
+      "coverage": 1,
+      "missing": [],
+      "calls": 3,
+      "chat": 10,
+      "tokens": 2787,
+      "ms": 34
+    }
+  ]
+}

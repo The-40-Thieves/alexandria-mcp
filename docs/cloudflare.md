@@ -59,7 +59,7 @@ added 2026-05-21):
 ```env
 ALEXANDRIA_BASE_URL=https://api.cloudflare.com/client/v4/accounts/<account_id>/ai/v1
 ALEXANDRIA_API_KEY=<Cloudflare API token>
-ALEXANDRIA_ROUTER_MODEL=openai/gpt-4o-mini
+ALEXANDRIA_ROUTER_MODEL=openai/<your-supported-chat-model>
 ```
 
 The provider's own key (OpenAI, Anthropic, ...) is configured once in the
@@ -78,7 +78,7 @@ SDK's `defaultHeaders` client option:
 ALEXANDRIA_BASE_URL=https://api.cloudflare.com/client/v4/accounts/<account_id>/ai/v1
 ALEXANDRIA_API_KEY=<Cloudflare API token>
 ALEXANDRIA_GATEWAY_ID=<your gateway's name>
-ALEXANDRIA_ROUTER_MODEL=openai/gpt-4o-mini
+ALEXANDRIA_ROUTER_MODEL=openai/<your-supported-chat-model>
 ```
 
 Leave `ALEXANDRIA_GATEWAY_ID` unset for the account's default gateway -
@@ -138,20 +138,18 @@ OpenAI-shaped `/rerank` route, which is why this backend needed its own
 
 ## Browser Run: fetch tier 4
 
-`src/web/browserRun.ts` adds Browser Run's REST `/markdown` Quick Action
+`src/web/browserRun.ts` adds Browser Run’s [Markdown Quick Action](https://developers.cloudflare.com/api/browser-run/quick-action/methods/markdown/) at `/browser-run/markdown`
 as a fourth fetch tier, tried after crawl4ai and only when both
 `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_BROWSER_RUN_TOKEN` are set:
 
 ```env
 CLOUDFLARE_ACCOUNT_ID=<account_id>
-CLOUDFLARE_BROWSER_RUN_TOKEN=<Cloudflare API token with Browser Rendering Edit permission>
+CLOUDFLARE_BROWSER_RUN_TOKEN=<Cloudflare API token with Browser Run Edit permission>
 ```
 
-Paid plan pricing: 10 browser-hours/month included, then $0.09/hour; REST
-calls aren't charged for concurrency, with a 10 rps / 120-concurrent-browser
-/ 1-new-browser-per-second ceiling. At the stated scenario (10k pages x 5s
-each = 13.9 browser-hours) that's about $0.35/month past the included
-hours.
+The adapter checks the origin status when present and validates the final URL before returning it. The page title falls back to that URL. Without metadata it retains the original URL. Exa’s open-web reader uses its own direct path.
+
+[Quick Action limits](https://developers.cloudflare.com/browser-run/limits/) include one request every ten seconds on Workers Free and 30 per second on Paid. [Ordinary browser time](https://developers.cloudflare.com/browser-run/pricing/) includes ten minutes daily on Free and ten hours monthly on Paid, then $0.09 per extra hour on Paid. The meter reconciles reported browser milliseconds on successful calls.
 
 **Bot posture - read this before relying on it for a hostile site.** Per
 Cloudflare's own docs, Browser Run "does not bypass CAPTCHAs, Turnstile

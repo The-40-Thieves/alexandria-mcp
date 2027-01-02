@@ -6,6 +6,8 @@
 import { createHash } from 'node:crypto';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { requestContext } from './http.ts';
+import { researchMeter, reserveResearchCall, spendingLimited } from './researchBudget.ts';
+import { httpQuote } from './researchPrices.ts';
 
 export interface RemoteServerConfig {
   name: string;
@@ -17,6 +19,7 @@ export interface RemoteServerConfig {
 export interface McpCallResult {
   text: string;
   structured?: unknown;
+  costUsd?: number;
 }
 
 const DEFAULT_TIMEOUT_MS = 20_000;
@@ -108,7 +111,7 @@ export class McpClientPool {
   private async createClient(server: RemoteServerConfig): Promise<PooledClient> {
     const client = new Client({ name: 'alexandria', version: '1.0.0' }, { capabilities: {} });
     const transport = new StreamableHTTPClientTransport(new URL(server.url), {
-      requestInit: server.headers ? { headers: server.headers } : undefined,
+      requestInit: server.headers ? { headers: server.headers, redirect: 'error' } : undefined,
     });
     disableStandaloneSse(transport);
     await client.connect(transport);
@@ -180,7 +183,11 @@ export class McpClientPool {
     const text = textParts.join('\n\n');
     const structured = 'structuredContent' in r ? r.structuredContent : undefined;
     const isError = 'isError' in r ? Boolean(r.isError) : false;
-    return { text, structured, isError };
+    const meta = r._meta as { 'ai.exa/usage'?: { costDollars?: unknown } } | undefined;
+    const usd = meta?.['ai.exa/usage']?.costDollars;
+    const usage =
+      typeof usd === 'number' && Number.isFinite(usd) && usd >= 0 ? { costUsd: usd } : {};
+    return { text, structured, isError, ...usage };
   }
 
   async call(
@@ -199,12 +206,17 @@ export class McpClientPool {
     // through withClient()'s transport-trouble retry. A tool-level error
     // is thrown below, entirely outside that scope, so it never triggers
     // a reconnect, a retry, or (per kinds/mcp.ts) a fallback.
-    const result = await this.withClient(server, (client) =>
-      client.callTool({ name: tool, arguments: args }, { timeout: timeoutMs, signal }),
-    );
-    const { text, structured, isError } = this.extractCallResult(result);
-    if (isError) throw new Error(`${TOOL_ERROR_PREFIX} ${text}`);
-    return { text, structured };
+    let attempt = 0;
+    const quote = researchMeter.getStore() ? httpQuote(server.url, undefined, true) : undefined;
+    const result = await this.withClient(server, (client) => {
+      if (attempt && quote && quote.reserve !== 0 && spendingLimited())
+        throw new Error('Paid MCP retry suppressed');
+      reserveResearchCall(quote, ++attempt);
+      return client.callTool({ name: tool, arguments: args }, { timeout: timeoutMs, signal });
+    });
+    const { isError, ...response } = this.extractCallResult(result);
+    if (isError) throw new Error(`${TOOL_ERROR_PREFIX} ${response.text}`);
+    return response;
   }
 
   async tools(server: RemoteServerConfig): Promise<string[]> {

@@ -2,9 +2,85 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { normalizeArxiv } from '../arxiv.ts';
+import { arxivSearch, normalizeArxiv } from '../arxiv.ts';
 
 const xml = readFileSync(path.resolve(process.cwd(), 'eval/fixtures/arxiv-search.xml'), 'utf8');
+
+void test('arXiv title search uses one encoded phrase and preserves result identity', async (t) => {
+  const requests: URL[] = [];
+  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
+    requests.push(new URL(input instanceof Request ? input.url : String(input)));
+    return new Response(xml);
+  });
+  for (const query of [
+    '"PyramidTNT: α + β & C#?"',
+    '  “PyramidTNT: α + β & C#?”  ',
+    'ti: "PyramidTNT: α  +\nβ & C#?"',
+  ]) {
+    const rows = await arxivSearch(query, 5);
+    assert.equal(rows[0].id, '2201.00978');
+    assert.equal(rows[0].previewUrl, 'https://arxiv.org/abs/2201.00978');
+    const sent = requests.at(-1);
+    assert.ok(sent);
+    assert.deepEqual(
+      [...sent.searchParams],
+      [
+        ['search_query', 'ti:"PyramidTNT: α + β & C#?"'],
+        ['max_results', '5'],
+        ['sortBy', 'relevance'],
+      ],
+    );
+  }
+  assert.equal(requests.length, 3);
+});
+
+void test('unquoted topics and incomplete or embedded quotes keep the original request', async (t) => {
+  const requests: string[] = [];
+  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
+    requests.push(input instanceof Request ? input.url : String(input));
+    return new Response('<feed/>');
+  });
+  const inputs = [
+    'machine learning',
+    'neutron star mergers',
+    'graph theory',
+    'quantum optics',
+    'climate change',
+    'Bayesian inference',
+    'Attention Is All You Need',
+    '“missing end',
+    '"half a phrase',
+    'noise "quoted phrase"',
+    '""',
+    '"   "',
+    '"A" OR "B"',
+    'author:Euler',
+    'quantum + classical & algorithms',
+    'C++',
+    'unmatched"',
+    'a/b #1',
+    'a\nb',
+    '空間と時間',
+  ];
+  for (const query of inputs) {
+    assert.deepEqual(await arxivSearch(query), []);
+  }
+  assert.deepEqual(
+    requests,
+    inputs.map(
+      (q) =>
+        `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(q)}&max_results=10&sortBy=relevance`,
+    ),
+  );
+});
+
+void test('a title miss stays empty without a second broad request', async (t) => {
+  const request = t.mock.method(globalThis, 'fetch', () =>
+    Promise.resolve(new Response('<feed/>')),
+  );
+  assert.deepEqual(await arxivSearch('"Known title with no results"'), []);
+  assert.equal(request.mock.calls.length, 1);
+});
 
 test('normalizeArxiv', async (t) => {
   await t.test('parses <entry> elements from the Atom feed', () => {

@@ -1,0 +1,474 @@
+[
+  {
+    "type": "article",
+    "id": "openalex:10000",
+    "title": "Record 0",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "DOI": "10.1000/0",
+    "URL": "https://example.org/record/0",
+    "language": "en",
+    "note": "openalex:10000",
+    "archive": "openalex",
+    "archive_location": "10000"
+  },
+  {
+    "type": "legal_case",
+    "id": "courtlistener:10001",
+    "title": "Record 1",
+    "author": [],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/1",
+    "language": "en",
+    "note": "courtlistener:10001",
+    "authority": "Example Court",
+    "references": "12 F.3d 3"
+  },
+  {
+    "type": "report",
+    "id": "govinfo:10002",
+    "title": "Record 2",
+    "author": [
+      {
+        "literal": "Test Archive"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/2",
+    "language": "en",
+    "note": "govinfo:10002",
+    "archive": "govinfo",
+    "archive_location": "10002",
+    "number": "10002"
+  },
+  {
+    "type": "book",
+    "id": "gutenberg:10003",
+    "title": "Record 3",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/3",
+    "language": "en",
+    "note": "gutenberg:10003",
+    "archive": "gutenberg",
+    "archive_location": "10003"
+  },
+  {
+    "type": "article-journal",
+    "id": "crossref:10004",
+    "title": "Record 4",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "DOI": "10.1000/4",
+    "URL": "https://example.org/record/4",
+    "language": "en",
+    "note": "crossref:10004",
+    "archive": "crossref",
+    "archive_location": "10004"
+  },
+  {
+    "type": "article",
+    "id": "openalex:10005",
+    "title": "Record 5",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "DOI": "10.1000/5",
+    "URL": "https://example.org/record/5",
+    "language": "en",
+    "note": "openalex:10005",
+    "archive": "openalex",
+    "archive_location": "10005"
+  },
+  {
+    "type": "legal_case",
+    "id": "courtlistener:10006",
+    "title": "Record 6",
+    "author": [],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/6",
+    "language": "en",
+    "note": "courtlistener:10006",
+    "authority": "Example Court",
+    "references": "12 F.3d 3"
+  },
+  {
+    "type": "report",
+    "id": "govinfo:10007",
+    "title": "Record 7",
+    "author": [
+      {
+        "literal": "Test Archive"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/7",
+    "language": "en",
+    "note": "govinfo:10007",
+    "archive": "govinfo",
+    "archive_location": "10007",
+    "number": "10007"
+  },
+  {
+    "type": "book",
+    "id": "gutenberg:10008",
+    "title": "Record 8",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/8",
+    "language": "en",
+    "note": "gutenberg:10008",
+    "archive": "gutenberg",
+    "archive_location": "10008"
+  },
+  {
+    "type": "article-journal",
+    "id": "crossref:10009",
+    "title": "Record 9",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "DOI": "10.1000/9",
+    "URL": "https://example.org/record/9",
+    "language": "en",
+    "note": "crossref:10009",
+    "archive": "crossref",
+    "archive_location": "10009"
+  },
+  {
+    "type": "article",
+    "id": "openalex:10010",
+    "title": "Record 10",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "DOI": "10.1000/10",
+    "URL": "https://example.org/record/10",
+    "language": "en",
+    "note": "openalex:10010",
+    "archive": "openalex",
+    "archive_location": "10010"
+  },
+  {
+    "type": "legal_case",
+    "id": "courtlistener:10011",
+    "title": "Record 11",
+    "author": [],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/11",
+    "language": "en",
+    "note": "courtlistener:10011",
+    "authority": "Example Court",
+    "references": "12 F.3d 3"
+  },
+  {
+    "type": "report",
+    "id": "govinfo:10012",
+    "title": "Record 12",
+    "author": [
+      {
+        "literal": "Test Archive"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/12",
+    "language": "en",
+    "note": "govinfo:10012",
+    "archive": "govinfo",
+    "archive_location": "10012",
+    "number": "10012"
+  },
+  {
+    "type": "book",
+    "id": "gutenberg:10013",
+    "title": "Record 13",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/13",
+    "language": "en",
+    "note": "gutenberg:10013",
+    "archive": "gutenberg",
+    "archive_location": "10013"
+  },
+  {
+    "type": "article-journal",
+    "id": "crossref:10014",
+    "title": "Record 14",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1000/14",
+    "URL": "https://example.org/record/14",
+    "language": "en",
+    "note": "crossref:10014",
+    "archive": "crossref",
+    "archive_location": "10014"
+  },
+  {
+    "type": "article",
+    "id": "openalex:10015",
+    "title": "Record 15",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.1000/15",
+    "URL": "https://example.org/record/15",
+    "language": "en",
+    "note": "openalex:10015",
+    "archive": "openalex",
+    "archive_location": "10015"
+  },
+  {
+    "type": "legal_case",
+    "id": "courtlistener:10016",
+    "title": "Record 16",
+    "author": [],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/16",
+    "language": "en",
+    "note": "courtlistener:10016",
+    "authority": "Example Court",
+    "references": "12 F.3d 3"
+  },
+  {
+    "type": "report",
+    "id": "govinfo:10017",
+    "title": "Record 17",
+    "author": [
+      {
+        "literal": "Test Archive"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/17",
+    "language": "en",
+    "note": "govinfo:10017",
+    "archive": "govinfo",
+    "archive_location": "10017",
+    "number": "10017"
+  },
+  {
+    "type": "book",
+    "id": "gutenberg:10018",
+    "title": "Record 18",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "URL": "https://example.org/record/18",
+    "language": "en",
+    "note": "gutenberg:10018",
+    "archive": "gutenberg",
+    "archive_location": "10018"
+  },
+  {
+    "type": "article-journal",
+    "id": "crossref:10019",
+    "title": "Record 19",
+    "author": [
+      {
+        "literal": "O’Neil, J."
+      },
+      {
+        "literal": "Sofía Test"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1000/19",
+    "URL": "https://example.org/record/19",
+    "language": "en",
+    "note": "crossref:10019",
+    "archive": "crossref",
+    "archive_location": "10019"
+  }
+]

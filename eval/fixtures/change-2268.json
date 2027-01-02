@@ -1,0 +1,35 @@
+{
+  "url": "https://httpbin.org/uuid",
+  "observations": [
+    {
+      "manual": 200,
+      "valid": true,
+      "hash": "14d8f8c375dbc5785547726e4d85eb09ada965be508dde81a9fe39d8ea8ba5ff"
+    },
+    {
+      "http": 200,
+      "status": "new",
+      "prior": null,
+      "diff": false,
+      "credits": 1,
+      "origin": 200,
+      "valid": true,
+      "hash": "916eea4f4e26a73a5abfb77d684b0f7fbf6495e1e8c4a7f5c37a6c44f7b29bb2"
+    },
+    {
+      "manual": 200,
+      "valid": true,
+      "hash": "1a18124c7ccadd8873bacf0887f5ba04795cdd617bb30060e25d4f2c5cfd09e8"
+    },
+    {
+      "http": 200,
+      "status": "changed",
+      "prior": "2026-12-30T14:54:30.532Z",
+      "diff": true,
+      "credits": 1,
+      "origin": 200,
+      "valid": true,
+      "hash": "887cc7654bb81a1dafc6a6fe671c483b4e64456cf08cffae1537a1d5fb96c1bf"
+    }
+  ]
+}

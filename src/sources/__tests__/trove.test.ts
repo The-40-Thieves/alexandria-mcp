@@ -2,11 +2,45 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { getAdapter } from '../registry.ts';
 import { recordFullTextRead, resetFullTextWindow, troveRead } from '../trove.ts';
 
 function fixture(name: string) {
   return readFileSync(path.resolve(process.cwd(), `eval/fixtures/${name}.json`), 'utf8');
 }
+
+void test('registry fetches fresh Trove search and read results on every request', async (t) => {
+  const env = { ...process.env };
+  t.after(() => {
+    process.env = env;
+    resetFullTextWindow();
+  });
+  process.env.TROVE_API_KEY = 'test-key';
+  resetFullTextWindow();
+  const hits = { search: 0, work: 0, text: 0 };
+  t.mock.method(globalThis, 'fetch', async (input: string) => {
+    const url = new URL(input);
+    if (url.pathname.endsWith('/result')) {
+      hits.search++;
+      return Response.json({
+        category: [{ records: { work: [{ id: '151678302', title: 'Title' }] } }],
+      });
+    }
+    if (url.pathname.includes('/work/')) {
+      hits.work++;
+      return new Response(fixture('trove-work'));
+    }
+    hits.text++;
+    return new Response(fixture('trove-newspaper-article'));
+  });
+  const source = getAdapter('trove');
+  for (let i = 0; i < 2; i++) {
+    const rows = await source.search('Sydney', 1);
+    const page = await source.read(rows[0].id);
+    assert.match(page.text ?? '', /Anchorage/);
+  }
+  assert.deepEqual(hits, { search: 2, work: 2, text: 2 });
+});
 
 test('trove full-text cap', async (t) => {
   await t.test('allows reads up to the cap and rejects the next one', () => {

@@ -1,22 +1,13 @@
-// Task 12 (vault idea 5): corpus as cache. library_ingest already writes
-// embedded chunks into Supabase for every source it's pointed at; this
-// module reads them back as a zero-latency "source" for library_answer,
-// alongside the live per-source searches and the optional knowledge_search
-// list. A hit here already carries its full chunk text, so
-// src/tools/libraryAnswer.ts's readTopSources() can skip the adapter
-// read() round-trip entirely for it.
-//
-// Gated on SUPABASE_URL (nothing to read from otherwise) plus a configured
-// `embeddings` role (nothing to embed the query with). Both missing is the
-// common case for a deployment that never ran library_ingest, so this
-// returns [] rather than throwing - the same "quietly absent" contract
-// fetchKnowledgeResults() uses for KNOWLEDGE_MCP_URL.
+import { existsSync } from 'node:fs';
 import { config } from '../config.ts';
 import type { IngestPolicy } from '../sources/ingestPolicy.ts';
 import { listSources } from '../sources/registry.ts';
 import type { LibraryResult, VectorStoreProvider } from '../types.ts';
+import { requestContext } from '../utils/http.ts';
 import { embed, hasEmbeddingsConfigured } from '../utils/providers.ts';
-import { buildVectorStoreProvider, resolveConfig } from './providers/index.ts';
+import { buildVectorStoreProvider, localStore, resolveConfig } from './providers/index.ts';
+import { corpusPath, embedLocal } from './providers/local.ts';
+import { fusePassages } from './textSearch.ts';
 
 // How many nearest-neighbor chunks to pull from the store before similarity
 // and freshness filtering. Generous relative to library_answer's own
@@ -27,13 +18,6 @@ const CANDIDATE_POOL = 20;
 export interface CorpusSearchProviders {
   embed?: (texts: string[]) => Promise<number[][]>;
   store?: VectorStoreProvider;
-}
-
-let cachedStore: VectorStoreProvider | undefined;
-
-async function defaultStore(): Promise<VectorStoreProvider> {
-  if (!cachedStore) cachedStore = await buildVectorStoreProvider(resolveConfig().vectorStore);
-  return cachedStore;
 }
 
 interface CacheableSourceInfo {
@@ -62,7 +46,7 @@ interface CacheableSourceInfo {
 // for a chunk ingested before ChunkMetadata.url/cluster existed uses the
 // *current* registry entry for the chunk's source, and this is already
 // the one pass over listSources() that has it in hand.
-function cacheableSources(): Map<string, CacheableSourceInfo> {
+export function cacheableSources(): Map<string, CacheableSourceInfo> {
   const sources = new Map<string, CacheableSourceInfo>();
   for (const s of listSources()) {
     const policy = s.ingestPolicy ?? 'allowed';
@@ -85,7 +69,7 @@ function cacheableSources(): Map<string, CacheableSourceInfo> {
 // window means - and it is the shape a chunk written before the policy
 // existed, or inserted by something other than library_ingest, actually
 // has. Fails closed: no valid future deadline, no serve.
-function isServable(policy: IngestPolicy, expiresAt: string | undefined): boolean {
+export function isServable(policy: IngestPolicy, expiresAt: string | undefined): boolean {
   const deadline = expiresAt === undefined ? Number.NaN : Date.parse(expiresAt);
   if (policy === 'timeboxed') return Number.isFinite(deadline) && deadline > Date.now();
   if (policy === 'forbidden') return false;
@@ -105,49 +89,74 @@ export async function corpusSearch(
   query: string,
   providers: CorpusSearchProviders = {},
 ): Promise<LibraryResult[]> {
-  if (!config.SUPABASE_URL) return [];
-
-  const embedFn = providers.embed ?? embed;
-  if (!providers.embed && !hasEmbeddingsConfigured()) return [];
-
+  const { vectorStore, embedding } = resolveConfig();
+  if (
+    (config.TRANSPORT === 'http' || requestContext.getStore()?.publicHttp) &&
+    vectorStore !== 'supabase'
+  )
+    return [];
   const allowed = cacheableSources();
-  if (allowed.size === 0) return [];
+  if (!allowed.size) return [];
 
-  const [queryVector] = await embedFn([query]);
-  const store = providers.store ?? (await defaultStore());
+  let store: VectorStoreProvider;
+  let queryVector: number[];
+  if (vectorStore === 'sqlite') {
+    // Never create a database or download model weights for an empty library.
+    if (!existsSync(corpusPath())) return [];
+    const sqlite = await localStore();
+    if (sqlite.isEmpty()) return [];
+    store = sqlite;
+  } else {
+    if (vectorStore === 'supabase' && !config.SUPABASE_URL) return [];
+    if (embedding === 'openai' && !providers.embed && !hasEmbeddingsConfigured()) return [];
+    store = providers.store ?? (await buildVectorStoreProvider(vectorStore));
+  }
+  if (embedding === 'local') [queryVector] = await embedLocal([query], 'query');
+  else [queryVector] = await (providers.embed ?? embed)([query]);
   const hits = await store.query(queryVector, CANDIDATE_POOL, { sources: [...allowed.keys()] });
 
-  const minSim = config.ALEXANDRIA_CORPUS_MIN_SIM;
-  return hits
-    .filter((h) => {
-      if (h.similarity < minSim) return false;
-      // Final wave (E3): the policy is re-checked on every returned hit,
-      // not trusted to the query filter. A provider that ignores or
-      // mis-applies the `sources` filter (or a future one that does its
-      // own thing) must not be the only thing standing between a
-      // forbidden chunk and an answer.
-      const info = allowed.get(h.source);
-      if (!info) return false;
-      return isServable(info.ingestPolicy, h.metadata.expiresAt);
-    })
-    .map((h) => {
-      const registryInfo = allowed.get(h.source);
-      return {
-        id: buildId(h.source, h.sourceId, h.chunkIndex),
-        source: 'corpus',
-        title: h.metadata.title || h.source,
-        authors: h.metadata.authors ?? [],
-        year: h.metadata.year,
-        language: h.metadata.language,
-        hasFullText: true,
-        fullText: h.text,
-        // Review round 1 (Important 1): fall back to the current registry
-        // entry for a chunk ingested before url/cluster were stamped, so a
-        // pre-existing corpus row still cites and grades correctly.
-        url: h.metadata.url ?? registryInfo?.homepage,
-        cluster: h.metadata.cluster ?? registryInfo?.cluster,
-      };
-    });
+  const minSim = config.ALEXANDRIA_CORPUS_MIN_SIM ?? (embedding === 'local' ? 0.6 : 0.92);
+  const dense = hits.filter((h) => {
+    if (h.similarity < minSim) return false;
+    // Final wave (E3): the policy is re-checked on every returned hit,
+    // not trusted to the query filter. A provider that ignores or
+    // mis-applies the `sources` filter (or a future one that does its
+    // own thing) must not be the only thing standing between a
+    // forbidden chunk and an answer.
+    const info = allowed.get(h.source);
+    if (!info) return false;
+    return isServable(info.ingestPolicy, h.metadata.expiresAt);
+  });
+  let ranked: ReturnType<typeof fusePassages> = dense;
+  if (vectorStore === 'sqlite' && config.ALEXANDRIA_SQLITE_SEARCH === 'hybrid') {
+    const words = (await localStore())
+      .lexical(query, CANDIDATE_POOL, [...allowed.keys()])
+      .filter((h) => {
+        const info = allowed.get(h.source);
+        return !!info && isServable(info.ingestPolicy, h.metadata.expiresAt);
+      });
+    ranked = fusePassages(dense, words, CANDIDATE_POOL);
+  }
+  return ranked.map((h) => {
+    const registryInfo = allowed.get(h.source);
+    return {
+      id: buildId(h.source, h.sourceId, h.chunkIndex),
+      source: 'corpus',
+      title: h.metadata.title || h.source,
+      authors: h.metadata.authors ?? [],
+      year: h.metadata.year,
+      language: h.metadata.language,
+      hasFullText: true,
+      fullText: h.text,
+      // Review round 1 (Important 1): fall back to the current registry
+      // entry for a chunk ingested before url/cluster were stamped, so a
+      // pre-existing corpus row still cites and grades correctly.
+      ...(h.metadata.attribution ? { attribution: h.metadata.attribution } : {}),
+      ...(h.metadata.license ? { license: h.metadata.license } : {}),
+      url: h.metadata.url ?? registryInfo?.homepage,
+      cluster: h.metadata.cluster ?? registryInfo?.cluster,
+    };
+  });
 }
 
 // Test-only indirection: src/tools/libraryAnswer.ts calls

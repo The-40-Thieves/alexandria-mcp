@@ -3,7 +3,7 @@
   "name": "@the-40-thieves/alexandria-mcp",
   "display_name": "Alexandria",
   "version": "11.0.0",
-  "description": "152-source digital library MCP server. Natural language search across academic papers, public domain books, legal records, government archives, and software documentation.",
+  "description": "159-source digital library MCP server. Natural language search across academic papers, public domain books, legal records, government archives, and software documentation.",
   "author": {
     "name": "suavecito585"
   },

@@ -233,8 +233,14 @@ export async function main(): Promise<void> {
   // router LLM call this eval makes (when a router role is configured)
   // should go through the same connection pooling and caching production
   // traffic does.
-  installDispatcher();
   const golden = loadGolden();
+  if (process.argv.includes('--offline')) {
+    if (process.env.ALEXANDRIA_STATE_DB !== ':memory:')
+      throw Error('Offline checks require in-memory storage');
+    console.log('routing fixtures validated', golden.length);
+    return;
+  }
+  installDispatcher();
   const clusterByName = new Map(listSources().map((s) => [s.name, s.cluster as string]));
   const hiddenNames = new Set(
     listSources()
@@ -242,6 +248,10 @@ export async function main(): Promise<void> {
       .map((s) => s.name),
   );
   const embeddingsConfigured = hasEmbeddingsConfigured();
+  if (process.env.EMBEDDING_PROVIDER === 'local') {
+    const { LOCAL_INDEX_ID } = await import('../src/pipeline/providers/local.ts');
+    console.log('Stage 1 local embedding model', LOCAL_INDEX_ID);
+  }
 
   const stage1Names = new Map<string, string[]>();
   for (const q of golden) {

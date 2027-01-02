@@ -13,6 +13,7 @@ import {
 } from '@modelcontextprotocol/server';
 import { getAdapter, type SourceAdapter } from './sources/registry.ts';
 import type { ReadResult } from './types.ts';
+import { withMeter } from './utils/researchBudget.ts';
 
 // A URI template variable expands to a string, except when the template
 // explodes a list (`{?var*}`) - not the case for either `{source}` or `{id}`
@@ -75,7 +76,7 @@ export function registerResources(
       } catch {
         throw new ResourceNotFoundError(uri.href);
       }
-      const raw = await adapter.read(itemId);
+      const raw = await withMeter(() => adapter.read(itemId));
       const result = await withOpenAccessFallback(raw);
       const text =
         result.text ?? result.note ?? `No full text available for ${sourceName}:${itemId}.`;

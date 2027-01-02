@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "fixture": "Birch restart",
+  "prefix": {
+    "arm": "interrupt",
+    "queries": [
+      "measurement"
+    ],
+    "calls": 5,
+    "tokens": 994,
+    "ms": 72,
+    "usd": 0
+  },
+  "rows": [
+    {
+      "arm": "fresh",
+      "queries": [
+        "measurement",
+        "location",
+        "counterexample"
+      ],
+      "calls": 14,
+      "tokens": 3362,
+      "partial": false,
+      "ms": 187,
+      "usd": 0,
+      "findings": [
+        "Birch recorded 10 units.",
+        "The site was Lake A."
+      ],
+      "evidence": [
+        "16372b120de33ed962a7734d37cda61be6ce2f702d47da35aacce031f9e29754",
+        "1e2fb082da92627ed54b1506287d82523da21e8cfb85dce01cc3ebe1c2ab96ef",
+        "36da7d3cb59f0a0dffe80d5081305ea579051327110bde425c11b07965bdc591",
+        "fddec0766c2ce0b7856e8c97ca454cacb6b61345cddab72b968b20d5341cb0dc"
+      ]
+    },
+    {
+      "arm": "resume",
+      "queries": [
+        "location",
+        "counterexample"
+      ],
+      "calls": 9,
+      "tokens": 2227,
+      "partial": false,
+      "ms": 134,
+      "usd": 0,
+      "continuation": {
+        "from": "interrupt",
+        "reused": [
+          "Measurement"
+        ],
+        "reopened": [
+          "Location"
+        ]
+      },
+      "findings": [
+        "Birch recorded 10 units.",
+        "The site was Lake A."
+      ],
+      "evidence": [
+        "16372b120de33ed962a7734d37cda61be6ce2f702d47da35aacce031f9e29754",
+        "1e2fb082da92627ed54b1506287d82523da21e8cfb85dce01cc3ebe1c2ab96ef",
+        "36da7d3cb59f0a0dffe80d5081305ea579051327110bde425c11b07965bdc591",
+        "fddec0766c2ce0b7856e8c97ca454cacb6b61345cddab72b968b20d5341cb0dc"
+      ]
+    },
+    {
+      "arm": "disabled",
+      "queries": [
+        "measurement",
+        "location",
+        "counterexample"
+      ],
+      "calls": 14,
+      "tokens": 3362,
+      "partial": false,
+      "ms": 149,
+      "usd": 0,
+      "findings": [
+        "Birch recorded 10 units.",
+        "The site was Lake A."
+      ],
+      "evidence": [
+        "16372b120de33ed962a7734d37cda61be6ce2f702d47da35aacce031f9e29754",
+        "1e2fb082da92627ed54b1506287d82523da21e8cfb85dce01cc3ebe1c2ab96ef",
+        "36da7d3cb59f0a0dffe80d5081305ea579051327110bde425c11b07965bdc591",
+        "fddec0766c2ce0b7856e8c97ca454cacb6b61345cddab72b968b20d5341cb0dc"
+      ]
+    },
+    {
+      "arm": "reuse",
+      "queries": [],
+      "calls": 0,
+      "tokens": 0,
+      "partial": false,
+      "ms": 9,
+      "usd": 0,
+      "continuation": {
+        "from": "resume",
+        "reused": [
+          "Measurement",
+          "Location"
+        ],
+        "reopened": []
+      },
+      "findings": [
+        "Birch recorded 10 units.",
+        "The site was Lake A."
+      ],
+      "evidence": [
+        "16372b120de33ed962a7734d37cda61be6ce2f702d47da35aacce031f9e29754",
+        "1e2fb082da92627ed54b1506287d82523da21e8cfb85dce01cc3ebe1c2ab96ef",
+        "36da7d3cb59f0a0dffe80d5081305ea579051327110bde425c11b07965bdc591",
+        "fddec0766c2ce0b7856e8c97ca454cacb6b61345cddab72b968b20d5341cb0dc"
+      ]
+    },
+    {
+      "arm": "refresh",
+      "queries": [
+        "measurement",
+        "location",
+        "counterexample"
+      ],
+      "calls": 13,
+      "tokens": 3213,
+      "partial": false,
+      "ms": 128,
+      "usd": 0,
+      "continuation": {
+        "from": "resume",
+        "reused": [],
+        "reopened": [
+          "Measurement",
+          "Location"
+        ]
+      },
+      "findings": [
+        "Birch recorded 10 units.",
+        "The site was Lake A."
+      ],
+      "evidence": [
+        "16372b120de33ed962a7734d37cda61be6ce2f702d47da35aacce031f9e29754",
+        "1e2fb082da92627ed54b1506287d82523da21e8cfb85dce01cc3ebe1c2ab96ef",
+        "36da7d3cb59f0a0dffe80d5081305ea579051327110bde425c11b07965bdc591",
+        "fddec0766c2ce0b7856e8c97ca454cacb6b61345cddab72b968b20d5341cb0dc"
+      ]
+    },
+    {
+      "arm": "budget",
+      "queries": [],
+      "calls": 1,
+      "tokens": 234,
+      "partial": true,
+      "ms": 80,
+      "usd": 0,
+      "continuation": {
+        "from": "resume",
+        "reused": [],
+        "reopened": [
+          "Measurement",
+          "Location"
+        ]
+      },
+      "findings": [],
+      "evidence": []
+    }
+  ]
+}

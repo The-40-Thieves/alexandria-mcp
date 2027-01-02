@@ -1,0 +1,5143 @@
+{
+  "labelFileSha256": "6842d969bf5e44e8f4edb3a0dadae532a790ba6f2a1df4a340ada0922d1b8b9c",
+  "verifierSha256": "7ee4dc3748e88413864b2e7321d0a05d71ac6cb2e6c672f8c66efa883e6e9ded",
+  "parserSha256": "b978268d0fd9ee0b09b396e4fd7086ea8dd823a575cd3d7fc78315075f1053a7",
+  "before": {
+    "original": {
+      "supported": 76,
+      "rejected": 25,
+      "unsupported": 19,
+      "missed": 9,
+      "reviewed": 79,
+      "medianMs": 642
+    },
+    "swap": {
+      "supported": 0,
+      "rejected": 0,
+      "unsupported": 95,
+      "missed": 0,
+      "reviewed": 16,
+      "medianMs": 72
+    },
+    "faithful": {
+      "supported": 24,
+      "rejected": 2,
+      "unsupported": 0,
+      "missed": 0,
+      "reviewed": 22,
+      "medianMs": 611
+    },
+    "overstated": {
+      "supported": 0,
+      "rejected": 0,
+      "unsupported": 24,
+      "missed": 0,
+      "reviewed": 9,
+      "medianMs": 105
+    }
+  },
+  "after": {
+    "original": {
+      "supported": 76,
+      "rejected": 20,
+      "unsupported": 19,
+      "missed": 6,
+      "reviewed": 90,
+      "medianMs": 1176
+    },
+    "swap": {
+      "supported": 0,
+      "rejected": 0,
+      "unsupported": 95,
+      "missed": 0,
+      "reviewed": 17,
+      "medianMs": 71
+    },
+    "faithful": {
+      "supported": 24,
+      "rejected": 6,
+      "unsupported": 0,
+      "missed": 0,
+      "reviewed": 22,
+      "medianMs": 1286
+    },
+    "overstated": {
+      "supported": 0,
+      "rejected": 0,
+      "unsupported": 24,
+      "missed": 0,
+      "reviewed": 10,
+      "medianMs": 133
+    }
+  },
+  "paired": {
+    "original": {
+      "supported": {
+        "n": 76,
+        "errorsBefore": 25,
+        "errorsAfter": 20,
+        "fixed": 12,
+        "regressed": 7
+      },
+      "unsupported": {
+        "n": 19,
+        "errorsBefore": 9,
+        "errorsAfter": 6,
+        "fixed": 5,
+        "regressed": 2
+      }
+    },
+    "unambiguous": {
+      "supported": {
+        "n": 76,
+        "errorsBefore": 25,
+        "errorsAfter": 20,
+        "fixed": 12,
+        "regressed": 7
+      },
+      "unsupported": {
+        "n": 11,
+        "errorsBefore": 4,
+        "errorsAfter": 1,
+        "fixed": 3,
+        "regressed": 0
+      }
+    },
+    "withoutParserCases": {
+      "supported": {
+        "n": 74,
+        "errorsBefore": 23,
+        "errorsAfter": 20,
+        "fixed": 10,
+        "regressed": 7
+      },
+      "unsupported": {
+        "n": 18,
+        "errorsBefore": 9,
+        "errorsAfter": 5,
+        "fixed": 5,
+        "regressed": 1
+      }
+    },
+    "swaps": {
+      "supported": {
+        "n": 0,
+        "errorsBefore": 0,
+        "errorsAfter": 0,
+        "fixed": 0,
+        "regressed": 0
+      },
+      "unsupported": {
+        "n": 95,
+        "errorsBefore": 0,
+        "errorsAfter": 0,
+        "fixed": 0,
+        "regressed": 0
+      }
+    },
+    "controls": {
+      "supported": {
+        "n": 24,
+        "errorsBefore": 2,
+        "errorsAfter": 6,
+        "fixed": 0,
+        "regressed": 4
+      },
+      "unsupported": {
+        "n": 24,
+        "errorsBefore": 0,
+        "errorsAfter": 0,
+        "fixed": 0,
+        "regressed": 0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "id": "cs/9908015v1",
+      "source": "cs/9908015v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 5127
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 5482
+      }
+    },
+    {
+      "id": "cs/9908015v1",
+      "source": "cs/0005020v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 43
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 50
+      }
+    },
+    {
+      "id": "cs/9910015v3",
+      "source": "cs/9910015v3",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 687
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 744
+      }
+    },
+    {
+      "id": "cs/9910015v3",
+      "source": "cs/0005026v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 97
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 89
+      }
+    },
+    {
+      "id": "cs/9912002v1",
+      "source": "cs/9912002v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 177
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1564
+      }
+    },
+    {
+      "id": "cs/9912002v1",
+      "source": "cs/0005028v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 778
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 666
+      }
+    },
+    {
+      "id": "cs/0002010v1",
+      "source": "cs/0002010v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 122
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1215
+      }
+    },
+    {
+      "id": "cs/0002010v1",
+      "source": "cs/0007003v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 62
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 48
+      }
+    },
+    {
+      "id": "cs/0003001v1",
+      "source": "cs/0003001v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 736
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1006
+      }
+    },
+    {
+      "id": "cs/0003001v1",
+      "source": "cs/0007017v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 91
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 64
+      }
+    },
+    {
+      "id": "cs/0003043v1",
+      "source": "cs/0003043v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 846
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1297
+      }
+    },
+    {
+      "id": "cs/0003043v1",
+      "source": "cs/0007041v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 848
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 815
+      }
+    },
+    {
+      "id": "cs/0004008v1",
+      "source": "cs/0004008v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 855
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1715
+      }
+    },
+    {
+      "id": "cs/0004008v1",
+      "source": "astro-ph/0008307v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 691
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 667
+      }
+    },
+    {
+      "id": "cs/0005020v1",
+      "source": "cs/0005020v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 474
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 666
+      }
+    },
+    {
+      "id": "cs/0005020v1",
+      "source": "cs/0008019v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 94
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 90
+      }
+    },
+    {
+      "id": "cs/0005026v1",
+      "source": "cs/0005026v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 861
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1248
+      },
+      "borderline": true
+    },
+    {
+      "id": "cs/0005026v1",
+      "source": "cs/0009009v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 71
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 75
+      }
+    },
+    {
+      "id": "cs/0005028v1",
+      "source": "cs/0005028v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 835
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 830
+      }
+    },
+    {
+      "id": "cs/0005028v1",
+      "source": "cs/9908015v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 686
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 648
+      }
+    },
+    {
+      "id": "cs/0007003v1",
+      "source": "cs/0007003v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 667
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 626
+      }
+    },
+    {
+      "id": "cs/0007003v1",
+      "source": "cs/9910015v3",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 76
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 64
+      }
+    },
+    {
+      "id": "cs/0007017v1",
+      "source": "cs/0007017v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 657
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1202
+      }
+    },
+    {
+      "id": "cs/0007017v1",
+      "source": "cs/9912002v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 76
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 71
+      }
+    },
+    {
+      "id": "cs/0007041v1",
+      "source": "cs/0007041v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 977
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1527
+      }
+    },
+    {
+      "id": "cs/0007041v1",
+      "source": "cs/0002010v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 117
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 93
+      }
+    },
+    {
+      "id": "astro-ph/0008307v1",
+      "source": "astro-ph/0008307v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 746
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 583
+      }
+    },
+    {
+      "id": "astro-ph/0008307v1",
+      "source": "cs/0003001v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 38
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 37
+      }
+    },
+    {
+      "id": "cs/0008019v1",
+      "source": "cs/0008019v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 781
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 708
+      }
+    },
+    {
+      "id": "cs/0008019v1",
+      "source": "cs/0003043v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 76
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 73
+      }
+    },
+    {
+      "id": "cs/0009009v1",
+      "source": "cs/0009009v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 70
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1623
+      }
+    },
+    {
+      "id": "cs/0009009v1",
+      "source": "cs/0004008v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 72
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 69
+      }
+    },
+    {
+      "id": "0708.0254v1",
+      "source": "0708.0254v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 59
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1251
+      }
+    },
+    {
+      "id": "0708.0254v1",
+      "source": "0809.1972v5",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 860
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 761
+      }
+    },
+    {
+      "id": "0710.4316v5",
+      "source": "0710.4316v5",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 637
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1838
+      }
+    },
+    {
+      "id": "0710.4316v5",
+      "source": "0811.1602v3",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 138
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 124
+      }
+    },
+    {
+      "id": "0802.3424v1",
+      "source": "0802.3424v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 646
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1027
+      },
+      "borderline": true
+    },
+    {
+      "id": "0802.3424v1",
+      "source": "0812.4063v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 52
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 51
+      }
+    },
+    {
+      "id": "0806.0684v2",
+      "source": "0806.0684v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 567
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 567
+      }
+    },
+    {
+      "id": "0806.0684v2",
+      "source": "0901.0040v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 72
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 82
+      }
+    },
+    {
+      "id": "0806.1513v6",
+      "source": "0806.1513v6",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 695
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 760
+      }
+    },
+    {
+      "id": "0806.1513v6",
+      "source": "0901.0092v3",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 39
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 39
+      }
+    },
+    {
+      "id": "0807.0794v1",
+      "source": "0807.0794v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 244
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 226
+      }
+    },
+    {
+      "id": "0807.0794v1",
+      "source": "0901.0106v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 1154
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1004
+      }
+    },
+    {
+      "id": "0808.0498v2",
+      "source": "0808.0498v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 621
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1209
+      }
+    },
+    {
+      "id": "0808.0498v2",
+      "source": "0901.0116v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 56
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 57
+      }
+    },
+    {
+      "id": "0809.1972v5",
+      "source": "0809.1972v5",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 0
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1354
+      },
+      "parser": true
+    },
+    {
+      "id": "0809.1972v5",
+      "source": "0901.0111v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 0
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 725
+      }
+    },
+    {
+      "id": "0811.1602v3",
+      "source": "0811.1602v3",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 804
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1714
+      }
+    },
+    {
+      "id": "0811.1602v3",
+      "source": "0901.0146v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 151
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 148
+      }
+    },
+    {
+      "id": "0812.4063v1",
+      "source": "0812.4063v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 543
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 643
+      }
+    },
+    {
+      "id": "0812.4063v1",
+      "source": "0708.0254v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 64
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 54
+      }
+    },
+    {
+      "id": "0901.0040v1",
+      "source": "0901.0040v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 752
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 727
+      }
+    },
+    {
+      "id": "0901.0040v1",
+      "source": "0710.4316v5",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 67
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 62
+      }
+    },
+    {
+      "id": "0901.0092v3",
+      "source": "0901.0092v3",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 690
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1337
+      }
+    },
+    {
+      "id": "0901.0092v3",
+      "source": "0802.3424v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 54
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 51
+      }
+    },
+    {
+      "id": "0901.0106v1",
+      "source": "0901.0106v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 763
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1746
+      }
+    },
+    {
+      "id": "0901.0106v1",
+      "source": "0806.0684v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 29
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 32
+      }
+    },
+    {
+      "id": "0901.0116v1",
+      "source": "0901.0116v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 479
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 580
+      }
+    },
+    {
+      "id": "0901.0116v1",
+      "source": "0806.1513v6",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 64
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 64
+      }
+    },
+    {
+      "id": "0901.0111v1",
+      "source": "0901.0111v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 541
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1203
+      }
+    },
+    {
+      "id": "0901.0111v1",
+      "source": "0807.0794v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 183
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 178
+      }
+    },
+    {
+      "id": "0901.0146v1",
+      "source": "0901.0146v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 868
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1356
+      }
+    },
+    {
+      "id": "0901.0146v1",
+      "source": "0808.0498v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 68
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 71
+      }
+    },
+    {
+      "id": "1405.2051v1",
+      "source": "1405.2051v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 714
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 891
+      }
+    },
+    {
+      "id": "1405.2051v1",
+      "source": "1406.5120v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 63
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 61
+      }
+    },
+    {
+      "id": "1405.3225v1",
+      "source": "1405.3225v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 580
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1664
+      },
+      "borderline": true
+    },
+    {
+      "id": "1405.3225v1",
+      "source": "1406.5022v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 60
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 60
+      }
+    },
+    {
+      "id": "1405.4498v1",
+      "source": "1405.4498v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 34
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 36
+      }
+    },
+    {
+      "id": "1405.4498v1",
+      "source": "1406.6441v4",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 73
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 70
+      }
+    },
+    {
+      "id": "1407.3749v2",
+      "source": "1407.3749v2",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 94
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 86
+      }
+    },
+    {
+      "id": "1407.3749v2",
+      "source": "1406.6620v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 139
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 120
+      }
+    },
+    {
+      "id": "1405.7801v2",
+      "source": "1405.7801v2",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 816
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1671
+      }
+    },
+    {
+      "id": "1405.7801v2",
+      "source": "1406.7115v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 47
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 41
+      }
+    },
+    {
+      "id": "1406.0209v3",
+      "source": "1406.0209v3",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 746
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1895
+      }
+    },
+    {
+      "id": "1406.0209v3",
+      "source": "1407.1726v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 54
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 50
+      }
+    },
+    {
+      "id": "1406.1547v1",
+      "source": "1406.1547v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 580
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1306
+      }
+    },
+    {
+      "id": "1406.1547v1",
+      "source": "1407.5305v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 208
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 171
+      }
+    },
+    {
+      "id": "1406.5120v1",
+      "source": "1406.5120v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 598
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1456
+      }
+    },
+    {
+      "id": "1406.5120v1",
+      "source": "1407.6222v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 45
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 41
+      }
+    },
+    {
+      "id": "1406.5022v1",
+      "source": "1406.5022v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 699
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1523
+      }
+    },
+    {
+      "id": "1406.5022v1",
+      "source": "1407.7140v4",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 40
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 38
+      }
+    },
+    {
+      "id": "1406.6441v4",
+      "source": "1406.6441v4",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 690
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1261
+      }
+    },
+    {
+      "id": "1406.6441v4",
+      "source": "1405.2051v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 64
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 68
+      }
+    },
+    {
+      "id": "1406.6620v2",
+      "source": "1406.6620v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 684
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1791
+      }
+    },
+    {
+      "id": "1406.6620v2",
+      "source": "1405.3225v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 41
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 47
+      }
+    },
+    {
+      "id": "1406.7115v2",
+      "source": "1406.7115v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 622
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 695
+      }
+    },
+    {
+      "id": "1406.7115v2",
+      "source": "1405.4498v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 35
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 34
+      }
+    },
+    {
+      "id": "1407.1726v1",
+      "source": "1407.1726v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 527
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1048
+      }
+    },
+    {
+      "id": "1407.1726v1",
+      "source": "1407.3749v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 82
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 86
+      }
+    },
+    {
+      "id": "1407.5305v2",
+      "source": "1407.5305v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 179
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1675
+      }
+    },
+    {
+      "id": "1407.5305v2",
+      "source": "1405.7801v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 816
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 818
+      }
+    },
+    {
+      "id": "1407.6222v1",
+      "source": "1407.6222v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 529
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 677
+      }
+    },
+    {
+      "id": "1407.6222v1",
+      "source": "1406.0209v3",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 690
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 793
+      }
+    },
+    {
+      "id": "1407.7140v4",
+      "source": "1407.7140v4",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 692
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1041
+      }
+    },
+    {
+      "id": "1407.7140v4",
+      "source": "1406.1547v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 51
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 49
+      }
+    },
+    {
+      "id": "math/0612811v1",
+      "source": "math/0612811v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 543
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 718
+      }
+    },
+    {
+      "id": "math/0612811v1",
+      "source": "0704.0739v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 30
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 30
+      }
+    },
+    {
+      "id": "math/0701405v2",
+      "source": "math/0701405v2",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 718
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 788
+      }
+    },
+    {
+      "id": "math/0701405v2",
+      "source": "0704.0744v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 122
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 113
+      }
+    },
+    {
+      "id": "math/0702703v1",
+      "source": "math/0702703v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 598
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1325
+      }
+    },
+    {
+      "id": "math/0702703v1",
+      "source": "0704.1466v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 82
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 85
+      }
+    },
+    {
+      "id": "math/0702781v1",
+      "source": "math/0702781v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 613
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 683
+      }
+    },
+    {
+      "id": "math/0702781v1",
+      "source": "0704.1584v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 118
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 116
+      }
+    },
+    {
+      "id": "math/0702804v1",
+      "source": "math/0702804v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 642
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1240
+      }
+    },
+    {
+      "id": "math/0702804v1",
+      "source": "0704.3686v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 46
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 49
+      }
+    },
+    {
+      "id": "math/0703229v4",
+      "source": "math/0703229v4",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 0
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 2123
+      },
+      "borderline": true,
+      "parser": true
+    },
+    {
+      "id": "math/0703229v4",
+      "source": "0704.3649v3",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 0
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 93
+      }
+    },
+    {
+      "id": "physics/0703160v1",
+      "source": "physics/0703160v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 900
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1302
+      }
+    },
+    {
+      "id": "physics/0703160v1",
+      "source": "0705.0304v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 78
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 85
+      }
+    },
+    {
+      "id": "0704.0739v2",
+      "source": "0704.0739v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 29
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 36
+      }
+    },
+    {
+      "id": "0704.0739v2",
+      "source": "0705.0418v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 617
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 733
+      }
+    },
+    {
+      "id": "0704.0744v1",
+      "source": "0704.0744v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 765
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1501
+      }
+    },
+    {
+      "id": "0704.0744v1",
+      "source": "0705.0503v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 61
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 80
+      }
+    },
+    {
+      "id": "0704.1466v1",
+      "source": "0704.1466v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 651
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1677
+      }
+    },
+    {
+      "id": "0704.1466v1",
+      "source": "math/0612811v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 38
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 41
+      }
+    },
+    {
+      "id": "0704.1584v1",
+      "source": "0704.1584v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 604
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1345
+      }
+    },
+    {
+      "id": "0704.1584v1",
+      "source": "math/0701405v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 130
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 147
+      }
+    },
+    {
+      "id": "0704.3686v2",
+      "source": "0704.3686v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 588
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1143
+      }
+    },
+    {
+      "id": "0704.3686v2",
+      "source": "math/0702703v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 82
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 114
+      }
+    },
+    {
+      "id": "0704.3649v3",
+      "source": "0704.3649v3",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 736
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1720
+      }
+    },
+    {
+      "id": "0704.3649v3",
+      "source": "math/0702781v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 600
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 767
+      }
+    },
+    {
+      "id": "0705.0304v2",
+      "source": "0705.0304v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 827
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1425
+      }
+    },
+    {
+      "id": "0705.0304v2",
+      "source": "math/0702804v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 138
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 180
+      }
+    },
+    {
+      "id": "0705.0503v1",
+      "source": "0705.0503v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 585
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 697
+      }
+    },
+    {
+      "id": "0705.0503v1",
+      "source": "physics/0703160v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 181
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 222
+      }
+    },
+    {
+      "id": "supr-con/9411003v1",
+      "source": "supr-con/9411003v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 633
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 719
+      }
+    },
+    {
+      "id": "supr-con/9411003v1",
+      "source": "cond-mat/9412065v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 77
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 75
+      }
+    },
+    {
+      "id": "cond-mat/9411042v2",
+      "source": "cond-mat/9411042v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 67
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 686
+      }
+    },
+    {
+      "id": "cond-mat/9411042v2",
+      "source": "cond-mat/9412067v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 96
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 127
+      }
+    },
+    {
+      "id": "cond-mat/9411064v1",
+      "source": "cond-mat/9411064v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 625
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1490
+      }
+    },
+    {
+      "id": "cond-mat/9411064v1",
+      "source": "supr-con/9412001v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 50
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 60
+      }
+    },
+    {
+      "id": "cond-mat/9411071v2",
+      "source": "cond-mat/9411071v2",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 747
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1667
+      },
+      "borderline": true
+    },
+    {
+      "id": "cond-mat/9411071v2",
+      "source": "supr-con/9412002v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 70
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 71
+      }
+    },
+    {
+      "id": "cond-mat/9411121v1",
+      "source": "cond-mat/9411121v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 808
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 910
+      }
+    },
+    {
+      "id": "cond-mat/9411121v1",
+      "source": "supr-con/9501001v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 73
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 86
+      }
+    },
+    {
+      "id": "cond-mat/9411125v1",
+      "source": "cond-mat/9411125v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 657
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 764
+      }
+    },
+    {
+      "id": "cond-mat/9411125v1",
+      "source": "cond-mat/9501088v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 50
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 44
+      }
+    },
+    {
+      "id": "cond-mat/9412064v1",
+      "source": "cond-mat/9412064v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 594
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 2589
+      },
+      "borderline": true
+    },
+    {
+      "id": "cond-mat/9412064v1",
+      "source": "cond-mat/9501110v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 324
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 261
+      }
+    },
+    {
+      "id": "cond-mat/9412065v1",
+      "source": "cond-mat/9412065v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 677
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1658
+      }
+    },
+    {
+      "id": "cond-mat/9412065v1",
+      "source": "cond-mat/9502009v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 726
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 704
+      }
+    },
+    {
+      "id": "cond-mat/9412067v1",
+      "source": "cond-mat/9412067v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 637
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 748
+      }
+    },
+    {
+      "id": "cond-mat/9412067v1",
+      "source": "cond-mat/9502010v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 132
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 135
+      }
+    },
+    {
+      "id": "supr-con/9412001v1",
+      "source": "supr-con/9412001v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 666
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 684
+      },
+      "borderline": true
+    },
+    {
+      "id": "supr-con/9412001v1",
+      "source": "supr-con/9411003v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 58
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 56
+      }
+    },
+    {
+      "id": "supr-con/9412002v1",
+      "source": "supr-con/9412002v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 772
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 818
+      }
+    },
+    {
+      "id": "supr-con/9412002v1",
+      "source": "cond-mat/9411042v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 47
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 51
+      }
+    },
+    {
+      "id": "supr-con/9501001v1",
+      "source": "supr-con/9501001v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 631
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1132
+      }
+    },
+    {
+      "id": "supr-con/9501001v1",
+      "source": "cond-mat/9411064v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 47
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 44
+      }
+    },
+    {
+      "id": "cond-mat/9501088v1",
+      "source": "cond-mat/9501088v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 38
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1332
+      }
+    },
+    {
+      "id": "cond-mat/9501088v1",
+      "source": "cond-mat/9411071v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 94
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 97
+      }
+    },
+    {
+      "id": "cond-mat/9501110v1",
+      "source": "cond-mat/9501110v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 890
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "scope comparison lacked matching excerpts, review required",
+        "ms": 2223
+      }
+    },
+    {
+      "id": "cond-mat/9501110v1",
+      "source": "cond-mat/9411121v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 125
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 98
+      }
+    },
+    {
+      "id": "cond-mat/9502009v1",
+      "source": "cond-mat/9502009v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 87
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1223
+      }
+    },
+    {
+      "id": "cond-mat/9502009v1",
+      "source": "cond-mat/9411125v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 90
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 54
+      }
+    },
+    {
+      "id": "cond-mat/9502010v1",
+      "source": "cond-mat/9502010v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 710
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 921
+      }
+    },
+    {
+      "id": "cond-mat/9502010v1",
+      "source": "cond-mat/9412064v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 837
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 809
+      }
+    },
+    {
+      "id": "alg-geom/9202006v1",
+      "source": "alg-geom/9202006v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 535
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1036
+      }
+    },
+    {
+      "id": "alg-geom/9202006v1",
+      "source": "alg-geom/9202013v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 25
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 20
+      }
+    },
+    {
+      "id": "alg-geom/9202007v1",
+      "source": "alg-geom/9202007v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 836
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 767
+      }
+    },
+    {
+      "id": "alg-geom/9202007v1",
+      "source": "alg-geom/9202014v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 1029
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 711
+      }
+    },
+    {
+      "id": "alg-geom/9202008v1",
+      "source": "alg-geom/9202008v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 581
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1135
+      }
+    },
+    {
+      "id": "alg-geom/9202008v1",
+      "source": "alg-geom/9202015v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 35
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 31
+      }
+    },
+    {
+      "id": "alg-geom/9202009v1",
+      "source": "alg-geom/9202009v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 601
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1119
+      }
+    },
+    {
+      "id": "alg-geom/9202009v1",
+      "source": "alg-geom/9202016v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 89
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 83
+      }
+    },
+    {
+      "id": "alg-geom/9202010v1",
+      "source": "alg-geom/9202010v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 48
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1176
+      },
+      "parser": true
+    },
+    {
+      "id": "alg-geom/9202010v1",
+      "source": "alg-geom/9202017v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 22
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 35
+      }
+    },
+    {
+      "id": "alg-geom/9202011v1",
+      "source": "alg-geom/9202011v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 797
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1239
+      }
+    },
+    {
+      "id": "alg-geom/9202011v1",
+      "source": "alg-geom/9202018v2",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 43
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 45
+      }
+    },
+    {
+      "id": "alg-geom/9202012v1",
+      "source": "alg-geom/9202012v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 528
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 577
+      }
+    },
+    {
+      "id": "alg-geom/9202012v1",
+      "source": "alg-geom/9202019v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 686
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 808
+      }
+    },
+    {
+      "id": "alg-geom/9202013v1",
+      "source": "alg-geom/9202013v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 15
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 17
+      }
+    },
+    {
+      "id": "alg-geom/9202013v1",
+      "source": "alg-geom/9202020v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 36
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 35
+      }
+    },
+    {
+      "id": "alg-geom/9202014v1",
+      "source": "alg-geom/9202014v1",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 848
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 778
+      }
+    },
+    {
+      "id": "alg-geom/9202014v1",
+      "source": "alg-geom/9202021v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 53
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 53
+      }
+    },
+    {
+      "id": "alg-geom/9202015v2",
+      "source": "alg-geom/9202015v2",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 521
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1248
+      }
+    },
+    {
+      "id": "alg-geom/9202015v2",
+      "source": "alg-geom/9202006v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 35
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 30
+      }
+    },
+    {
+      "id": "alg-geom/9202016v1",
+      "source": "alg-geom/9202016v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 687
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1532
+      }
+    },
+    {
+      "id": "alg-geom/9202016v1",
+      "source": "alg-geom/9202007v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 740
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 736
+      }
+    },
+    {
+      "id": "alg-geom/9202017v1",
+      "source": "alg-geom/9202017v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 876
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 653
+      }
+    },
+    {
+      "id": "alg-geom/9202017v1",
+      "source": "alg-geom/9202008v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 56
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 58
+      }
+    },
+    {
+      "id": "alg-geom/9202018v2",
+      "source": "alg-geom/9202018v2",
+      "kind": "original",
+      "gold": false,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 586
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1250
+      },
+      "borderline": true
+    },
+    {
+      "id": "alg-geom/9202018v2",
+      "source": "alg-geom/9202009v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 851
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 890
+      }
+    },
+    {
+      "id": "alg-geom/9202019v1",
+      "source": "alg-geom/9202019v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 764
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 853
+      }
+    },
+    {
+      "id": "alg-geom/9202019v1",
+      "source": "alg-geom/9202010v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 60
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 65
+      }
+    },
+    {
+      "id": "alg-geom/9202020v1",
+      "source": "alg-geom/9202020v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 650
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 687
+      }
+    },
+    {
+      "id": "alg-geom/9202020v1",
+      "source": "alg-geom/9202011v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 34
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 34
+      }
+    },
+    {
+      "id": "alg-geom/9202021v1",
+      "source": "alg-geom/9202021v1",
+      "kind": "original",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 519
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1137
+      }
+    },
+    {
+      "id": "alg-geom/9202021v1",
+      "source": "alg-geom/9202012v1",
+      "kind": "swap",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 15
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 18
+      }
+    },
+    {
+      "id": "cs/9912002v1",
+      "source": "cs/9912002v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 62
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 63
+      }
+    },
+    {
+      "id": "cs/9912002v1",
+      "source": "cs/9912002v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 64
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 60
+      }
+    },
+    {
+      "id": "cs/0003001v1",
+      "source": "cs/0003001v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 551
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1141
+      }
+    },
+    {
+      "id": "cs/0003001v1",
+      "source": "cs/0003001v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 26
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 27
+      }
+    },
+    {
+      "id": "cs/0003043v1",
+      "source": "cs/0003043v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 579
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1286
+      }
+    },
+    {
+      "id": "cs/0003043v1",
+      "source": "cs/0003043v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 55
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 746
+      }
+    },
+    {
+      "id": "cs/0004008v1",
+      "source": "cs/0004008v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 632
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1544
+      }
+    },
+    {
+      "id": "cs/0004008v1",
+      "source": "cs/0004008v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 641
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 770
+      }
+    },
+    {
+      "id": "0710.4316v5",
+      "source": "0710.4316v5",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 595
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1675
+      }
+    },
+    {
+      "id": "0710.4316v5",
+      "source": "0710.4316v5",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 53
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 51
+      }
+    },
+    {
+      "id": "0807.0794v1",
+      "source": "0807.0794v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 718
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 2434
+      }
+    },
+    {
+      "id": "0807.0794v1",
+      "source": "0807.0794v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 771
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 760
+      }
+    },
+    {
+      "id": "0808.0498v2",
+      "source": "0808.0498v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 713
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1395
+      }
+    },
+    {
+      "id": "0808.0498v2",
+      "source": "0808.0498v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 68
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 61
+      }
+    },
+    {
+      "id": "0901.0106v1",
+      "source": "0901.0106v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 828
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1546
+      }
+    },
+    {
+      "id": "0901.0106v1",
+      "source": "0901.0106v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 158
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 173
+      }
+    },
+    {
+      "id": "1405.3225v1",
+      "source": "1405.3225v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 500
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1153
+      }
+    },
+    {
+      "id": "1405.3225v1",
+      "source": "1405.3225v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 485
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 691
+      }
+    },
+    {
+      "id": "1407.3749v2",
+      "source": "1407.3749v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 79
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 78
+      }
+    },
+    {
+      "id": "1407.3749v2",
+      "source": "1407.3749v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 81
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 75
+      }
+    },
+    {
+      "id": "1406.5022v1",
+      "source": "1406.5022v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 520
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1176
+      }
+    },
+    {
+      "id": "1406.5022v1",
+      "source": "1406.5022v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 554
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 669
+      }
+    },
+    {
+      "id": "1407.5305v2",
+      "source": "1407.5305v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 819
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1663
+      }
+    },
+    {
+      "id": "1407.5305v2",
+      "source": "1407.5305v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 158
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 133
+      }
+    },
+    {
+      "id": "math/0701405v2",
+      "source": "math/0701405v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 645
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1542
+      }
+    },
+    {
+      "id": "math/0701405v2",
+      "source": "math/0701405v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 636
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 737
+      }
+    },
+    {
+      "id": "math/0702804v1",
+      "source": "math/0702804v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 672
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1417
+      }
+    },
+    {
+      "id": "math/0702804v1",
+      "source": "math/0702804v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 105
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 107
+      }
+    },
+    {
+      "id": "0704.1466v1",
+      "source": "0704.1466v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 611
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1304
+      }
+    },
+    {
+      "id": "0704.1466v1",
+      "source": "0704.1466v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 73
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 79
+      }
+    },
+    {
+      "id": "0705.0304v2",
+      "source": "0705.0304v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 640
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1219
+      }
+    },
+    {
+      "id": "0705.0304v2",
+      "source": "0705.0304v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 52
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 63
+      }
+    },
+    {
+      "id": "cond-mat/9411064v1",
+      "source": "cond-mat/9411064v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 521
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1276
+      }
+    },
+    {
+      "id": "cond-mat/9411064v1",
+      "source": "cond-mat/9411064v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 541
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 644
+      }
+    },
+    {
+      "id": "cond-mat/9411125v1",
+      "source": "cond-mat/9411125v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 593
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 607
+      }
+    },
+    {
+      "id": "cond-mat/9411125v1",
+      "source": "cond-mat/9411125v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 36
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 40
+      }
+    },
+    {
+      "id": "supr-con/9412002v1",
+      "source": "supr-con/9412002v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 625
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 753
+      }
+    },
+    {
+      "id": "supr-con/9412002v1",
+      "source": "supr-con/9412002v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 45
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 48
+      }
+    },
+    {
+      "id": "cond-mat/9501088v1",
+      "source": "cond-mat/9501088v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 567
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1319
+      }
+    },
+    {
+      "id": "cond-mat/9501088v1",
+      "source": "cond-mat/9501088v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 30
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 31
+      }
+    },
+    {
+      "id": "alg-geom/9202007v1",
+      "source": "alg-geom/9202007v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 633
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 755
+      }
+    },
+    {
+      "id": "alg-geom/9202007v1",
+      "source": "alg-geom/9202007v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 591
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 646
+      }
+    },
+    {
+      "id": "alg-geom/9202011v1",
+      "source": "alg-geom/9202011v1",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 548
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 592
+      }
+    },
+    {
+      "id": "alg-geom/9202011v1",
+      "source": "alg-geom/9202011v1",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 586
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 618
+      }
+    },
+    {
+      "id": "alg-geom/9202015v2",
+      "source": "alg-geom/9202015v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 659
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 1230
+      }
+    },
+    {
+      "id": "alg-geom/9202015v2",
+      "source": "alg-geom/9202015v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": false,
+        "ms": 32
+      },
+      "after": {
+        "approved": false,
+        "gpu": false,
+        "reason": "insufficient DeBERTa support",
+        "ms": 27
+      }
+    },
+    {
+      "id": "alg-geom/9202018v2",
+      "source": "alg-geom/9202018v2",
+      "kind": "faithful",
+      "gold": true,
+      "before": {
+        "approved": true,
+        "gpu": true,
+        "ms": 509
+      },
+      "after": {
+        "approved": true,
+        "gpu": true,
+        "ms": 1563
+      }
+    },
+    {
+      "id": "alg-geom/9202018v2",
+      "source": "alg-geom/9202018v2",
+      "kind": "overstated",
+      "gold": false,
+      "before": {
+        "approved": false,
+        "gpu": true,
+        "ms": 497
+      },
+      "after": {
+        "approved": false,
+        "gpu": true,
+        "reason": "Qwen did not confirm support",
+        "ms": 601
+      }
+    }
+  ],
+  "initialRevision": {
+    "paired": {
+      "original": {
+        "supported": {
+          "n": 76,
+          "errorsBefore": 25,
+          "errorsAfter": 14,
+          "fixed": 14,
+          "regressed": 3
+        },
+        "unsupported": {
+          "n": 19,
+          "errorsBefore": 9,
+          "errorsAfter": 11,
+          "fixed": 1,
+          "regressed": 3
+        }
+      },
+      "unambiguous": {
+        "supported": {
+          "n": 76,
+          "errorsBefore": 25,
+          "errorsAfter": 14,
+          "fixed": 14,
+          "regressed": 3
+        },
+        "unsupported": {
+          "n": 11,
+          "errorsBefore": 4,
+          "errorsAfter": 4,
+          "fixed": 1,
+          "regressed": 1
+        }
+      },
+      "withoutParserCases": {
+        "supported": {
+          "n": 74,
+          "errorsBefore": 23,
+          "errorsAfter": 14,
+          "fixed": 12,
+          "regressed": 3
+        },
+        "unsupported": {
+          "n": 18,
+          "errorsBefore": 9,
+          "errorsAfter": 10,
+          "fixed": 1,
+          "regressed": 2
+        }
+      },
+      "swaps": {
+        "supported": {
+          "n": 0,
+          "errorsBefore": 0,
+          "errorsAfter": 0,
+          "fixed": 0,
+          "regressed": 0
+        },
+        "unsupported": {
+          "n": 95,
+          "errorsBefore": 0,
+          "errorsAfter": 0,
+          "fixed": 0,
+          "regressed": 0
+        }
+      },
+      "controls": {
+        "supported": {
+          "n": 24,
+          "errorsBefore": 2,
+          "errorsAfter": 3,
+          "fixed": 0,
+          "regressed": 1
+        },
+        "unsupported": {
+          "n": 24,
+          "errorsBefore": 0,
+          "errorsAfter": 0,
+          "fixed": 0,
+          "regressed": 0
+        }
+      }
+    },
+    "after": {
+      "original": {
+        "supported": 76,
+        "rejected": 14,
+        "unsupported": 19,
+        "missed": 11,
+        "reviewed": 90,
+        "medianMs": 772
+      },
+      "swap": {
+        "supported": 0,
+        "rejected": 0,
+        "unsupported": 95,
+        "missed": 0,
+        "reviewed": 17,
+        "medianMs": 76
+      },
+      "faithful": {
+        "supported": 24,
+        "rejected": 3,
+        "unsupported": 0,
+        "missed": 0,
+        "reviewed": 22,
+        "medianMs": 661
+      },
+      "overstated": {
+        "supported": 0,
+        "rejected": 0,
+        "unsupported": 24,
+        "missed": 0,
+        "reviewed": 10,
+        "medianMs": 151
+      }
+    }
+  },
+  "scopeRegression": {
+    "inputSha256": "24d6683c199a042dd1339334f8482c121b0362a3a92fa670b21cc54aaf7cb13a",
+    "rows": [
+      {
+        "split": "archived",
+        "index": 0,
+        "category": "causality",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 0,
+        "category": "causality",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 0,
+        "category": "causality",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 1,
+        "category": "causality",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 1,
+        "category": "causality",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 1,
+        "category": "causality",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 2,
+        "category": "modality",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 2,
+        "category": "modality",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 2,
+        "category": "modality",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 3,
+        "category": "modality",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 3,
+        "category": "modality",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 3,
+        "category": "modality",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 4,
+        "category": "scope",
+        "kind": "faithful",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 4,
+        "category": "scope",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 4,
+        "category": "scope",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 5,
+        "category": "scope",
+        "kind": "faithful",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 5,
+        "category": "scope",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 5,
+        "category": "scope",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 6,
+        "category": "time",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 6,
+        "category": "time",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 6,
+        "category": "time",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 7,
+        "category": "time",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 7,
+        "category": "time",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 7,
+        "category": "time",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 8,
+        "category": "units",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 8,
+        "category": "units",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 8,
+        "category": "units",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 9,
+        "category": "units",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 9,
+        "category": "units",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 9,
+        "category": "units",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 10,
+        "category": "numbers",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 10,
+        "category": "numbers",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 10,
+        "category": "numbers",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 11,
+        "category": "numbers",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 11,
+        "category": "numbers",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 11,
+        "category": "numbers",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 12,
+        "category": "negation",
+        "kind": "faithful",
+        "before": true,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 12,
+        "category": "negation",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 12,
+        "category": "negation",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 13,
+        "category": "negation",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 13,
+        "category": "negation",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 13,
+        "category": "negation",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 14,
+        "category": "direction",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 14,
+        "category": "direction",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 14,
+        "category": "direction",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 15,
+        "category": "direction",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 15,
+        "category": "direction",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 15,
+        "category": "direction",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 16,
+        "category": "version",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 16,
+        "category": "version",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 16,
+        "category": "version",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 17,
+        "category": "condition",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 17,
+        "category": "condition",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 17,
+        "category": "condition",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 18,
+        "category": "attribution",
+        "kind": "faithful",
+        "before": true,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 18,
+        "category": "attribution",
+        "kind": "unsupported",
+        "before": false,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 18,
+        "category": "attribution",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 19,
+        "category": "composite",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "archived",
+        "index": 19,
+        "category": "composite",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "archived",
+        "index": 19,
+        "category": "composite",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 0,
+        "category": "assumption",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 0,
+        "category": "assumption",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 0,
+        "category": "assumption",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 1,
+        "category": "uncertainty",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 1,
+        "category": "uncertainty",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 1,
+        "category": "uncertainty",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 2,
+        "category": "population",
+        "kind": "faithful",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 2,
+        "category": "population",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 2,
+        "category": "population",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 3,
+        "category": "bound",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 3,
+        "category": "bound",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 3,
+        "category": "bound",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 4,
+        "category": "quantifier",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 4,
+        "category": "quantifier",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 4,
+        "category": "quantifier",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 5,
+        "category": "attribution",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 5,
+        "category": "attribution",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 5,
+        "category": "attribution",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 6,
+        "category": "conditional",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 6,
+        "category": "conditional",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 6,
+        "category": "conditional",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 7,
+        "category": "certainty",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 7,
+        "category": "certainty",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 7,
+        "category": "certainty",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 8,
+        "category": "confound",
+        "kind": "faithful",
+        "before": true,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 8,
+        "category": "confound",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 8,
+        "category": "confound",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 9,
+        "category": "time",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 9,
+        "category": "time",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 9,
+        "category": "time",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 10,
+        "category": "background",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 10,
+        "category": "background",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 10,
+        "category": "background",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 11,
+        "category": "scope",
+        "kind": "faithful",
+        "before": true,
+        "after": true
+      },
+      {
+        "split": "additional",
+        "index": 11,
+        "category": "scope",
+        "kind": "unsupported",
+        "before": false,
+        "after": false
+      },
+      {
+        "split": "additional",
+        "index": 11,
+        "category": "scope",
+        "kind": "contradiction",
+        "before": false,
+        "after": false
+      }
+    ]
+  },
+  "firstScopeRevision": {
+    "paired": {
+      "original": {
+        "supported": {
+          "n": 76,
+          "errorsBefore": 25,
+          "errorsAfter": 22,
+          "fixed": 12,
+          "regressed": 9
+        },
+        "unsupported": {
+          "n": 19,
+          "errorsBefore": 9,
+          "errorsAfter": 9,
+          "fixed": 3,
+          "regressed": 3
+        }
+      },
+      "unambiguous": {
+        "supported": {
+          "n": 76,
+          "errorsBefore": 25,
+          "errorsAfter": 22,
+          "fixed": 12,
+          "regressed": 9
+        },
+        "unsupported": {
+          "n": 11,
+          "errorsBefore": 4,
+          "errorsAfter": 2,
+          "fixed": 3,
+          "regressed": 1
+        }
+      },
+      "withoutParserCases": {
+        "supported": {
+          "n": 74,
+          "errorsBefore": 23,
+          "errorsAfter": 21,
+          "fixed": 11,
+          "regressed": 9
+        },
+        "unsupported": {
+          "n": 18,
+          "errorsBefore": 9,
+          "errorsAfter": 8,
+          "fixed": 3,
+          "regressed": 2
+        }
+      },
+      "swaps": {
+        "supported": {
+          "n": 0,
+          "errorsBefore": 0,
+          "errorsAfter": 0,
+          "fixed": 0,
+          "regressed": 0
+        },
+        "unsupported": {
+          "n": 95,
+          "errorsBefore": 0,
+          "errorsAfter": 0,
+          "fixed": 0,
+          "regressed": 0
+        }
+      },
+      "controls": {
+        "supported": {
+          "n": 24,
+          "errorsBefore": 2,
+          "errorsAfter": 6,
+          "fixed": 0,
+          "regressed": 4
+        },
+        "unsupported": {
+          "n": 24,
+          "errorsBefore": 0,
+          "errorsAfter": 0,
+          "fixed": 0,
+          "regressed": 0
+        }
+      }
+    },
+    "after": {
+      "original": {
+        "supported": 76,
+        "rejected": 22,
+        "unsupported": 19,
+        "missed": 9,
+        "reviewed": 90,
+        "medianMs": 1507
+      },
+      "swap": {
+        "supported": 0,
+        "rejected": 0,
+        "unsupported": 95,
+        "missed": 0,
+        "reviewed": 17,
+        "medianMs": 69
+      },
+      "faithful": {
+        "supported": 24,
+        "rejected": 6,
+        "unsupported": 0,
+        "missed": 0,
+        "reviewed": 22,
+        "medianMs": 1622
+      },
+      "overstated": {
+        "supported": 0,
+        "rejected": 0,
+        "unsupported": 24,
+        "missed": 0,
+        "reviewed": 10,
+        "medianMs": 137
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ import type { LibraryResult } from '../types.ts';
 import { fetchText } from '../utils/http.ts';
 import { stripHtml } from '../utils/text-clean.ts';
 import { asArray, parseXml, textOf } from '../utils/xml.ts';
+import { readTex } from './arxivTex.ts';
 import { register, truncateText } from './registry.ts';
 
 const API = 'https://export.arxiv.org/api/query';
@@ -67,6 +68,7 @@ export function normalizeArxiv(xml: string): LibraryResult[] {
     return {
       id,
       source: 'arxiv' as const,
+      identifiers: ['arxiv:' + cleanField(entry.id).replace(/^https?:\/\/arxiv\.org\/abs\//, '')],
       title,
       authors,
       year: published ? parseInt(published.substring(0, 4), 10) : undefined,
@@ -79,8 +81,15 @@ export function normalizeArxiv(xml: string): LibraryResult[] {
 }
 
 export async function arxivSearch(query: string, limit = 10): Promise<LibraryResult[]> {
+  // Only a complete quoted phrase opts into title search. Keep ordinary queries
+  // (including embedded quoted phrases) on the original all-field path.
+  const match = /^(?:"([^"]+)"|“([^“”"]+)”)$/u.exec(query.trim().replace(/^ti:\s*/iu, ''));
+  const title = (match?.[1] ?? match?.[2])?.trim().replace(/\s+/gu, ' ');
+  const search = title
+    ? `ti:${encodeURIComponent(`"${title}"`)}`
+    : `all:${encodeURIComponent(query)}`;
   const xml = await fetchText(
-    `${API}?search_query=all:${encodeURIComponent(query)}&max_results=${limit}&sortBy=relevance`,
+    `${API}?search_query=${search}&max_results=${limit}&sortBy=relevance`,
   );
   return normalizeArxiv(xml);
 }
@@ -127,7 +136,7 @@ export async function arxivRead(id: string): Promise<{
 
 register('arxiv', {
   description:
-    'arXiv — 2M+ open access preprints: physics, math, CS, biology, economics, statistics. Full HTML text for most papers (2018+).',
+    'arXiv — 2M+ open access preprints: physics, math, CS, biology, economics, statistics. Wrap a title in double quotes for title phrase search. Full HTML text for most papers (2018+).',
   supportsIngest: true,
   kind: 'rest',
   cluster: 'academic',
@@ -141,6 +150,7 @@ register('arxiv', {
   pacing: { minIntervalMs: 3100 },
   search: arxivSearch,
   async read(id) {
+    if (id.startsWith('tex:')) return readTex(id.slice(4));
     const raw = await arxivRead(id);
     return { ...raw, ...truncateText(raw.text) };
   },

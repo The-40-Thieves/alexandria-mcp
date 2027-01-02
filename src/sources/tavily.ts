@@ -52,7 +52,12 @@ export async function tavilySearch(query: string, limit: number): Promise<Librar
   const data = await fetchJSON<TavilyResponse>(SEARCH_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key()}` },
-    body: JSON.stringify({ query, max_results: limit, include_raw_content: false }),
+    body: JSON.stringify({
+      query,
+      max_results: limit,
+      include_raw_content: false,
+      search_depth: 'basic',
+    }),
   });
   const results: LibraryResult[] = [];
   for (const item of data.results ?? []) {

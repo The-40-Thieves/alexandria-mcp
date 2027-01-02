@@ -94,6 +94,54 @@ function allSupportedVerifyDecide(body: { messages: Array<{ role: string; conten
 // registered, without needing an embeddings key.
 const TOKEN = 'zzftestcorpus';
 
+void test('the synthesis prompt keeps weak dissent separate from the strong excerpt', async (t) => {
+  const prev = { ...process.env };
+  t.after(() => {
+    process.env = prev;
+    resetRoutingCacheForTests();
+    resetCatalogCacheForTests();
+  });
+  const routes: { source: string; query: string; reason: string }[] = [];
+  for (const [name, cluster, text] of [
+    ['zzx_primary', 'government', 'Audit records 17 units.'],
+    ['zzx_objection', 'web', 'Memo contradicts the audit with 81 units.'],
+  ] as const) {
+    register(name, {
+      description: TOKEN + ' audit ' + name,
+      cluster,
+      supportsIngest: false,
+      freshness: 'realtime',
+      async search() {
+        return [{ id: name, source: name, title: name, authors: [], hasFullText: true, cluster }];
+      },
+      async read() {
+        return { title: name, authors: [], text };
+      },
+    });
+    routes.push({ source: name, query: TOKEN, reason: 'audit results' });
+  }
+  resetCatalogCacheForTests();
+  resetRoutingCacheForTests();
+  const router = await startFakeChatServer(() => ({ intent: 'audit', routes }));
+  const synth = await startFakeChatServer(() => 'Audit records 17 units [1].');
+  t.after(() => router.close());
+  t.after(() => synth.close());
+  Object.assign(process.env, {
+    ALEXANDRIA_ROUTER_SKIP_MARGIN: '2',
+    ALEXANDRIA_CLAIM_CHECK: 'off',
+    ALEXANDRIA_ROUTER_BASE_URL: router.url,
+    ALEXANDRIA_ROUTER_API_KEY: 'fixture',
+    ALEXANDRIA_SYNTH_BASE_URL: synth.url,
+    ALEXANDRIA_SYNTH_API_KEY: 'fixture',
+  });
+  const result = await libraryAnswer(TOKEN + ' audit count', { readTop: 2, maxSources: 2 });
+  assert.equal(result.citations[0]?.id, 'zzx_primary');
+  assert.equal(result.evidence?.reviewOnly[0]?.id, 'zzx_objection');
+  assert.equal(result.evidence?.claims[0]?.literal, true);
+  assert.match(JSON.stringify(synth.requests), /17 units/);
+  assert.doesNotMatch(JSON.stringify(synth.requests), /81 units|zzx_objection/);
+});
+
 function registerFakeSources(): void {
   register('zzftest_full', {
     description: `Test source about ${TOKEN} changes`,
@@ -767,6 +815,9 @@ test('libraryAnswer', async (t) => {
     assert.equal(result.answer, answerText);
     assert.equal(result.citations.length, 1);
     assert.equal(verify.requests.length, 0);
+    assert.equal(result.evidence?.kind, 'generated');
+    assert.equal(result.evidence?.passages[0].untrusted, true);
+    assert.ok(result.evidence?.claims.some((c) => c.anchored));
     // Grading still runs (it's independent of the claim-check toggle).
     assert.ok(result.citations[0].grade);
   });
@@ -852,6 +903,8 @@ test('libraryAnswer', async (t) => {
         globalThis.fetch = originalFetch;
       });
       globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
+        if (String(url).includes('api.crossref.org'))
+          return Response.json({ message: { DOI: '10.1234/retracted-example' } });
         if (String(url).includes('api.openalex.org')) {
           return new Response(
             JSON.stringify({

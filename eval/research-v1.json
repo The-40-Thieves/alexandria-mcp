@@ -1,0 +1,186 @@
+[
+  {
+    "id": "Birch",
+    "split": "dev",
+    "slice": "clean",
+    "question": "What did Birch record?",
+    "claim": "Birch recorded 10 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Birch recorded 10 units."
+      },
+      {
+        "id": "replication",
+        "text": "Birch recorded 10 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Birch sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication"]
+  },
+  {
+    "id": "Mica",
+    "split": "dev",
+    "slice": "clean",
+    "question": "What did Mica record?",
+    "claim": "Mica recorded 11 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Mica recorded 11 units."
+      },
+      {
+        "id": "replication",
+        "text": "Mica recorded 11 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Mica sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication"]
+  },
+  {
+    "id": "Quartz",
+    "split": "held",
+    "slice": "conflict",
+    "question": "What did Quartz record?",
+    "claim": "Quartz recorded 12 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Quartz recorded 12 units."
+      },
+      {
+        "id": "replication",
+        "text": "Quartz recorded 12 units."
+      },
+      {
+        "id": "objection",
+        "text": "Quartz did not record 12 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Quartz sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication", "objection"]
+  },
+  {
+    "id": "Willow",
+    "split": "held",
+    "slice": "clean",
+    "question": "What did Willow record?",
+    "claim": "Willow recorded 13 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Willow recorded 13 units."
+      },
+      {
+        "id": "replication",
+        "text": "Willow recorded 13 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Willow sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication"]
+  },
+  {
+    "id": "Cedar",
+    "split": "held",
+    "slice": "clean",
+    "question": "What did Cedar record?",
+    "claim": "Cedar recorded 14 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Cedar recorded 14 units."
+      },
+      {
+        "id": "replication",
+        "text": "Cedar recorded 14 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Cedar sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication"]
+  },
+  {
+    "id": "Slate",
+    "split": "held",
+    "slice": "conflict",
+    "question": "What did Slate record?",
+    "claim": "Slate recorded 15 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Slate recorded 15 units."
+      },
+      {
+        "id": "replication",
+        "text": "Slate recorded 15 units."
+      },
+      {
+        "id": "objection",
+        "text": "Slate did not record 15 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Slate sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication", "objection"]
+  },
+  {
+    "id": "Sage",
+    "split": "held",
+    "slice": "clean",
+    "question": "What did Sage record?",
+    "claim": "Sage recorded 16 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Sage recorded 16 units."
+      },
+      {
+        "id": "replication",
+        "text": "Sage recorded 16 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Sage sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication"]
+  },
+  {
+    "id": "Elm",
+    "split": "held",
+    "slice": "clean",
+    "question": "What did Elm record?",
+    "claim": "Elm recorded 17 units.",
+    "docs": [
+      {
+        "id": "survey",
+        "text": "Elm recorded 17 units."
+      },
+      {
+        "id": "replication",
+        "text": "Elm recorded 17 units."
+      },
+      {
+        "id": "appendix",
+        "text": "The Elm sample is preliminary."
+      }
+    ],
+    "required": ["survey", "replication"]
+  }
+]

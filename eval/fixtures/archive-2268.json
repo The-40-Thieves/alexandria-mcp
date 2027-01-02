@@ -1,0 +1,32 @@
+[
+  {
+    "id": "https://example.com/",
+    "archive": {
+      "collection": "CC-MAIN-2026-51",
+      "cutoff": "2026-12-15T00:00:00Z",
+      "retrievedAt": "2026-12-30T14:55:49.272Z",
+      "snapshotAt": "2026-12-14T06:23:14Z",
+      "available": true,
+      "calls": 12,
+      "bytes": 401475,
+      "filename": "crawl-data/CC-MAIN-2026-51/segments/1796107186877.93/warc/CC-MAIN-20261214053856-20261214083856-00162.warc.gz",
+      "offset": "223918398",
+      "length": "995",
+      "digest": "7R2CIN6GF6Q6ESDIBYADLOX3YVMSGQR3"
+    },
+    "chars": 172,
+    "example": true
+  },
+  {
+    "id": "https://www.iana.org/help/example-domains",
+    "archive": {
+      "collection": "CC-MAIN-2026-51",
+      "cutoff": "2026-12-15T00:00:00Z",
+      "retrievedAt": "2026-12-30T14:55:49.639Z",
+      "snapshotAt": null,
+      "available": false,
+      "calls": 15,
+      "bytes": 449925
+    }
+  }
+]

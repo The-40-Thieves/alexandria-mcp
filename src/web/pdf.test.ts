@@ -5,7 +5,7 @@ import test from 'node:test';
 import { READ_MAX_CHARS } from '../sources/registry.ts';
 import { extractPdfOffThread, resetExtractWorkerForTests } from './extract.ts';
 import { runPdfExtraction } from './extractWorker.ts';
-import { extractPdf, PDF_LIMITS_FOR_TESTS } from './pdf.ts';
+import { extractPdf, PDF_LIMITS_FOR_TESTS, readPdfPages } from './pdf.ts';
 
 // eval/fixtures/sample.pdf is a hand-built, two-page PDF (see
 // scripts/gen-pdf-fixture.ts) - real bytes committed to the repo rather
@@ -13,6 +13,70 @@ import { extractPdf, PDF_LIMITS_FOR_TESTS } from './pdf.ts';
 function sampleBytes(): Uint8Array {
   return new Uint8Array(readFileSync(path.resolve(process.cwd(), 'eval/fixtures/sample.pdf')));
 }
+
+void test('PDF limits bound page requests and cleanup, including blank and malformed pages', async () => {
+  const seen: number[] = [];
+  const cleaned: number[] = [];
+  const doc = {
+    numPages: 10000,
+    async getPage(n: number) {
+      seen.push(n);
+      return {
+        async getTextContent() {
+          if (n === 4) throw Error('broken');
+          return {
+            items:
+              n === 1
+                ? [{ str: 'α', hasEOL: true }, { str: 'β' }, { type: 'mark' }]
+                : n === 2
+                  ? []
+                  : [{ str: 'long'.repeat(100) }],
+          };
+        },
+        cleanup() {
+          cleaned.push(n);
+        },
+      };
+    },
+  };
+  const { pages, truncated } = await readPdfPages(doc, { maxPages: 500, maxTextChars: 10 });
+  assert.equal(truncated, true);
+  assert.deepEqual(pages, [
+    { page: 1, text: 'α\nβ' },
+    { page: 2, text: '' },
+    { page: 3, text: 'lon' },
+  ]);
+  assert.equal(pages.map((p) => p.text).join('\n\n').length, 10);
+  assert.deepEqual(seen, [1, 2, 3]);
+  assert.deepEqual(cleaned, seen);
+  assert.ok((await readPdfPages(doc, { maxPages: 2, maxTextChars: 5000 })).truncated);
+  assert.deepEqual(seen, [1, 2, 3, 1, 2]);
+  await assert.rejects(readPdfPages(doc, { maxPages: 100, maxTextChars: 5000 }), /broken/);
+  assert.deepEqual(cleaned, seen);
+});
+
+void test('PDF boundary preserves UTF-16 and distinguishes exact completion from omitted pages', async () => {
+  let cleaned = 0;
+  const doc = {
+    numPages: 1,
+    getPage() {
+      return Promise.resolve({
+        getTextContent() {
+          return Promise.resolve({ items: [{ str: 'a🌍' }] });
+        },
+        cleanup() {
+          cleaned++;
+        },
+      });
+    },
+  };
+  const read = (maxTextChars: number) => readPdfPages(doc, { maxPages: 2, maxTextChars });
+  assert.deepEqual(await read(2), { pages: [{ page: 1, text: 'a' }], truncated: true });
+  assert.equal((await read(3)).truncated, false);
+  assert.equal(cleaned, 2);
+  doc.numPages = 2;
+  assert.deepEqual(await read(4), { pages: [{ page: 1, text: 'a🌍' }], truncated: true });
+});
 
 test('extractPdf', async (t) => {
   await t.test('extracts per-page text, in page order', async () => {

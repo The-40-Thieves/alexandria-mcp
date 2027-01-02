@@ -21,10 +21,11 @@ import { checkOrigin, checkRateLimit, configuredOriginHostnames } from './httpGu
 import { buildInstructions } from './instructions.ts';
 import { log, requestLogger } from './log.ts';
 import { indexText, ingestText } from './pipeline/index.ts';
+import { closeLocalStore, resolveConfig } from './pipeline/providers/index.ts';
 import { registerPrompts } from './prompts.ts';
 import { registerResources } from './resources.ts';
 import { assertIngestAllowed, ingestMetadata } from './sources/ingestPolicy.ts';
-import { getAdapter, healthSummary, listSources } from './sources/registry.ts';
+import { getAdapter, healthSummary, listSources, readForIndex } from './sources/registry.ts';
 import { s2Recommend } from './sources/semanticscholar.ts';
 import { TOOL_COUNT } from './toolCount.ts';
 import { formatResult } from './tools/format.ts';
@@ -37,12 +38,16 @@ import { libraryAsk } from './tools/libraryAsk.ts';
 import { libraryCitations } from './tools/libraryCitations.ts';
 import { libraryHealth } from './tools/libraryHealth.ts';
 import { libraryResearch, type ProgressCallback } from './tools/libraryResearch.ts';
+import { editResearch, editSchema } from './tools/researchEdit.ts';
+import { inspectResearch, searchResearch } from './tools/researchMemory.ts';
 import type { LibrarySource } from './types.ts';
 import { closeDispatchers, installDispatcher } from './utils/dispatcher.ts';
 import { requestContext } from './utils/http.ts';
 import { metricsSnapshot, sourceCallTotals, toolMetrics } from './utils/metrics.ts';
+import { withMeter } from './utils/researchBudget.ts';
 import { closeStateStore } from './utils/stateStore.ts';
 import { VERSION } from './version.ts';
+import { archivedRead } from './web/archivedRead.ts';
 import { withOpenAccessFallback } from './web/openAccessFallback.ts';
 
 import './sources/all.ts';
@@ -54,6 +59,11 @@ import './sources/all.ts';
 // src/toolCount.ts, not here, so scripts/gen-docs.ts's README /health
 // example can read the same value instead of carrying its own separate
 // literal (task 2 review finding: those two drifted).
+
+import { bibliography, expand, expandResearch, stance } from './tools/citationAnalysis.ts';
+import { localRecommend } from './tools/localRecommend.ts';
+import { readPassage, searchPassages } from './tools/passages.ts';
+import { privateMemory } from './tools/privateMemory.ts';
 
 const SourceSchema = z
   .string()
@@ -93,6 +103,13 @@ const ResultRowSchema = z.object({
   description: z.string().optional(),
   published: z.string().optional(),
   cluster: z.string().optional(),
+  identifiers: z.array(z.string()).optional(),
+  doi: z.string().optional(),
+  withdrawn: z.boolean().optional(),
+  reporter: z.string().optional(),
+  fullText: z.string().optional(),
+  attribution: z.string().optional(),
+  license: z.string().optional(),
 });
 
 const RouteItemSchema = z.object({
@@ -124,6 +141,8 @@ const CitationSchema = z.object({
   // from the corpus cache; `source`/`id` above are the chunk's original
   // (readable) pair either way.
   via: z.literal('corpus').optional(),
+  attribution: z.string().optional(),
+  license: z.string().optional(),
 });
 
 const AuthSpecSchema = z.object({
@@ -205,6 +224,21 @@ const ChunkSchema = z.object({
 });
 
 const ReadResultSchema = z.object({
+  archive: z
+    .object({
+      collection: z.string(),
+      cutoff: z.string(),
+      retrievedAt: z.string(),
+      snapshotAt: z.string().nullable(),
+      available: z.boolean(),
+      calls: z.number(),
+      bytes: z.number(),
+      filename: z.string().optional(),
+      offset: z.string().optional(),
+      length: z.string().optional(),
+      digest: z.string().optional(),
+    })
+    .optional(),
   title: z.string(),
   authors: z.array(z.string()),
   year: z.number().optional(),
@@ -288,7 +322,9 @@ export function progressReporter(
 // guarded adapter call too.
 function withRequestContext<T>(tool: string, handler: () => Promise<T>): Promise<T> {
   toolMetrics(tool).invocations++;
-  return requestContext.run({ reqId: randomUUID(), tool }, handler);
+  return requestContext.run({ ...requestContext.getStore(), reqId: randomUUID(), tool }, () =>
+    withMeter(handler),
+  );
 }
 
 /**
@@ -453,17 +489,54 @@ export function createServer(): McpServer {
     'library_search',
     {
       title: 'Search Library Source',
-      description: `Search a specific library source by name. Use library_ask instead for natural language queries across multiple sources.
+      description: `Use source "firecrawl-research" only on local stdio with a public paper title (double quotes for an exact title request). Use source "corpus" on private stdio for keyword or local semantic lookup of untrusted passages. Search a specific library source by name. Use library_ask instead for natural language queries across multiple sources.
 
   Sources marked [full text] support library_read and library_ingest.
   Sources marked [metadata] return discovery info and external URLs only.`,
       inputSchema: z.object({
-        query: z.string().min(1).max(300).describe('Title, author, subject, or keywords'),
+        query: z
+          .string()
+          .min(1)
+          .max(300)
+          .describe(
+            'Title, author, subject, or keywords. For arxiv, wrap the entire title in double quotes for a title phrase search.',
+          ),
         source: SourceSchema,
+        mode: z.enum(['keyword', 'semantic']).optional(),
+        expand_graph: z
+          .boolean()
+          .optional()
+          .describe(
+            'Expand up to two scholarly seeds. Local firecrawl-research adds similar works to references and citers, up to six extra requests.',
+          ),
+        export_format: z.literal('csl-json').optional(),
         limit: z.number().int().min(1).max(20).default(10).describe('Max results'),
         response_format: ResponseFormatSchema,
       }),
-      outputSchema: z.object({ results: z.array(ResultRowSchema) }),
+      outputSchema: z.object({
+        results: z.array(ResultRowSchema),
+        graph: z
+          .object({
+            results: z.array(ResultRowSchema),
+            links: z.array(z.object({ seed: z.string(), direction: z.string(), work: z.string() })),
+            failures: z.array(z.string()),
+            conflicts: z.array(
+              z.object({
+                fields: z.array(z.string()),
+                works: z.array(
+                  z.object({
+                    source: z.string(),
+                    id: z.string(),
+                    identifiers: z.array(z.string()).optional(),
+                    doi: z.string().optional(),
+                  }),
+                ),
+              }),
+            ),
+          })
+          .optional(),
+        bibliography: z.array(z.unknown()).optional(),
+      }),
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
@@ -471,11 +544,37 @@ export function createServer(): McpServer {
         openWorldHint: true,
       },
     },
-    async ({ query, source, limit, response_format }) =>
+    async ({ query, source, limit, response_format, mode, expand_graph, export_format }) =>
       withRequestContext('library_search', async () => {
         try {
-          const results = await getAdapter(source).search(query, limit);
-          const formatted = formatResult('search', { results }, response_format);
+          const results =
+            source === 'corpus'
+              ? await searchPassages(query, limit, mode ?? 'keyword')
+              : await getAdapter(source).search(query, limit);
+          if (
+            expand_graph &&
+            ![
+              'arxiv',
+              'openalex',
+              'crossref',
+              'semanticscholar',
+              'opencitations',
+              'firecrawl-research',
+            ].includes(source)
+          )
+            throw Error('Expansion requires a scholarly public source.');
+          const extra = {
+            ...(expand_graph
+              ? {
+                  graph:
+                    source === 'firecrawl-research'
+                      ? await expandResearch(results, limit, query)
+                      : await expand(results, limit),
+                }
+              : {}),
+            ...(export_format ? { bibliography: bibliography(results) } : {}),
+          };
+          const formatted = { ...formatResult('search', { results }, response_format), ...extra };
           const text =
             formatted.results.length === 0
               ? `No results for "${query}" on ${source}.`
@@ -487,7 +586,7 @@ export function createServer(): McpServer {
           // directly, without a second library_read call. Concise mode skips
           // this: it is meant to stay small.
           const resourceLinks: CallToolResult['content'] =
-            response_format === 'detailed'
+            response_format === 'detailed' && source !== 'corpus'
               ? results
                   .filter((r) => r.hasFullText)
                   .map((r) => ({
@@ -505,7 +604,13 @@ export function createServer(): McpServer {
                   }))
               : [];
           return {
-            content: [{ type: 'text', text }, ...resourceLinks],
+            content: [
+              {
+                type: 'text',
+                text: expand_graph || export_format ? JSON.stringify(formatted) : text,
+              },
+              ...resourceLinks,
+            ],
             structuredContent: formatted,
           };
         } catch (err) {
@@ -524,9 +629,27 @@ export function createServer(): McpServer {
     'library_read',
     {
       title: 'Read Full Text or Metadata',
-      description: `Fetch text from a library source. Full-text sources return cleaned text (truncated at 200k chars). Metadata sources return item details and an external URL.`,
+      description: `For firecrawl-research on local stdio, inspect a paper ID or add a public question for up to three unverified excerpts. Fetch text from a library source. Full-text sources return cleaned text (truncated at 200k chars). Metadata sources return item details and an external URL.`,
       inputSchema: z.object({
         id: z.string().min(1).describe('Item identifier from library_search or library_ask'),
+        as_of: z.iso
+          .datetime()
+          .optional()
+          .describe(
+            'UTC cutoff for a private openweb archive lookup. Requires collection. Never uses live fallback.',
+          ),
+        collection: z
+          .string()
+          .regex(/^CC-MAIN-\d{4}-\d{2}$/)
+          .optional(),
+        context: z.number().int().min(0).max(2).optional(),
+        question: z
+          .string()
+          .trim()
+          .min(1)
+          .max(500)
+          .optional()
+          .describe('Public passage query for firecrawl-research only.'),
         source: SourceSchema,
       }),
       outputSchema: ReadResultSchema,
@@ -537,11 +660,32 @@ export function createServer(): McpServer {
         openWorldHint: true,
       },
     },
-    async ({ id, source }) =>
+    async ({ id, source, context, question, as_of, collection }) =>
       withRequestContext('library_read', async () => {
         try {
-          const raw = await getAdapter(source).read(id);
-          const result = await withOpenAccessFallback(raw);
+          if (as_of !== undefined || collection !== undefined) {
+            if (
+              !as_of ||
+              !collection ||
+              source !== 'openweb' ||
+              question !== undefined ||
+              context !== undefined
+            )
+              throw Error('Archive reads require openweb, as_of and collection only.');
+            const result = await archivedRead(id, as_of, collection);
+            return {
+              content: [{ type: 'text' as const, text: JSON.stringify(result) }],
+              structuredContent: toStructured(result),
+            };
+          }
+          if (question !== undefined && source !== 'firecrawl-research')
+            throw Error('question is only supported for firecrawl-research.');
+          const result =
+            source === 'corpus'
+              ? await readPassage(id, context)
+              : source === 'firecrawl-research'
+                ? await getAdapter(source).read(id, question)
+                : await withOpenAccessFallback(await getAdapter(source).read(id));
           return {
             content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
             structuredContent: toStructured(result),
@@ -591,7 +735,7 @@ export function createServer(): McpServer {
               content: [{ type: 'text', text: `"${source}" is metadata-only.` }],
               isError: true,
             };
-          const result = await adapter.read(id);
+          const result = await readForIndex(adapter, id);
           if (!result.text)
             return {
               content: [{ type: 'text', text: `No text for ${source}:${id}` }],
@@ -629,8 +773,12 @@ export function createServer(): McpServer {
     'library_ingest',
     {
       title: 'Ingest Into Vector Database',
-      description: `Chunk, embed, and store a text. Idempotent. Full-text sources only. Requires OPENAI_API_KEY + SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.`,
-      inputSchema: z.object({ id: z.string().min(1), source: SourceSchema }),
+      description: `Chunk, embed, and store a text. Idempotent. Full-text sources only. Set refresh=true to atomically replace a changed document in a private SQLite library. Local SQLite uses an in-process model (first use downloads weights). Hosted ingestion uses OpenAI and Supabase credentials.`,
+      inputSchema: z.object({
+        id: z.string().min(1),
+        source: SourceSchema,
+        refresh: z.boolean().optional(),
+      }),
       outputSchema: z.object({
         sourceId: z.string(),
         source: z.string(),
@@ -641,14 +789,22 @@ export function createServer(): McpServer {
       }),
       annotations: {
         readOnlyHint: false,
-        destructiveHint: false,
+        // Explicit refresh can remove obsolete chunks from an existing document.
+        destructiveHint: true,
         idempotentHint: true,
         openWorldHint: false,
       },
     },
-    async ({ id, source }, ctx) =>
+    async ({ id, source, refresh }, ctx) =>
       withRequestContext('library_ingest', async () => {
         try {
+          if (
+            refresh &&
+            (config.TRANSPORT !== 'stdio' ||
+              requestContext.getStore()?.publicHttp ||
+              resolveConfig().vectorStore !== 'sqlite')
+          )
+            throw Error('Explicit refresh requires a private SQLite library.');
           const adapter = getAdapter(source);
           if (!adapter.supportsIngest)
             return {
@@ -660,7 +816,7 @@ export function createServer(): McpServer {
             ingestPolicy: adapter.ingestPolicy,
             homepage: adapter.homepage,
           });
-          const result = await adapter.read(id);
+          const result = await readForIndex(adapter, id);
           if (!result.text)
             return {
               content: [{ type: 'text', text: `No text for ${source}:${id}` }],
@@ -689,6 +845,8 @@ export function createServer(): McpServer {
             result.language,
             url,
             chunkStamp,
+            undefined,
+            refresh,
           );
           await report(
             2,
@@ -716,7 +874,11 @@ export function createServer(): McpServer {
       title: 'Get Similar Papers (Semantic Scholar)',
       description: `Get papers similar to a given paper using Semantic Scholar's recommendation engine. Pass a paperId from a semanticscholar search result. Returns up to 500 similar papers.`,
       inputSchema: z.object({
-        id: z.string().min(1).describe('Semantic Scholar paperId'),
+        id: z
+          .string()
+          .min(1)
+          .describe('Semantic Scholar paperId, private source:id seed or local research tag'),
+        mode: z.enum(['tag', 'seed', 'semanticscholar']).optional(),
         limit: z.number().int().min(1).max(500).default(20),
       }),
       outputSchema: z.object({ results: z.array(ResultRowSchema) }),
@@ -727,10 +889,13 @@ export function createServer(): McpServer {
         openWorldHint: true,
       },
     },
-    async ({ id, limit }) =>
+    async ({ id, limit, mode }) =>
       withRequestContext('library_recommend', async () => {
         try {
-          const results = await s2Recommend(id, limit);
+          const results =
+            mode && mode !== 'semanticscholar'
+              ? await privateMemory(true, () => localRecommend(mode, id, limit))
+              : await s2Recommend(id, limit);
           const text =
             results.length === 0
               ? `No recommendations for paper ${id}.`
@@ -769,6 +934,18 @@ export function createServer(): McpServer {
           .max(10)
           .default(5)
           .describe('Results to fetch per source (default 5)'),
+        expand_graph: z
+          .boolean()
+          .optional()
+          .describe(
+            'Try a bounded public citation hop. Sends eligible scholarly identifiers to citation providers.',
+          ),
+        open_web: z
+          .boolean()
+          .optional()
+          .describe(
+            'Include the configured web source. Explicit Exa selection sends this query to public Exa.',
+          ),
         read_top: z
           .number()
           .int()
@@ -780,6 +957,8 @@ export function createServer(): McpServer {
       }),
       outputSchema: z.object({
         answer: z.string(),
+        graph: z.record(z.string(), z.unknown()).optional(),
+        evidence: z.record(z.string(), z.unknown()).optional(),
         citations: z.array(CitationSchema),
         results: z.array(ResultRowSchema.extend({ score: z.number() })).optional(),
         routing: z.array(RouteItemSchema).optional(),
@@ -792,7 +971,10 @@ export function createServer(): McpServer {
         openWorldHint: true,
       },
     },
-    async ({ query, max_sources, results_per_source, read_top, response_format }, ctx) =>
+    async (
+      { query, max_sources, results_per_source, read_top, response_format, open_web, expand_graph },
+      ctx,
+    ) =>
       withRequestContext('library_answer', async () => {
         try {
           const report = progressReporter(server, ctx);
@@ -804,10 +986,18 @@ export function createServer(): McpServer {
               maxSources: max_sources,
               resultsPerSource: results_per_source,
               readTop: read_top,
+              openWeb: open_web,
+              expandGraph: expand_graph,
             },
             onProgress,
           );
-          const formatted = formatResult('answer', result, response_format);
+          const formatted = {
+            ...formatResult('answer', result, response_format),
+            ...(result.graph ? { graph: result.graph } : {}),
+            ...(response_format === 'detailed' && result.evidence
+              ? { evidence: result.evidence }
+              : {}),
+          };
           return {
             content: [{ type: 'text', text: JSON.stringify(formatted, null, 2) }],
             structuredContent: toStructured(formatted),
@@ -828,9 +1018,44 @@ export function createServer(): McpServer {
     'library_research',
     {
       title: 'Recursive Cited Research',
-      description: `Deep research on a topic: outlines 3 to 7 coverage objectives, generates search queries, answers each with library_answer, extracts learnings and follow-up questions, then recurses with half the breadth. Stops once every objective is covered by a learning, at the given depth, at the time budget, or once a round finds no new sources. Requires OPENAI_API_KEY (or ALEXANDRIA_RESEARCH_API_KEY / ALEXANDRIA_SYNTH_API_KEY). Set response_format: "detailed" for the per-round breakdown, elapsed time, citation grades, resolvability, and the objectives/coverage outline.`,
+      description: `Deep research on a topic: outlines 3 to 7 coverage objectives, generates search queries, answers each with library_answer, extracts learnings and follow-up questions, then recurses with half the breadth. Checks contrary evidence before stopping on corroboration, at the given depth, at the time budget, or once a round finds no new sources. Requires OPENAI_API_KEY (or ALEXANDRIA_RESEARCH_API_KEY / ALEXANDRIA_SYNTH_API_KEY). Set response_format: "detailed" for the per-round breakdown, elapsed time, citation grades, resolvability, and the objectives/coverage outline. Saving is off by default. With local stdio, save=true records an immutable snapshot in the local SQLite library. Reuse run_id for a zero-call retry receipt. Inspect the saved checkpoint for evidence. On stdio, use action=search with query or action=inspect with resume_id. Set resume_id with action=research to continue in a new run. Set refresh to revisit all evidence.`,
       inputSchema: z.object({
-        query: z.string().min(1).max(1000).describe('Research topic or question'),
+        query: z
+          .string()
+          .max(1000)
+          .default('')
+          .describe('Research question or search text. Optional on resume.'),
+        action: z.enum(['research', 'search', 'inspect', 'review']).default('research'),
+        edit: editSchema
+          .optional()
+          .describe(
+            'For review, set op and resume_id. Use flag_change with a claim, evidence ID and observation for a local review. Forget requires a preview_forget confirmation.',
+          ),
+        resume_id: z.string().trim().min(1).max(128).optional(),
+        refresh: z.boolean().default(false),
+        expand_graph: z
+          .boolean()
+          .optional()
+          .describe('Try one public citation hop per research query using scholarly identifiers.'),
+        max_calls: z
+          .number()
+          .int()
+          .min(0)
+          .max(10000)
+          .optional()
+          .describe('Per-run cap on upstream requests, including retries.'),
+        limit: z.number().int().min(1).max(10).default(5),
+        save: z
+          .boolean()
+          .default(false)
+          .describe('Opt in to saving a local SQLite research snapshot. Stdio only.'),
+        run_id: z
+          .string()
+          .trim()
+          .min(1)
+          .max(128)
+          .optional()
+          .describe('Stable retry ID for an immutable saved run.'),
         depth: z.number().int().min(1).max(5).default(2).describe('Recursion depth (default 2)'),
         breadth: z
           .number()
@@ -849,6 +1074,10 @@ export function createServer(): McpServer {
       }),
       outputSchema: z.object({
         report: z.string(),
+        reviewOnly: z.array(z.record(z.string(), z.unknown())).optional(),
+        reportTrace: z.array(z.record(z.string(), z.unknown())).optional(),
+        graphs: z.array(z.record(z.string(), z.unknown())).optional(),
+        evidence: z.array(z.record(z.string(), z.unknown())).optional(),
         citations: z.array(CitationSchema),
         rounds: z
           .array(
@@ -864,29 +1093,125 @@ export function createServer(): McpServer {
         warnings: z.array(z.string()).optional(),
         objectives: z.array(z.string()).optional(),
         coverage: z.array(z.boolean()).optional(),
+        claims: z.array(z.record(z.string(), z.unknown())).optional(),
+        remaining: z.array(z.string()).optional(),
+        outlineChanges: z.array(z.record(z.string(), z.unknown())).optional(),
+        matches: z
+          .array(z.object({ runId: z.string(), question: z.string(), savedAt: z.string() }))
+          .optional(),
+        checkpoint: z.record(z.string(), z.unknown()).optional(),
+        usage: z
+          .object({
+            calls: z.number(),
+            tokens: z.number(),
+            partial: z.boolean(),
+            costUsd: z.number(),
+            cacheHits: z.number(),
+            unpriced: z.number(),
+            priceVersion: z.string(),
+          })
+          .optional(),
+        continuation: z
+          .object({ from: z.string(), reused: z.array(z.string()), reopened: z.array(z.string()) })
+          .optional(),
+        saved: z
+          .object({ runId: z.string(), savedAt: z.string(), duplicate: z.boolean() })
+          .optional(),
       }),
       annotations: {
-        readOnlyHint: true,
-        destructiveHint: false,
+        readOnlyHint: false,
+        destructiveHint: true,
         idempotentHint: false,
         openWorldHint: true,
       },
     },
-    async ({ query, depth, breadth, max_minutes, response_format }, ctx) =>
+    async (
+      {
+        query,
+        depth,
+        breadth,
+        max_minutes,
+        response_format,
+        save,
+        run_id,
+        action,
+        resume_id,
+        edit,
+        refresh,
+        max_calls,
+        expand_graph,
+        limit,
+      },
+      ctx,
+    ) =>
       withRequestContext('library_research', async () => {
         try {
-          const report = progressReporter(server, ctx);
-          const onProgress: ProgressCallback = (info) => report(info.round, info.message);
-          const result = await libraryResearch(
-            query,
-            { depth, breadth, maxMinutes: max_minutes },
-            onProgress,
+          return await privateMemory(
+            Boolean(save || resume_id || action !== 'research'),
+            async () => {
+              if (action === 'review') {
+                if (!resume_id || !edit) throw Error('Review needs resume_id and edit.');
+                const reviewed = await editResearch(resume_id, edit, max_calls);
+                const result = { report: 'Research review', citations: [], checkpoint: reviewed };
+                return {
+                  content: [{ type: 'text', text: JSON.stringify(result) }],
+                  structuredContent: toStructured(result),
+                };
+              }
+              if (action !== 'research') {
+                if (action === 'inspect' && !resume_id)
+                  throw new Error('inspect requires resume_id');
+                const checkpoint =
+                  action === 'inspect' ? inspectResearch(resume_id ?? '') : undefined;
+                const lookup = checkpoint
+                  ? { report: checkpoint.question, citations: [], checkpoint }
+                  : {
+                      report: 'Matching research',
+                      citations: [],
+                      matches: searchResearch(query, limit),
+                    };
+                return {
+                  content: [{ type: 'text', text: JSON.stringify(lookup) }],
+                  structuredContent: toStructured(lookup),
+                };
+              }
+              const report = progressReporter(server, ctx);
+              const onProgress: ProgressCallback = (info) => report(info.round, info.message);
+              const result = await libraryResearch(
+                query,
+                {
+                  depth,
+                  breadth,
+                  maxMinutes: max_minutes,
+                  save,
+                  signal: ctx.mcpReq.signal,
+                  runId: run_id,
+                  resumeId: resume_id,
+                  refresh,
+                  maxCalls: max_calls,
+                  expandGraph: expand_graph,
+                },
+                onProgress,
+              );
+              const formatted = {
+                ...formatResult('research', result, response_format),
+                ...(result.graphs ? { graphs: result.graphs } : {}),
+                ...(response_format === 'detailed'
+                  ? { reportTrace: result.reportTrace, reviewOnly: result.reviewOnly }
+                  : {}),
+                ...(response_format === 'detailed' && result.evidence
+                  ? { evidence: result.evidence }
+                  : {}),
+                ...(result.saved ? { saved: result.saved } : {}),
+                ...(result.continuation ? { continuation: result.continuation } : {}),
+                usage: result.usage,
+              };
+              return {
+                content: [{ type: 'text', text: JSON.stringify(formatted, null, 2) }],
+                structuredContent: toStructured(formatted),
+              };
+            },
           );
-          const formatted = formatResult('research', result, response_format);
-          return {
-            content: [{ type: 'text', text: JSON.stringify(formatted, null, 2) }],
-            structuredContent: toStructured(formatted),
-          };
         } catch (err) {
           return {
             content: [
@@ -914,8 +1239,14 @@ export function createServer(): McpServer {
           .enum(['references', 'citations'])
           .describe('references: works this item cites. citations: works that cite this item.'),
         limit: z.number().int().min(1).max(100).default(20).describe('Max results'),
+        passage: z
+          .string()
+          .min(1)
+          .max(2500)
+          .optional()
+          .describe('Optional caller-supplied citation context for heuristic stance analysis'),
         format: z
-          .enum(['bibtex', 'ris', 'apa'])
+          .enum(['bibtex', 'ris', 'apa', 'csl-json'])
           .optional()
           .describe('Also return a `formatted` bibliography string in this style'),
         response_format: ResponseFormatSchema,
@@ -933,11 +1264,24 @@ export function createServer(): McpServer {
         openWorldHint: true,
       },
     },
-    async ({ id, source, direction, limit, format, response_format }) =>
+    async ({ id, source, direction, limit, format, response_format, passage }) =>
       withRequestContext('library_citations', async () => {
         try {
-          const result = await libraryCitations({ id, source, direction, limit, format });
-          const formatted = formatResult('citations', result, response_format);
+          const result = await libraryCitations({
+            id,
+            source,
+            direction,
+            limit,
+            format: format === 'csl-json' ? undefined : format,
+          });
+          const entries = format === 'csl-json' ? bibliography(result.results) : undefined;
+          const formatted = {
+            ...formatResult('citations', result, response_format),
+            ...(entries
+              ? { bibliography: entries, formatted: JSON.stringify(entries.map((e) => e.record)) }
+              : {}),
+            ...(passage ? { stance: stance(passage) } : {}),
+          };
           return {
             content: [{ type: 'text', text: JSON.stringify(formatted, null, 2) }],
             structuredContent: toStructured(formatted),
@@ -972,13 +1316,6 @@ export function createServer(): McpServer {
 // it for free from body-parser.
 const JSON_BODY_LIMIT_BYTES = 100 * 1024;
 
-// Reads req's body up to JSON_BODY_LIMIT_BYTES, mirroring express.json()'s
-// size-then-parse behavior.
-//
-// Final wave, A10: distinguishes the oversize case from any other body-read
-// failure so handleMcpRequest's catch below can destroy the request's
-// socket - never stopped before - without touching the ordinary error
-// path used by every other kind of failure.
 class PayloadTooLargeError extends Error {}
 
 // Final wave, B3: an unsupported POST media type is answered here rather
@@ -988,7 +1325,8 @@ class UnsupportedMediaTypeError extends Error {}
 async function readCappedBody(req: IncomingMessage): Promise<Buffer> {
   const chunks: Buffer[] = [];
   let size = 0;
-  for await (const chunk of req as AsyncIterable<Buffer>) {
+  // The default iterator destroys the socket on early exit, before we can send 413.
+  for await (const chunk of req.iterator({ destroyOnReturn: false }) as AsyncIterable<Buffer>) {
     size += chunk.length;
     if (size > JSON_BODY_LIMIT_BYTES) {
       throw new PayloadTooLargeError(
@@ -1010,7 +1348,10 @@ function sendJsonRpcStatus(res: ServerResponse, status: number, message: string)
     return;
   }
   const payload = JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message }, id: null });
-  res.writeHead(status, { 'content-type': 'application/json' });
+  res.writeHead(status, {
+    'content-type': 'application/json',
+    'content-length': Buffer.byteLength(payload),
+  });
   res.end(payload);
 }
 
@@ -1040,17 +1381,6 @@ async function handleMcpRequest(
   res: ServerResponse,
   mcpHandler: NodeMcpRequestHandler,
 ): Promise<void> {
-  // Captured up front, deliberately not read off `req` later (final wave,
-  // A10 review round 2): by the time readCappedBody()'s `for await` throws
-  // on an oversize body, Node's async-iterator protocol has already
-  // called the stream's own `.return()` as part of unwinding the loop,
-  // which destroys `req`'s readable side - so `req.destroyed` is already
-  // true by the catch block below, and calling req.destroy() there does
-  // NOT tear down the underlying TCP connection (req.socket has already
-  // been detached from req by then, so IncomingMessage#destroy() has
-  // nothing left to close). The raw net.Socket captured here, before any
-  // of that happens, is the one reference still guaranteed connected.
-  const sock = req.socket;
   try {
     let body: unknown;
     if (req.method === 'POST') {
@@ -1063,14 +1393,11 @@ async function handleMcpRequest(
     await mcpHandler(req, res, body);
   } catch (err) {
     if (err instanceof PayloadTooLargeError) {
+      // Discard in-flight bytes without buffering or waiting for the rest of the upload.
+      // Let HTTP close the connection after the response, without forcing a TCP reset.
+      res.setHeader('Connection', 'close');
+      req.resume();
       sendJsonRpcStatus(res, 413, err.message);
-      // Destroying the socket immediately (before the 413 response is
-      // flushed) would sever the connection out from under
-      // sendJsonRpcStatus's own res.end() above - res 'finish' fires
-      // once that response is fully handed off, only then is it safe to
-      // stop a peer that was still sending (possibly megabytes) more than
-      // this request needed.
-      res.on('finish', () => sock?.destroy());
       return;
     }
     if (err instanceof UnsupportedMediaTypeError) {
@@ -1135,14 +1462,19 @@ function requestPath(req: IncomingMessage): string {
 }
 
 /** Build the HTTP server without binding a port, so tests can drive it in process. */
-export function createHttpApp(): Server {
+// An explicit local rehearsal can reuse the real HTTP guards and body cap
+// without registering the full tool set or exposing operational endpoints.
+export function createHttpApp(preview?: {
+  server: () => McpServer;
+  paused: () => boolean;
+}): Server {
   // Task 14: one dual-era handler per app (not per request - the handler
   // itself constructs a fresh McpServer per request via `createServer`
   // below). `legacy: 'stateless'` keeps serving 2025-era traffic exactly as
   // the hand-wired NodeStreamableHTTPServerTransport it replaces did; a
   // 2026-07-28 `server/discover` probe or per-request envelope now also
   // succeeds against the same endpoint.
-  const mcpHandler = createMcpHandler((_ctx) => createServer(), {
+  const mcpHandler = createMcpHandler(() => (preview ? preview.server() : createServer()), {
     legacy: 'stateless',
     onerror: (err) => log.error({ err: err.message }, 'mcp handler error'),
   });
@@ -1157,6 +1489,17 @@ export function createHttpApp(): Server {
     // process - instead of a JSON-RPC error answer to the one request.
     try {
       const path = requestPath(req);
+      if (preview) {
+        res.setHeader('Cache-Control', 'no-store');
+        if (path !== '/mcp' || req.socket.localAddress !== '127.0.0.1') {
+          res.writeHead(404).end();
+          return;
+        }
+        if (preview.paused()) {
+          res.writeHead(503, { 'Retry-After': '60' }).end();
+          return;
+        }
+      }
       // /mcp alone gets Express's old case-insensitive, trailing-slash-
       // tolerant matching back (`/MCP`, `/mcp/` both routed); /health and
       // /metrics stay exact-match. The README documents their methods
@@ -1175,7 +1518,9 @@ export function createHttpApp(): Server {
         // do here but stop.
         if (!checkOrigin(req, res)) return;
         if (!checkRateLimit(req, res)) return;
-        void handleMcpRequest(req, res, nodeMcpHandler);
+        void requestContext.run({ publicHttp: true }, () =>
+          handleMcpRequest(req, res, nodeMcpHandler),
+        );
         return;
       }
       // HEAD alongside GET (final wave, A10): Express's default HEAD
@@ -1195,6 +1540,7 @@ export function createHttpApp(): Server {
             quota,
             cache,
             tools: TOOL_COUNT,
+            providers: resolveConfig(),
           },
           req.method,
         );
@@ -1286,6 +1632,7 @@ function installShutdownHook(): void {
     process.removeListener('SIGTERM', shutdown);
     process.removeListener('SIGINT', shutdown);
     log.info({ signal }, 'alexandria shutting down');
+    closeLocalStore();
     closeStateStore();
     closeDispatchers()
       .catch((err) => {

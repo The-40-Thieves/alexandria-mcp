@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-30",
+  "targets": [
+    {
+      "source": "hathitrust",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 294
+    },
+    {
+      "source": "loc",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15003
+    },
+    {
+      "source": "gallica",
+      "outcome": "HTTP 403",
+      "matched": false,
+      "chars": 0,
+      "ms": 71
+    },
+    {
+      "source": "dpla",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 329
+    },
+    {
+      "source": "europeana",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 1502
+    },
+    {
+      "source": "trove",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "gutenberg",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15002
+    },
+    {
+      "source": "courtlistener",
+      "outcome": "text",
+      "matched": false,
+      "chars": 16144,
+      "ms": 12787
+    },
+    {
+      "source": "govinfo",
+      "outcome": "HTTP 404",
+      "matched": false,
+      "chars": 0,
+      "ms": 663
+    },
+    {
+      "source": "eurlex",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 1013
+    }
+  ],
+  "additionalChecks": [
+    {
+      "s": "europeana",
+      "id": "/9200396/BibliographicResource_3000118436165",
+      "chars": 2603,
+      "metadata": false,
+      "truncated": true,
+      "policy": "forbidden"
+    },
+    {
+      "s": "europeana",
+      "id": "/9200356/BibliographicResource_3000100331503",
+      "chars": 0,
+      "metadata": true,
+      "truncated": false,
+      "policy": "forbidden"
+    },
+    {
+      "s": "loc",
+      "id": "usrep347483",
+      "chars": 0,
+      "metadata": true,
+      "truncated": false,
+      "policy": "forbidden"
+    }
+  ]
+}

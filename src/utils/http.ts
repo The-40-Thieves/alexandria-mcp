@@ -7,6 +7,13 @@ import {
   resolveFetchTarget,
 } from '../web/urlGuard.ts';
 import { type AddressPin, guardedDispatcher, withPinnedAddress } from './dispatcher.ts';
+import {
+  BudgetError,
+  researchMeter,
+  reserveResearchCall,
+  spendingLimited,
+} from './researchBudget.ts';
+import { httpQuote, measuredHttp } from './researchPrices.ts';
 import { isSensitiveKey } from './secretWords.ts';
 import { fetchUserAgent } from './userAgent.ts';
 
@@ -38,6 +45,8 @@ export interface RequestContextStore {
   signal?: AbortSignal;
   reqId?: string;
   tool?: string;
+  completeRead?: boolean;
+  publicHttp?: boolean;
 }
 export const requestContext = new AsyncLocalStorage<RequestContextStore>();
 
@@ -79,10 +88,12 @@ export async function fetchWithRetry(
   let lastError: Error = new Error('Unknown error');
   const ambient = requestContext.getStore()?.signal;
 
+  const quote = researchMeter.getStore() ? httpQuote(url, options.headers) : undefined;
   for (let attempt = 0; attempt <= retries; attempt++) {
     if (attempt > 0) await sleep(RETRY_DELAY_MS * attempt);
     if (ambient?.aborted) throw ambient.reason ?? new Error('This operation was aborted');
 
+    let settle: ReturnType<typeof reserveResearchCall>;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const signal = ambient ? AbortSignal.any([controller.signal, ambient]) : controller.signal;
@@ -103,6 +114,7 @@ export async function fetchWithRetry(
       // this exact call shape throws "invalid onRequestStart method" (code
       // UND_ERR_INVALID_ARG). See dispatcher.ts's module comment for the
       // full mechanism, the exact reproduction command, and the report.
+      settle = reserveResearchCall(quote, attempt + 1);
       const response = await fetch(url, {
         ...options,
         signal,
@@ -117,13 +129,17 @@ export async function fetchWithRetry(
         },
       });
       clearTimeout(timer);
+      if (quote && settle) settle(measuredHttp(quote, response), undefined, response.status);
       return response;
     } catch (err) {
       clearTimeout(timer);
+      settle?.(undefined, undefined, 0);
       lastError = err instanceof Error ? err : new Error(String(err));
+      if (err instanceof BudgetError || (quote && quote.reserve !== 0 && spendingLimited()))
+        throw lastError;
       if (ambient?.aborted) throw ambient.reason ?? lastError;
       // Don't retry on abort (timeout) for last attempt
-      if (attempt === retries) break;
+      if (attempt === retries || researchMeter.getStore()?.exhausted) break;
     }
   }
 
@@ -239,6 +255,7 @@ async function fetchGuardedRedirects(
     // A redirect hop's body is never read; cancel it so the connection goes
     // back to the pool instead of sitting open until GC.
     await response.body?.cancel().catch(() => {});
+    if (init.redirect === 'error') throw new Error('Redirect refused for this request');
     if (hop >= MAX_REDIRECTS) {
       throw new Error(`more than ${MAX_REDIRECTS} redirects, url: ${redactUrl(url)}`);
     }

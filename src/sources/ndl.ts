@@ -66,6 +66,9 @@ export function normalizeNdl(xml: string, limit: number): LibraryResult[] {
 }
 
 register('ndl', {
+  // Repeated weekly regressions and isolated recheck on 2026-12-30 (HTTP 503).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     'Japan National Diet Library — 350k+ out-of-copyright digitized books. Metadata and discovery; full text via NDL Digital Collections.',
   supportsIngest: false,

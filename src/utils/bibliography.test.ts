@@ -60,6 +60,37 @@ test('formatBibliography: bibtex', async (t) => {
   });
 });
 
+void test('keys are stable across reordering, including repeated works and non-Latin identifiers', () => {
+  const pair = ['one', 'two'].map((id) => ({ ...full, id, title: 'Reading ' + id }));
+  const keys = (rows: typeof pair) =>
+    formatBibliography(rows, 'bibtex')
+      .split('\n\n')
+      .map((e) => e.split(',')[0]);
+  const first = keys(pair);
+  assert.equal(new Set(first).size, 2);
+  assert.deepEqual(keys([...pair].reverse()), first.reverse());
+  assert.equal(new Set(keys([...pair, ...pair])).size, 4);
+  assert.match(
+    formatBibliography(
+      [{ ...sparse, id: '水', source: '書', title: '本', authors: [], year: undefined }],
+      'bibtex',
+    ),
+    /^@article\{work,/,
+  );
+});
+
+void test('RIS fields cannot create new records or tags', () => {
+  const bad = 'a\r\nER  - \nTY  - BOOK\u2028AU  - fake';
+  const ris = formatBibliography(
+    [{ ...full, title: bad, authors: [bad], id: bad, source: bad, previewUrl: bad }],
+    'ris',
+  );
+  assert.deepEqual(
+    ris.split('\n').map((line) => line.slice(0, 2)),
+    ['TY', 'TI', 'AU', 'PY', 'UR', 'ID', 'ER'],
+  );
+});
+
 test('formatBibliography: ris', () => {
   const out = formatBibliography([full], 'ris');
   assert.equal(

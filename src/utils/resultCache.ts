@@ -4,6 +4,7 @@
 // gets the exact prior behavior via a private MemoryStateStore.
 
 import { config } from '../config.ts';
+import { LOCAL_INDEX_ID } from '../pipeline/providers/local.ts';
 import type { LibraryResult } from '../types.ts';
 import {
   stateStore as defaultStateStore,
@@ -122,7 +123,13 @@ export function routingCacheKey(
   routerModel: string,
   multiQuery: boolean,
 ): string {
-  return `${ROUTING_CACHE_KEY_PREFIX}${query.trim().toLowerCase().replace(/\s+/g, ' ')}|${maxSources}|${stage1}|${skipMargin}|${routerModel}|${multiQuery}`;
+  const embeddingKey =
+    config.EMBEDDING_PROVIDER === 'local'
+      ? `|${LOCAL_INDEX_ID}`
+      : config.EMBEDDING_PROVIDER === 'workers-ai'
+        ? `|workers-bge-base-v1.5:${config.ALEXANDRIA_EMBEDDING_REVISION}`
+        : '';
+  return `${ROUTING_CACHE_KEY_PREFIX}${query.trim().toLowerCase().replace(/\s+/g, ' ')}|${maxSources}|${stage1}|${skipMargin}|${routerModel}|${multiQuery}${embeddingKey}`;
 }
 
 // Test-only: clears every entry in the shared stateStore cache table (both

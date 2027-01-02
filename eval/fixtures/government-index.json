@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-30",
+  "provider": "Firecrawl Government Index via connected gov_search",
+  "k": 5,
+  "costUSD": null,
+  "index": [
+    {
+      "query": "Brown v. Board",
+      "ms": 1851,
+      "urls": [
+        "https://www.loc.gov/item/usrep347483/",
+        "https://www.govinfo.gov/app/details/USREPORTS-347/USREPORTS-347-483/context",
+        "https://www.archives.gov/dc/highlights/brown-v-board",
+        "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
+        "https://www.courtlistener.com/opinion/8984498/brown-v-board-of-education/"
+      ]
+    },
+    {
+      "query": "Miranda v. Arizona",
+      "ms": 1691,
+      "urls": [
+        "https://www.govinfo.gov/app/details/USREPORTS-384/USREPORTS-384-436",
+        "https://www.loc.gov/item/usrep384436/",
+        "https://guides.loc.gov/miranda-v-arizona/overview",
+        "https://www.uscourts.gov/about-federal-courts/educational-resources/educational-activities/fifth-amendment-activities/miranda-v-arizona/facts-and-case-summary-miranda-v-arizona",
+        "https://www.uscourts.gov/about-federal-courts/educational-resources/educational-activities/fifth-amendment-activities/miranda-v-arizona"
+      ]
+    },
+    {
+      "query": "Roe v. Wade",
+      "ms": 1494,
+      "urls": [
+        "https://www.govinfo.gov/content/pkg/USREPORTS-410/pdf/USREPORTS-410-113.pdf",
+        "https://www.supremecourt.gov/pdfs/transcripts/1972/70-18_10-11-1972.pdf",
+        "https://www.supremecourt.gov/opinions/21pdf/19-1392_6j37.pdf",
+        "https://www.courtlistener.com/opinion/108713/roe-v-wade/?opinion=108713",
+        "https://www.courtlistener.com/opinion/108713/roe-v-wade/?opinion=9425159"
+      ]
+    },
+    {
+      "query": "Civil Rights Act of 1964",
+      "ms": 1528,
+      "urls": [
+        "https://www.govinfo.gov/app/details/COMPS-342",
+        "https://www.archives.gov/milestone-documents/civil-rights-act",
+        "https://www.govinfo.gov/features/civil-rights-act",
+        "https://www.eeoc.gov/statutes/title-vii-civil-rights-act-1964",
+        "https://www.dol.gov/agencies/oasam/regulatory/statutes/title-vi-civil-rights-act-of-1964"
+      ]
+    },
+    {
+      "query": "Clean Air Act",
+      "ms": 1585,
+      "urls": [
+        "https://www.epa.gov/clean-air-act-overview/clean-air-act-text",
+        "https://www.epa.gov/laws-regulations/summary-clean-air-act",
+        "https://www.congress.gov/crs-product/RL30853",
+        "https://www.congress.gov/crs_external_products/RL/PDF/RL30853/RL30853.28.pdf",
+        "https://www.congress.gov/crs_external_products/RL/PDF/RL30853/RL30853.32.pdf"
+      ]
+    },
+    {
+      "query": "Voting Rights Act",
+      "ms": 1421,
+      "urls": [
+        "https://www.archives.gov/milestone-documents/voting-rights-act",
+        "https://www.archives.gov/historical-docs/voting-rights-act",
+        "https://www.justice.gov/crt/introduction-federal-voting-rights-laws-1",
+        "https://www.eac.gov/election-officials/clearinghouse-resources-election-law-policy/overview-federal-election-laws",
+        "https://www.justice.gov/crt/statutes-enforced-voting-section"
+      ]
+    }
+  ]
+}
