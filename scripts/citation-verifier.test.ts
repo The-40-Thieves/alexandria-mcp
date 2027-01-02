@@ -7,7 +7,7 @@ import { passes, summary, type Trial } from './citation-calibration.ts';
 const trials: Trial[] = JSON.parse(
   readFileSync('eval/fixtures/citation-scores-v1.json', 'utf8'),
 ).rows;
-test('the title check preserves the calibration cutoff and cannot pass by rejecting everything', () => {
+void test('the title check preserves the calibration cutoff and cannot pass by rejecting everything', () => {
   const original = summary(trials, 'v1');
   const report = summary(trials);
   assert.deepEqual(report.guard, original.guard);
@@ -28,24 +28,26 @@ test('the title check preserves the calibration cutoff and cannot pass by reject
   assert.equal(summary(bad).targetMet, false);
 });
 
-test('the normal claim checker reproduces the guarded decisions on the original frozen pairs', async () => {
+void test('the normal claim checker reproduces the guarded decisions on the original frozen pairs', async () => {
   const threshold = summary(trials).guard.threshold;
   for (const row of trials) {
     const checks = await checkClaims(
       `${row.claim}[1].`,
       [{ n: 1 }],
       [{ n: 1, text: row.passage }],
-      async () =>
-        new Map([
-          [0, { supported: row.score > threshold, strengthWarranted: row.score > threshold }],
-        ]),
+      () =>
+        Promise.resolve(
+          new Map([
+            [0, { supported: row.score > threshold, strengthWarranted: row.score > threshold }],
+          ]),
+        ),
     );
     assert.equal(checks.length, 1);
     assert.equal(checks[0].supported && checks[0].strengthWarranted, passes(row, threshold));
   }
 });
 
-test('unseen public titles preserve full quoted questions, reject swaps and require a judge', async () => {
+void test('unseen public titles preserve full quoted questions, reject swaps and require a judge', async () => {
   const controls: { id: string; topic: string; title: string }[] = JSON.parse(
     readFileSync('eval/fixtures/citation-controls-v2.json', 'utf8'),
   );
@@ -76,7 +78,7 @@ test('unseen public titles preserve full quoted questions, reject swaps and requ
   }
 });
 
-test('explicit titles cannot borrow unrelated passages or alter an ordinary verdict in the same batch', async () => {
+void test('explicit titles cannot borrow unrelated passages or alter an ordinary verdict in the same batch', async () => {
   const text =
     'The title is “C++” [1]. Plain evidence [2]. This paper is titled “C” [2, 3]. Title: “C” [4].';
   const verdicts = await checkClaims(

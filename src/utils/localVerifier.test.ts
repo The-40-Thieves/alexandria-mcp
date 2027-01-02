@@ -4,7 +4,7 @@ import { checkLocalReport } from '../tools/libraryResearch.ts';
 import { checkClaims } from './claimCheck.ts';
 import { localReview, verifyLocal } from './localVerifier.ts';
 
-test('borderline prose gets a second opinion only when passage content overlaps', async () => {
+void test('borderline prose gets a second opinion only when passage content overlaps', async () => {
   const claim = 'Rainfall increased steadily across eastern mountain valleys.';
   const source = 'Across eastern mountain valleys rainfall increased steadily in April.';
   let calls = 0;
@@ -12,24 +12,27 @@ test('borderline prose gets a second opinion only when passage content overlaps'
     calls++;
     return 'NO';
   };
-  const borderline = async () => 0.39;
+  const borderline = () => Promise.resolve(0.39);
   const rejected = await verifyLocal(source, claim, borderline, no);
   assert.equal(calls, 1);
   assert.equal(rejected.supported, false);
   assert.match(rejected.note ?? '', /Qwen/);
-  assert.equal((await verifyLocal(source, claim, borderline, async () => 'YES')).supported, true);
+  assert.equal(
+    (await verifyLocal(source, claim, borderline, () => Promise.resolve('YES'))).supported,
+    true,
+  );
   for (const [text, p] of [
     [source, 0.09],
     [source, Number.NaN],
     [`Title: ${claim}\nAn unrelated experiment.`, 0.49],
     ['Rainfall increased elsewhere.', 0.3],
   ] as const) {
-    assert.equal((await verifyLocal(text, claim, async () => p, no)).supported, false);
+    assert.equal((await verifyLocal(text, claim, () => Promise.resolve(p), no)).supported, false);
   }
   assert.equal(calls, 1);
 });
 
-test('trailing citations and dotted initialisms retain the full claim', async (t) => {
+void test('trailing citations and dotted initialisms retain the full claim', async (t) => {
   const prior = process.env;
   t.after(() => {
     process.env = prior;
@@ -47,7 +50,7 @@ test('trailing citations and dotted initialisms retain the full claim', async (t
   assert.ok(results.every((v) => !v.supported));
 });
 
-test('low-overlap claims require a strict CPU majority before calling Qwen', async () => {
+void test('low-overlap claims require a strict CPU majority before calling Qwen', async () => {
   let calls = 0;
   const review = async () => {
     calls++;
@@ -55,34 +58,34 @@ test('low-overlap claims require a strict CPU majority before calling Qwen', asy
   };
   for (const score of [0, 0.5, NaN, Infinity, 1.1]) {
     assert.equal(
-      (await verifyLocal('source', 'claim', async () => score, review)).supported,
+      (await verifyLocal('source', 'claim', () => Promise.resolve(score), review)).supported,
       false,
     );
   }
   assert.equal(calls, 0);
-  assert.deepEqual(await verifyLocal('source', 'claim', async () => 0.5001, review), {
+  assert.deepEqual(await verifyLocal('source', 'claim', () => Promise.resolve(0.5001), review), {
     supported: true,
     strengthWarranted: true,
   });
   assert.equal(calls, 1);
 });
 
-test('NO, free prose and unavailable models are never approvals', async () => {
+void test('NO, free prose and unavailable models are never approvals', async () => {
   for (const verdict of ['NO', 'YES but uncertain', '', 'YES\nNO']) {
     const result = await verifyLocal(
       'text',
       'claim',
-      async () => 1,
-      async () => verdict,
+      () => Promise.resolve(1),
+      () => Promise.resolve(verdict),
     );
     assert.ok(!result.supported && !result.strengthWarranted);
   }
-  const unavailable = async () => {
-    throw Error('private details');
+  const unavailable = () => {
+    return Promise.reject(Error('private details'));
   };
   for (const result of [
     await verifyLocal('text', 'claim', unavailable),
-    await verifyLocal('text', 'claim', async () => 1, unavailable),
+    await verifyLocal('text', 'claim', () => Promise.resolve(1), unavailable),
   ]) {
     assert.equal(result.supported, false);
     assert.match(result.note ?? '', /unavailable/);
@@ -90,7 +93,7 @@ test('NO, free prose and unavailable models are never approvals', async () => {
   }
 });
 
-test('local mode rejects remote judges and cloud fallbacks before sending evidence', async (t) => {
+void test('local mode rejects remote judges and cloud fallbacks before sending evidence', async (t) => {
   const prior = process.env;
   t.after(() => {
     process.env = prior;
@@ -106,7 +109,7 @@ test('local mode rejects remote judges and cloud fallbacks before sending eviden
   await assert.rejects(localReview('evidence', 'claim'), /loopback/);
 });
 
-test('local checks reject incomplete citations and preserve quoted title boundaries', async (t) => {
+void test('local checks reject incomplete citations and preserve quoted title boundaries', async (t) => {
   const prior = process.env;
   t.after(() => {
     process.env = prior;

@@ -36,7 +36,7 @@ function csv(text: string) {
     closed = false;
   const body = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n') + '\n';
   for (let i = 0; i < body.length; i++) {
-    const ch = body[i];
+    const ch = body.charAt(i);
     if (quoted) {
       if (ch !== '"') cell += ch;
       else if (body[i + 1] === '"') {
@@ -63,14 +63,17 @@ function csv(text: string) {
 }
 export async function observation(name: Provider, id: string): Promise<ReadResult> {
   const profile = profiles[name];
-  const [agency, flow, version, key, period, ...extra] = id.slice(4).split('/');
-  const codes = key?.split('.') ?? [];
+  const [agency, flow, version = '', key = '', period, ...extra] = id.slice(4).split('/');
+  const codes = key.split('.');
+  const parts = version.split('.');
   if (
     !id.startsWith('obs:') ||
     extra.length ||
     agency !== profile.agency ||
     flow !== profile.flow ||
-    !/^\d+(?:\.\d+){1,2}$/.test(version) ||
+    parts.length < 2 ||
+    parts.length > 3 ||
+    parts.some((part) => !/^\d+$/.test(part)) ||
     !/^\d{4}$/.test(period) ||
     codes.length !== profile.dims.length ||
     codes.some((c) => !/^[_A-Z0-9-]{1,48}$/.test(c)) ||
@@ -106,7 +109,8 @@ export async function observation(name: Provider, id: string): Promise<ReadResul
     16000,
     0,
   );
-  const [header, ...rows] = csv(raw);
+  const rows = csv(raw);
+  const header = rows.shift();
   if (
     !header ||
     new Set(header).size !== header.length ||
@@ -116,35 +120,32 @@ export async function observation(name: Provider, id: string): Promise<ReadResul
   const expected = agency + ':' + flow + '(' + version + ')';
   const found = rows.flatMap((cells) => {
     if (cells.length !== header.length) throw Error('SDMX row width mismatch');
-    const row: Record<string, string> = Object.fromEntries(header.map((k, i) => [k, cells[i]]));
+    const row = new Map(header.map((k, i) => [k, cells.at(i) ?? '']));
     if (
-      (row.STRUCTURE_ID ?? row.DATAFLOW) !== expected ||
-      row.TIME_PERIOD !== period ||
-      !profile.dims.every((d, i) => row[d] === codes[i])
+      (row.get('STRUCTURE_ID') ?? row.get('DATAFLOW')) !== expected ||
+      row.get('TIME_PERIOD') !== period ||
+      !profile.dims.every((d, i) => row.get(d) === codes.at(i))
     )
       return [];
     return [row];
   });
   if (found.length !== 1) throw Error('Missing or ambiguous SDMX observation');
   const data = found[0];
-  if (
-    !data[profile.unit] ||
-    !data.OBS_VALUE.trim() ||
-    !Number.isFinite(Number(data.OBS_VALUE)) ||
-    data.ACTION === 'D'
-  )
+  const value = data.get('OBS_VALUE');
+  const unit = data.get(profile.unit);
+  if (!unit || !value?.trim() || !Number.isFinite(Number(value)) || data.get('ACTION') === 'D')
     throw Error('Missing unit or unavailable observation');
   const metadata = {
     flow: expected,
-    dimensions: Object.fromEntries(profile.dims.map((d) => [d, data[d]])),
+    dimensions: Object.fromEntries(profile.dims.map((d) => [d, data.get(d)])),
     period,
-    value: data.OBS_VALUE,
-    unit: data[profile.unit],
-    frequency: data[profile.freq],
-    scale: data.SCALE || data.UNIT_MULT || null,
-    referencePeriod: data.REFERENCE_PERIOD || data.BASE_PER || null,
-    status: data.OBS_STATUS || data.STATUS || null,
-    sourceUpdated: data.COUNTRY_UPDATE_DATE || data.LAST_UPDATE || null,
+    value,
+    unit,
+    frequency: data.get(profile.freq),
+    scale: data.get('SCALE') || data.get('UNIT_MULT') || null,
+    referencePeriod: data.get('REFERENCE_PERIOD') || data.get('BASE_PER') || null,
+    status: data.get('OBS_STATUS') || data.get('STATUS') || null,
+    sourceUpdated: data.get('COUNTRY_UPDATE_DATE') || data.get('LAST_UPDATE') || null,
     checked: new Date().toISOString(),
   };
   return {

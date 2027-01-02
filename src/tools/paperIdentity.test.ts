@@ -12,7 +12,7 @@ const base = {
   authors: [],
   hasFullText: false,
 };
-test('version and identifier conflicts stay visible across provider bridges', () => {
+void test('version and identifier conflicts stay visible across provider bridges', () => {
   const [native] = normalizeArxiv(
     '<feed><entry><id>http://arxiv.org/abs/1234.5678v2</id><title>Study</title></entry></feed>',
   );
@@ -62,7 +62,7 @@ test('version and identifier conflicts stay visible across provider bridges', ()
     2,
   );
 });
-test('dated requests preserve dates and reject missing, invalid or future captures', () => {
+void test('dated requests preserve dates and reject missing, invalid or future captures', () => {
   const cutoff = '2026-12-15T00:00:00Z',
     retrievedAt = '2026-12-30T00:00:00Z',
     snapshotAt = '2026-12-14T01:00:00Z';
@@ -81,7 +81,7 @@ test('dated requests preserve dates and reject missing, invalid or future captur
   assert.equal(datedCapture(cutoff, retrievedAt, cutoff).available, true);
   assert.throws(() => datedCapture('invalid', retrievedAt, snapshotAt));
 });
-test('monitor baselines, failed checks and unchanged pages do not open reviews', () => {
+void test('monitor baselines, failed checks and unchanged pages do not open reviews', () => {
   assert.equal(
     needsReview({ provider: 'manual', previous: 'a'.repeat(64), current: 'a'.repeat(64) }),
     false,

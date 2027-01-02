@@ -23,8 +23,8 @@ const other =
 async function verify(offline: boolean) {
   const fetchLocal = globalThis.fetch;
   if (offline)
-    globalThis.fetch = async () => {
-      throw new Error('Unexpected network request on restart');
+    globalThis.fetch = () => {
+      return Promise.reject(new Error('Unexpected network request on restart'));
     };
   register(source, {
     description: 'Local verification fixture',
@@ -32,16 +32,16 @@ async function verify(offline: boolean) {
     freshness: 'static',
     ingestPolicy: 'attribution',
     homepage: 'https://example.org/library',
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
-    async read(id) {
-      return {
+    read(id) {
+      return Promise.resolve({
         title: id,
         authors: ['Fixture'],
         text: id === 'bees' ? passage : other,
         truncated: id === 'partial',
-      };
+      });
     },
   });
   const server = createServer();

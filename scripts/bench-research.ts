@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
+import { createFixtureServer } from './fixture-http.ts';
 
 type Work = { id: string; text: string };
 type Task = {
@@ -40,7 +40,7 @@ async function replay(task: Task) {
     tokens = 0,
     round = 0;
   const seen: Work[] = [];
-  const server = createServer(async (req, res) => {
+  const server = createFixtureServer(async (req, res) => {
     let body = '';
     for await (const piece of req) body += piece;
     const prompt: string = JSON.parse(body).messages[0].content;

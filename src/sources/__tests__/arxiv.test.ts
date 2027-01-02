@@ -6,7 +6,7 @@ import { arxivSearch, normalizeArxiv } from '../arxiv.ts';
 
 const xml = readFileSync(path.resolve(process.cwd(), 'eval/fixtures/arxiv-search.xml'), 'utf8');
 
-test('arXiv title search uses one encoded phrase and preserves result identity', async (t) => {
+void test('arXiv title search uses one encoded phrase and preserves result identity', async (t) => {
   const requests: URL[] = [];
   t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
     requests.push(new URL(input instanceof Request ? input.url : String(input)));
@@ -34,7 +34,7 @@ test('arXiv title search uses one encoded phrase and preserves result identity',
   assert.equal(requests.length, 3);
 });
 
-test('unquoted topics and incomplete or embedded quotes keep the original request', async (t) => {
+void test('unquoted topics and incomplete or embedded quotes keep the original request', async (t) => {
   const requests: string[] = [];
   t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
     requests.push(input instanceof Request ? input.url : String(input));
@@ -74,8 +74,10 @@ test('unquoted topics and incomplete or embedded quotes keep the original reques
   );
 });
 
-test('a title miss stays empty without a second broad request', async (t) => {
-  const request = t.mock.method(globalThis, 'fetch', async () => new Response('<feed/>'));
+void test('a title miss stays empty without a second broad request', async (t) => {
+  const request = t.mock.method(globalThis, 'fetch', () =>
+    Promise.resolve(new Response('<feed/>')),
+  );
   assert.deepEqual(await arxivSearch('"Known title with no results"'), []);
   assert.equal(request.mock.calls.length, 1);
 });

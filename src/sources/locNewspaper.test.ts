@@ -4,7 +4,7 @@ import { locText } from './culturalReads.ts';
 
 const page =
   '/service/ndnp/khi/batch_khi_bender_ver01/data/sn82016014/00212474198/1919121001/0753.xml';
-test('LOC issue reads check the collection rights and edition before requesting OCR', async (t) => {
+void test('LOC issue reads check the collection rights and edition before requesting OCR', async (t) => {
   const id = 'https://www.loc.gov/item/sn82016014/1919-12-10/ed-1/';
   let rights: string[] = [];
   let segment = page;
@@ -37,7 +37,7 @@ test('LOC issue reads check the collection rights and edition before requesting 
   assert.equal(count, 1);
 });
 
-test('LOC page OCR is tied to the specific issue and segment', async (t) => {
+void test('LOC page OCR is tied to the specific issue and segment', async (t) => {
   const calls = t.mock.method(globalThis, 'fetch', async (input: string) => {
     const url = new URL(String(input));
     assert.equal(url.origin, 'https://tile.loc.gov');
@@ -54,8 +54,8 @@ test('LOC page OCR is tied to the specific issue and segment', async (t) => {
   assert.match(item?.note ?? '', /one historical newspaper page/);
   assert.equal(calls.mock.callCount(), 1);
 });
-test('LOC page reader declines newer and malformed segments before retrieval', async (t) => {
-  const calls = t.mock.method(globalThis, 'fetch', async () => Response.json({}));
+void test('LOC page reader declines newer and malformed segments before retrieval', async (t) => {
+  const calls = t.mock.method(globalThis, 'fetch', () => Promise.resolve(Response.json({})));
   for (const id of [
     page.replace('1919', '1999'),
     page.replace('121001/', '023101/'),
@@ -67,9 +67,9 @@ test('LOC page reader declines newer and malformed segments before retrieval', a
   }
   assert.equal(calls.mock.callCount(), 0);
 });
-test('LOC never returns a different segment when the requested page is missing', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () =>
-    Response.json({ other: { full_text: 'wrong page' } }),
+void test('LOC never returns a different segment when the requested page is missing', async (t) => {
+  t.mock.method(globalThis, 'fetch', () =>
+    Promise.resolve(Response.json({ other: { full_text: 'wrong page' } })),
   );
   assert.equal(await locText(page), undefined);
 });

@@ -49,7 +49,7 @@ async function loadScreen() {
 }
 let screen: ReturnType<typeof loadScreen> | undefined;
 export async function localScore(evidence: string, claim: string) {
-  screen ??= loadScreen().catch((err) => {
+  screen ??= loadScreen().catch((err: unknown) => {
     screen = undefined;
     throw err;
   });

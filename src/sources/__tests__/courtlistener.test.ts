@@ -8,7 +8,7 @@ const fixture = JSON.parse(
   readFileSync(path.resolve(process.cwd(), 'eval/fixtures/courtlistener-search.json'), 'utf8'),
 );
 
-test('v4 nested opinion identifiers prefer the lead and skip unreadable clusters', () => {
+void test('v4 nested opinion identifiers prefer the lead and skip unreadable clusters', () => {
   const rows = normalizeCourtlistener({
     count: 3,
     results: [

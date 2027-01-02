@@ -19,9 +19,13 @@ if (process.argv[2] === 'fixture') {
   writeFileSync('eval/fixtures/zotero-input.json', JSON.stringify(originals, null, 2) + '\n');
   process.exit(0);
 }
-const port = Number(process.argv[2] ?? 1969);
-async function send(path: string, items: unknown) {
-  const r = await fetch(`http://127.0.0.1:${port}/${path}`, {
+const port = process.argv[2] ?? '1969';
+if (!/^\d{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535)
+  throw Error('Invalid local Zotero port');
+async function send(path: 'import' | 'export?format=csljson', items: unknown) {
+  const endpoint = new URL(path, 'http://127.0.0.1/');
+  endpoint.port = port;
+  const r = await fetch(endpoint, {
     method: 'POST',
     headers: { 'content-type': path === 'import' ? 'text/plain' : 'application/json' },
     redirect: 'error',

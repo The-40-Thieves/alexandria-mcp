@@ -409,14 +409,14 @@ const rawFields = {
     .describe('Pinned hosted embedding deployment revision for a private index.'),
   ALEXANDRIA_RESEARCH_CLIENT_DAILY_USD: z
     .string()
-    .regex(/^(?:0|[1-9]\d{0,5})(?:\.\d{1,9})?$/)
+    .regex(/^(?:0|[1-9]\d{0,5}|0\.\d{1,9}|[1-9]\d{0,5}\.\d{1,9})$/)
     .optional()
     .describe(
       'Daily gross US dollar ceiling per operator-assigned client. Zero allows free calls only.',
     ),
   ALEXANDRIA_RESEARCH_DEPLOYMENT_DAILY_USD: z
     .string()
-    .regex(/^(?:0|[1-9]\d{0,5})(?:\.\d{1,9})?$/)
+    .regex(/^(?:0|[1-9]\d{0,5}|0\.\d{1,9}|[1-9]\d{0,5}\.\d{1,9})$/)
     .optional()
     .describe('Daily gross US dollar ceiling across callers sharing this SQLite ledger.'),
   ALEXANDRIA_RESEARCH_HOST_USD: z

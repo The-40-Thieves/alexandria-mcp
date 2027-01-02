@@ -14,7 +14,7 @@ function sampleBytes(): Uint8Array {
   return new Uint8Array(readFileSync(path.resolve(process.cwd(), 'eval/fixtures/sample.pdf')));
 }
 
-test('PDF limits bound page requests and cleanup, including blank and malformed pages', async () => {
+void test('PDF limits bound page requests and cleanup, including blank and malformed pages', async () => {
   const seen: number[] = [];
   const cleaned: number[] = [];
   const doc = {
@@ -55,16 +55,16 @@ test('PDF limits bound page requests and cleanup, including blank and malformed 
   assert.deepEqual(cleaned, seen);
 });
 
-test('PDF boundary preserves UTF-16 and distinguishes exact completion from omitted pages', async () => {
+void test('PDF boundary preserves UTF-16 and distinguishes exact completion from omitted pages', async () => {
   const doc = {
     numPages: 1,
-    async getPage() {
-      return {
+    getPage() {
+      return Promise.resolve({
         async getTextContent() {
           return { items: [{ str: 'a🌍' }] };
         },
         cleanup() {},
-      };
+      });
     },
   };
   const read = (maxTextChars: number) => readPdfPages(doc, { maxPages: 2, maxTextChars });

@@ -28,7 +28,7 @@ function chunk(text: string, i = 0, doc = 'book'): Chunk {
   };
 }
 const vector = (i = 0) => Array.from({ length: 768 }, (_, j) => Number(i === j));
-test('refresh reuses moved inputs, replaces stale chunks and keeps both indexes consistent', async (t) => {
+void test('refresh reuses moved inputs, replaces stale chunks and keeps both indexes consistent', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'alex-revision-'));
   const env = { ...process.env };
   t.after(() => {
@@ -47,11 +47,11 @@ test('refresh reuses moved inputs, replaces stale chunks and keeps both indexes 
     description: 'fixture',
     freshness: 'static',
     supportsIngest: true,
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
-    async read() {
-      throw Error('offline');
+    read() {
+      return Promise.reject(Error('offline'));
     },
   });
   const db = await localStore();
@@ -93,8 +93,8 @@ test('refresh reuses moved inputs, replaces stale chunks and keeps both indexes 
       initial,
       {
         dimensions: 768,
-        async embed() {
-          throw Error('offline');
+        embed() {
+          return Promise.reject(Error('offline'));
         },
       },
       ns,

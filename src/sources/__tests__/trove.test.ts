@@ -9,7 +9,7 @@ function fixture(name: string) {
   return readFileSync(path.resolve(process.cwd(), `eval/fixtures/${name}.json`), 'utf8');
 }
 
-test('registry fetches fresh Trove search and read results on every request', async (t) => {
+void test('registry fetches fresh Trove search and read results on every request', async (t) => {
   const env = { ...process.env };
   t.after(() => {
     process.env = env;

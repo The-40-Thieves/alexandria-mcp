@@ -8,7 +8,7 @@ import { register } from '../sources/registry.ts';
 import { requestContext } from '../utils/http.ts';
 import { readPassage, searchPassages } from './passages.ts';
 
-test('passage references validate revision, context, policy and private access', async (t) => {
+void test('passage references validate revision, context, policy and private access', async (t) => {
   const old = { ...process.env };
   const dir = mkdtempSync(join(tmpdir(), 'passage-'));
   t.after(() => {
@@ -27,11 +27,11 @@ test('passage references validate revision, context, policy and private access',
     description: 'test',
     supportsIngest: true,
     freshness: 'static' as const,
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
-    async read() {
-      throw Error('offline');
+    read() {
+      return Promise.reject(Error('offline'));
     },
   };
   register(source, adapter);

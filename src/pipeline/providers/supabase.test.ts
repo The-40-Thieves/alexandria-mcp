@@ -46,8 +46,8 @@ test('SupabaseVectorStoreProvider', async (t) => {
       eq() {
         return this;
       },
-      async limit() {
-        return { data: null, error: { code: 'unavailable' } };
+      limit() {
+        return Promise.resolve({ data: null, error: { code: 'unavailable' } });
       },
       async rpc() {
         calls++;

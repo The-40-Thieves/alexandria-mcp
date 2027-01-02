@@ -12,6 +12,8 @@ export async function archivedRead(id: string, cutoff: string, collection: strin
   if (!/^CC-MAIN-\d{4}-\d{2}$/.test(collection)) throw Error('Invalid Common Crawl collection');
   datedCapture(cutoff, new Date().toISOString());
   const page = new URL(id);
+  const labels = page.hostname.split('.');
+  const tld = labels.pop() ?? '';
   if (
     !/^https?:$/.test(page.protocol) ||
     page.port ||
@@ -19,7 +21,9 @@ export async function archivedRead(id: string, cutoff: string, collection: strin
     page.password ||
     page.search ||
     page.hash ||
-    !/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(page.hostname) ||
+    !labels.length ||
+    !/^[a-z]{2,63}$/.test(tld) ||
+    labels.some((label) => !/^[a-z0-9-]{1,63}$/.test(label)) ||
     !/^[/a-z0-9._~-]+$/i.test(page.pathname)
   )
     throw Error('Use a simple public HTTP(S) URL without parameters.');

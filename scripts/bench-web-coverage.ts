@@ -30,7 +30,10 @@ for (const [index, [catalog, query, id]] of targets.entries()) {
     if (catalog === 'arxiv')
       return (
         /^(www\.)?arxiv\.org$/i.test(u.hostname) &&
-        u.pathname.replace(/^\/(?:html|pdf|abs)\//, '').replace(/(?:v\d+)?(?:\.pdf)?$/, '') === id
+        u.pathname
+          .replace(/^\/(?:html|pdf|abs)\//, '')
+          .replace(/\.pdf$/, '')
+          .replace(/v\d+$/, '') === id
       );
     return (
       /^(www\.)?gutenberg\.org$/i.test(u.hostname) &&

@@ -15,7 +15,7 @@ const proposal = (
   quote = fact,
   stance: Proposal['stance'] = 'support',
 ): Proposal => ({ claim: fact, citation, quote, stance, objective: 0 });
-test('only corroborated current claims retire an objective and a contradiction reopens it', () => {
+void test('only corroborated current claims retire an objective and a contradiction reopens it', () => {
   const docs = [passage('a'), passage('b')];
   const first = revise(['measurement'], [], [proposal(1)], docs, 1);
   assert.equal(first.claims[0].status, 'supported');
@@ -41,7 +41,7 @@ test('only corroborated current claims retire an objective and a contradiction r
   docs[1].text = 'An amended finding.';
   assert.equal(revise(['measurement'], resolved.claims, [], docs, 6).coverage[0], false);
 });
-test('missing, ambiguous and fabricated anchors and reused work IDs never confirm', () => {
+void test('missing, ambiguous and fabricated anchors and reused work IDs never confirm', () => {
   const docs = [passage('a'), passage('b', fact + fact)];
   const result = revise(
     ['measurement', 'unanswered'],
@@ -56,7 +56,7 @@ test('missing, ambiguous and fabricated anchors and reused work IDs never confir
   assert.equal(result.claims[0].evidence.length, 1);
 });
 
-test('low trust dissent remains visible without overturning independent corroboration', () => {
+void test('low trust dissent remains visible without overturning independent corroboration', () => {
   const docs = [passage('a'), passage('b'), passage('c', 'Birch recorded 7 units.')];
   docs[2].grade = { tier: 'D', signals: { sourceTier: 4, fullTextVerified: false } };
   const clean = revise(['measurement'], [], [proposal(1), proposal(2)], docs, 1);

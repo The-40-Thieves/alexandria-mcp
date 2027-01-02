@@ -20,7 +20,8 @@ export async function graphPool<T extends LibraryResult & { score: number }>(
       !p.fullText &&
       ((p.doi && /^10\.\d{4,9}\/\S+$/i.test(p.doi)) ||
         /^10\.\d{4,9}\/\S+$/i.test(p.id) ||
-        (p.source === 'arxiv' && /^(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?$/i.test(p.id)) ||
+        (p.source === 'arxiv' &&
+          /^(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})$/i.test(p.id.replace(/v\d+$/i, ''))) ||
         (p.source === 'openalex' && /^(?:https:\/\/openalex.org\/)?W\d+$/i.test(p.id))),
   );
   const { results: found, links, failures } = await expand(seeds, Math.min(10, limit), read);
@@ -40,7 +41,7 @@ export async function graphPool<T extends LibraryResult & { score: number }>(
   };
   for (const [i, p] of direct.entries()) {
     add(p);
-    const linked = results[i];
+    const linked = results.at(i);
     if (linked) add({ ...linked, score: p.score / 2 });
   }
   for (const p of results.slice(direct.length)) add({ ...p, score: 0 });

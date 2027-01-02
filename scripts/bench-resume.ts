@@ -2,7 +2,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +9,7 @@ import { register } from '../src/sources/registry.ts';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { inspectResearch, searchResearch } from '../src/tools/researchMemory.ts';
 import { researchMeter, reserveResearchCall } from '../src/utils/researchBudget.ts';
+import { createFixtureServer } from './fixture-http.ts';
 
 const fixture = JSON.parse(readFileSync('eval/memory-v1.json', 'utf8'));
 const question = 'What did Birch record, and where?';
@@ -85,16 +85,16 @@ if (!arm) {
     description: 'Birch',
     supportsIngest: true,
     ingestPolicy: 'allowed',
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
-    async read() {
-      return { title: 'Birch', text: '', authors: [] };
+    read() {
+      return Promise.resolve({ title: 'Birch', text: '', authors: [] });
     },
   });
   const queries: string[] = [];
   const seen: number[] = [];
-  const chat = createServer(async (req, res) => {
+  const chat = createFixtureServer(async (req, res) => {
     let body = '';
     for await (const piece of req) body += piece;
     const [system, user] = JSON.parse(body).messages.map((m: { content: string }) => m.content);

@@ -11,15 +11,17 @@ import {
   webEngine,
 } from './openweb.ts';
 
-test('Exa sends a search objective and scopes the optional key to the Exa header', async (t) => {
+void test('Exa sends a search objective and scopes the optional key to the Exa header', async (t) => {
   const env = { ...process.env };
   t.after(() => {
     process.env = env;
   });
   process.env.ALEXANDRIA_WEB_SEARCH = 'exa';
-  const calls = t.mock.method(pool, 'call', async (..._args: Parameters<typeof pool.call>) => ({
-    text: 'Title: One\nURL: https://example.com/a',
-  }));
+  const calls = t.mock.method(pool, 'call', (..._args: Parameters<typeof pool.call>) =>
+    Promise.resolve({
+      text: 'Title: One\nURL: https://example.com/a',
+    }),
+  );
   for (const key of ['local-sentinel', '']) {
     process.env.EXA_API_KEY = key;
     assert.equal((await webCandidates('book', 2)).length, 1);
@@ -34,7 +36,7 @@ test('Exa sends a search objective and scopes the optional key to the Exa header
   }
 });
 
-test('catalog objectives are selective and leave the actual query unchanged', async (t) => {
+void test('catalog objectives are selective and leave the actual query unchanged', async (t) => {
   const env = { ...process.env };
   t.after(() => {
     process.env = env;
@@ -62,7 +64,7 @@ test('catalog objectives are selective and leave the actual query unchanged', as
   }
 });
 
-test('Web egress is selected explicitly and never auto-routes a failed private query', (t) => {
+void test('Web egress is selected explicitly and never auto-routes a failed private query', (t) => {
   const previous = { ...process.env };
   t.after(() => {
     process.env = previous;
@@ -77,7 +79,7 @@ test('Web egress is selected explicitly and never auto-routes a failed private q
   process.env.ALEXANDRIA_WEB_SEARCH = 'unrecognized';
   assert.throws(webEngine, /Unknown/);
 });
-test('only structured public result headers become candidates and snippets stay out of evidence', () => {
+void test('only structured public result headers become candidates and snippets stay out of evidence', () => {
   const raw = [
     'Title: Alpha\nURL: https://example.org/a#top\nHighlights:\nURL: https://elsewhere.test',
     'Title: Bad\nURL: file:///private',
@@ -93,7 +95,7 @@ test('only structured public result headers become candidates and snippets stay 
   assert.ok(rows.every((r) => !r.fullText));
 });
 
-test('canonical reads coalesce, return independent copies, expire at 60 seconds and retry failures', async () => {
+void test('canonical reads coalesce, return independent copies, expire at 60 seconds and retry failures', async () => {
   let time = 1000,
     count = 0;
   const read = pageReader(
@@ -116,7 +118,7 @@ test('canonical reads coalesce, return independent copies, expire at 60 seconds 
   await assert.rejects(read(url), /outage/);
   assert.equal((await read(url)).text, 'Version 4');
 });
-test('query-ranked reads replace failures and duplicate content within the cap', async () => {
+void test('query-ranked reads replace failures and duplicate content within the cap', async () => {
   const rows = Array.from({ length: 6 }, (_, i) => ({
     source: 'searxng',
     id: 'https://example.org/' + i,

@@ -61,7 +61,7 @@ function restart() {
     ),
   );
 }
-test('local evidence admission, atomic interrupted saves, restart, retry and immutable records', (t) => {
+void test('local evidence admission, atomic interrupted saves, restart, retry and immutable records', (t) => {
   const env = { ...process.env };
   const root = mkdtempSync(join(tmpdir(), 'alex-memory-'));
   t.after(() => {
@@ -79,11 +79,11 @@ test('local evidence admission, atomic interrupted saves, restart, retry and imm
       supportsIngest: true,
       ingestPolicy: name === 'restricted' ? 'forbidden' : 'attribution',
       homepage: 'https://example.org',
-      async search() {
-        return [];
+      search() {
+        return Promise.resolve([]);
       },
-      async read() {
-        return { title: 'Same title', authors: [], text };
+      read() {
+        return Promise.resolve({ title: 'Same title', authors: [], text });
       },
     });
   const run = makeRun(docs);

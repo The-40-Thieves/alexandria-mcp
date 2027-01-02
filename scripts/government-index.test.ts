@@ -45,7 +45,7 @@ function clusters(urls: string[]) {
   return groups;
 }
 
-test('six public Government Index queries return the expected first record', () => {
+void test('six public Government Index queries return the expected first record', () => {
   assert.deepEqual(
     rows.map((r) => record(r.urls[0])),
     [
@@ -61,7 +61,7 @@ test('six public Government Index queries return the expected first record', () 
   assert.equal(record(rows[4].urls[1]), undefined);
 });
 
-test('Roe points to one CourtListener cluster and two distinct opinions', () => {
+void test('Roe points to one CourtListener cluster and two distinct opinions', () => {
   const urls = rows[2].urls;
   const result = clusters([...urls, ...urls]);
   assert.equal(result.size, 1);

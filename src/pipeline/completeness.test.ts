@@ -6,7 +6,28 @@ import type { Chunk } from '../types.ts';
 import { chunkSemantic, indexText, ingestText } from './index.ts';
 
 const meta = { source: 'gutenberg', sourceId: 'book', title: 'Book', authors: [] };
-test('bounded chunks preserve paragraphs, Unicode, headings and ordinal data', () => {
+void test('paragraphs on either side of both chunk limits retain their text', () => {
+  for (const words of [349, 350, 351]) {
+    const body = 'tree '.repeat(words).trim() + '\n\noak';
+    const chunks = chunkSemantic(body, meta);
+    assert.equal(chunks.length, words === 349 ? 1 : 2);
+    assert.equal(
+      chunks
+        .map((c) => c.text)
+        .join(' ')
+        .replace(/\s+/g, ' '),
+      body.replace(/\s+/g, ' '),
+    );
+  }
+  for (const size of [4095, 4096, 4097]) {
+    const body = 'z'.repeat(size);
+    const chunks = chunkSemantic(body, meta);
+    assert.equal(chunks.length, size <= 4096 ? 1 : 2);
+    assert.equal(chunks.map((c) => c.text).join(''), body);
+  }
+});
+
+void test('bounded chunks preserve paragraphs, Unicode, headings and ordinal data', () => {
   for (const [body, separator] of [
     ['first '.repeat(1000).trim(), ' '],
     ['文字📚'.repeat(3000), ''],
@@ -40,18 +61,20 @@ test('bounded chunks preserve paragraphs, Unicode, headings and ordinal data', (
   }
 });
 
-test('guarded Gutenberg read keeps previews separate from complete index and ingest inputs', async (t) => {
+void test('guarded Gutenberg read keeps previews separate from complete index and ingest inputs', async (t) => {
   const adapter = getAdapter('gutenberg');
   let book = '';
-  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) =>
-    String(input).includes('gutendex')
-      ? Response.json({
-          title: 'Book',
-          authors: [],
-          languages: ['en'],
-          formats: { 'text/plain': 'https://example.org/book' },
-        })
-      : new Response(book),
+  t.mock.method(globalThis, 'fetch', (input: RequestInfo | URL) =>
+    Promise.resolve(
+      String(input).includes('gutendex')
+        ? Response.json({
+            title: 'Book',
+            authors: [],
+            languages: ['en'],
+            formats: { 'text/plain': 'https://example.org/book' },
+          })
+        : new Response(book),
+    ),
   );
   for (const size of [200000, 200001, 241609]) {
     const id = String(size);
@@ -78,16 +101,16 @@ test('guarded Gutenberg read keeps previews separate from complete index and ing
       {
         embedder: {
           dimensions: 1,
-          async embed(texts) {
-            return texts.map(() => [1]);
+          embed(texts) {
+            return Promise.resolve(texts.map(() => [1]));
           },
         },
         store: {
-          async query() {
-            return [];
+          query() {
+            return Promise.resolve([]);
           },
-          async isDuplicate() {
-            return false;
+          isDuplicate() {
+            return Promise.resolve(false);
           },
           async upsert(chunks) {
             saved.push(...chunks);
@@ -102,21 +125,28 @@ test('guarded Gutenberg read keeps previews separate from complete index and ing
     assert.equal((await adapter.read(id)).text?.length, 200000);
   }
 });
-test('a flagged partial or inconsistent source can retry the same ID', async () => {
+void test('a flagged partial or inconsistent source can retry the same ID', async () => {
   const adapter = {
     ...getAdapter('gutenberg'),
-    async read() {
-      return { title: 'Book', authors: [], text: 'prefix', truncated: true, charCount: 6 };
+    read() {
+      return Promise.resolve({
+        title: 'Book',
+        authors: [],
+        text: 'prefix',
+        truncated: true,
+        charCount: 6,
+      });
     },
   };
   await assert.rejects(readForIndex(adapter, 'book'), /truncated/);
-  adapter.read = async () => ({
-    title: 'Book',
-    authors: [],
-    text: 'prefix',
-    truncated: false,
-    charCount: 10,
-  });
+  adapter.read = () =>
+    Promise.resolve({
+      title: 'Book',
+      authors: [],
+      text: 'prefix',
+      truncated: false,
+      charCount: 10,
+    });
   await assert.rejects(readForIndex(adapter, 'book'), /truncated/);
   adapter.read = async () => ({
     title: 'Book',

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fastArticle, rankWeb } from './nativeCore.ts';
 
-test('native and WASM fallback order, bounded web IDs and deduplication', () => {
+void test('native and WASM fallback order, bounded web IDs and deduplication', () => {
   const body = 'chapter '.repeat(100);
   assert.equal(
     fastArticle(

@@ -1,13 +1,13 @@
 // Optional inference runner. Dependencies and pinned weights live outside the checkout.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { checkClaims } from '../src/utils/claimCheck.ts';
 import { cutoff, passes, summary, type Trial } from './citation-calibration.ts';
+import { createFixtureServer } from './fixture-http.ts';
 
 const root = process.env.ALEX_EVAL_RUNTIME;
 if (!root) throw Error('Set ALEX_EVAL_RUNTIME to the local model directory.');
@@ -39,7 +39,7 @@ const clean = (s: string) =>
     .replace(/[^\p{L}\p{N}]/gu, '');
 const rows: Trial[] = [];
 let generated = '';
-const server = createServer(async (req, res) => {
+const server = createFixtureServer(async (req, res) => {
   let body = '';
   for await (const b of req) body += b;
   const system: string = JSON.parse(body).messages[0].content;
@@ -107,8 +107,10 @@ async function titleControls(set: 'controls' | 'confirm') {
         answer,
         [{ n: 1, title: source.title }],
         [{ n: 1, text: passage }],
-        async () =>
-          new Map([[0, { supported: score > threshold, strengthWarranted: score > threshold }]]),
+        () =>
+          Promise.resolve(
+            new Map([[0, { supported: score > threshold, strengthWarranted: score > threshold }]]),
+          ),
       );
       assert.equal(verdicts.length, 1);
       assert.equal(verdicts[0].sentence, answer);

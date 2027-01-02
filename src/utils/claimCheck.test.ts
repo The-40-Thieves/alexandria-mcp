@@ -2,8 +2,23 @@ import assert from 'node:assert/strict';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import test from 'node:test';
 import type { Citation } from '../tools/libraryAnswer.ts';
+import { endsWithMarkers, quotedTitleClaims } from './citationTitle.ts';
 import { checkClaims } from './claimCheck.ts';
 import { localReview, needsScopeReview, verifyLocal } from './localVerifier.ts';
+
+void test('quoted titles keep embedded punctuation and grouped citations', () => {
+  const first = 'The exact title is \u201cWhy? A. B.\u201d [1, 2][3].';
+  const second = 'This work is entitled "A + B" [4]';
+  const claims = [...quotedTitleClaims('Earlier. ' + first + ' ' + second)];
+  assert.deepEqual(
+    claims.map((c) => c.sentence),
+    [first, second],
+  );
+  assert.deepEqual([...quotedTitleClaims('Title: "Missing marker" [1,' + ' 2,'.repeat(2000))], []);
+  assert.equal(endsWithMarkers(' [1, 2] [3].'), true);
+  assert.equal(endsWithMarkers(' [1, 2] retained text'), false);
+  assert.equal(endsWithMarkers(' [1234]'), false);
+});
 
 interface FakeServer {
   url: string;
@@ -11,13 +26,13 @@ interface FakeServer {
   close(): Promise<void>;
 }
 
-test('one missing cited source cannot borrow support from another', async () => {
+void test('one missing cited source cannot borrow support from another', async () => {
   const v = await checkClaims(
     'A conditional effect was reported [1][2].',
     [{ n: 1 }, { n: 2 }],
     [{ n: 1, text: 'A conditional effect was reported.' }],
-    async () => {
-      throw Error('missing evidence should not be judged');
+    () => {
+      return Promise.reject(Error('missing evidence should not be judged'));
     },
   );
   assert.equal(v.length, 1);
@@ -73,7 +88,7 @@ function startFakeChatServer(decide: ChatHandler): Promise<FakeServer> {
   });
 }
 
-test('local scope review requires matching excerpts when it flags a broader claim', async (t) => {
+void test('local scope review requires matching excerpts when it flags a broader claim', async (t) => {
   const prior = process.env;
   const initial = { comparison: 'same topic', entailed: true, qualificationsPreserved: true };
   const broader = { sourceWords: 'some groups', claimWords: 'all groups', change: 'broader' };
@@ -108,7 +123,7 @@ test('local scope review requires matching excerpts when it flags a broader clai
   assert.ok(!needsScopeReview('The title is Some Groups', claim));
   assert.equal(await localReview(evidence, claim), 'NO');
   for (let i = 0; i < 2; i++) {
-    const result = await verifyLocal(evidence, claim, async () => 1);
+    const result = await verifyLocal(evidence, claim, () => Promise.resolve(1));
     assert.equal(result.supported, false);
     assert.match(result.note ?? '', /matching excerpts/);
   }

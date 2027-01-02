@@ -3,7 +3,7 @@ import test from 'node:test';
 import { getAdapter } from './registry.ts';
 import './culturalReads.ts';
 
-test('HathiTrust joins each volume to its own record and keeps reader rights separate from API access', async (t) => {
+void test('HathiTrust joins each volume to its own record and keeps reader rights separate from API access', async (t) => {
   t.mock.method(globalThis, 'fetch', async (url: string) => {
     assert.equal(String(url), 'https://catalog.hathitrust.org/api/volumes/full/lccn/12016406.json');
     return Response.json({

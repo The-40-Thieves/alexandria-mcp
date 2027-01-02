@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { europeanaText } from './culturalReads.ts';
 
-test('Europeana requires a matching, independently licensed full page', async (t) => {
+void test('Europeana requires a matching, independently licensed full page', async (t) => {
   const mark = 'http://creativecommons.org/publicdomain/mark/1.0/';
   const base = 'https://iiif.europeana.eu/presentation/7/example';
   const resource = 'https://api.europeana.eu/fulltext/7/example/p1';

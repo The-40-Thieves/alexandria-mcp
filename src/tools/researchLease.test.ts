@@ -13,7 +13,7 @@ import { editResearch } from './researchEdit.ts';
 import { acquireResearch, releaseResearch } from './researchLease.ts';
 import { inspectResearch, saveResearch } from './researchMemory.ts';
 
-test('reservation ownership, expiration, projected snapshots and bounded retention', () => {
+void test('reservation ownership, expiration, projected snapshots and bounded retention', () => {
   const db = new DatabaseSync(':memory:');
   try {
     restore(db, empty);
@@ -55,7 +55,7 @@ test('reservation ownership, expiration, projected snapshots and bounded retenti
     db.close();
   }
 });
-test('replays, telemetry, cancellation and forgetting preserve the private boundary', async (t) => {
+void test('replays, telemetry, cancellation and forgetting preserve the private boundary', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'research-retry-'));
   const prior = { ...process.env };
   const metrics: unknown[] = [];

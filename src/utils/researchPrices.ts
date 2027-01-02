@@ -5,15 +5,15 @@ import { config } from '../config.ts';
 export const PRICE_VERSION = '2026-12-30.2';
 export const MAX_COMPLETION = 4096;
 const browserPerMs = 25;
-const rates: Record<string, readonly [number, number]> = {
+const rates = new Map<string, readonly [number, number]>([
   // Use the higher long-context standard tier for the full call.
-  'gpt-6-luna': [200, 750],
-  'text-embedding-3-small': [20, 0],
-  'text-embedding-3-large': [130, 0],
-  '@cf/meta/llama-3.1-8b-instruct-fp8-fast': [45, 384],
-};
+  ['gpt-6-luna', [200, 750]],
+  ['text-embedding-3-small', [20, 0]],
+  ['text-embedding-3-large', [130, 0]],
+  ['@cf/meta/llama-3.1-8b-instruct-fp8-fast', [45, 384]],
+]);
 export type Quote = { service: string; reserve: number | null; rates?: readonly [number, number] };
-const usdPattern = /^(?:0|[1-9]\d{0,5})(?:\.\d{1,9})?$/;
+const usdPattern = /^(?:0|[1-9]\d{0,5}|0\.\d{1,9}|[1-9]\d{0,5}\.\d{1,9})$/;
 export function nanos(usd: string) {
   if (!usdPattern.test(usd)) throw Error('Invalid budget amount');
   const [whole, fraction = ''] = usd.split('.');
@@ -22,7 +22,7 @@ export function nanos(usd: string) {
 function override(host: string): number | null {
   const json = config.ALEXANDRIA_RESEARCH_HOST_USD;
   if (!json) return null;
-  let map: Record<string, unknown>;
+  let map: unknown;
   try {
     map = JSON.parse(json);
   } catch {
@@ -30,9 +30,10 @@ function override(host: string): number | null {
   }
   if (!map || typeof map !== 'object' || Array.isArray(map))
     throw Error('Invalid host pricing configuration');
-  if (!Object.hasOwn(map, host)) return null;
-  if (typeof map[host] !== 'string') throw Error('Expected decimal USD strings for host prices');
-  return nanos(map[host]);
+  const price = Object.getOwnPropertyDescriptor(map, host)?.value;
+  if (price === undefined) return null;
+  if (typeof price !== 'string') throw Error('Expected decimal USD strings for host prices');
+  return nanos(price);
 }
 
 export function modelQuote(
@@ -47,7 +48,7 @@ export function modelQuote(
   const trusted = cf
     ? ['api.cloudflare.com', 'gateway.ai.cloudflare.com'].includes(host)
     : host === 'api.openai.com';
-  const rate = trusted && Object.hasOwn(rates, model) ? rates[model] : undefined;
+  const rate = trusted ? rates.get(model) : undefined;
   if (!rate || embedding !== (rate[1] === 0)) return { service, reserve: override(host) };
   // A conservative UTF-8 byte bound plus framing space for the two plain text messages.
   const bytes = Buffer.byteLength(JSON.stringify(input)) + 256;
@@ -73,7 +74,8 @@ export function httpQuote(url: string, headers?: HeadersInit, remote = false): Q
   if (remote) return { service: 'remote-mcp', reserve: override(host) };
   if (
     host === 'api.firecrawl.dev' &&
-    /^\/v2\/search\/research\/papers(?:\/[^/]+(?:\/similar)?)?$/.test(path)
+    (path === '/v2/search/research/papers' ||
+      /^\/v2\/search\/research\/papers\/[^/]+(?:\/similar)?$/.test(path))
   )
     return { service: 'firecrawl-research', reserve: 0 };
   if (host === 'api.openalex.org') {

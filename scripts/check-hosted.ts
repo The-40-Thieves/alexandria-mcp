@@ -143,6 +143,10 @@ export async function checkHosted(fetchLocal: typeof fetch, privateText: string)
     process.env = env;
     await client.close();
     app.closeAllConnections();
-    await new Promise<void>((resolve) => app.close(() => resolve()));
+    await new Promise<void>((resolve) =>
+      app.close(() => {
+        resolve();
+      }),
+    );
   }
 }

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from time import perf_counter
@@ -90,9 +91,10 @@ def main():
     parser.add_argument("--model-port", type=int)
     parser.add_argument("--summary", action="store_true")
     args = parser.parse_args()
-    assert align("😀 Zebra wins.", "Zebra wins.") == [3, 14]
-    assert align("A cat. A cat.", "A cat.") is None
-    assert align("One red car.", "One blue car.") is None
+    if (align("\U0001f600 Zebra wins.", "Zebra wins.") != [3, 14]
+            or align("A cat. A cat.", "A cat.") is not None
+            or align("One red car.", "One blue car.") is not None):
+        raise ValueError("Evidence range validation failed")
     for path in args.pdf:
         start = perf_counter()
         result = grobid(path, args.grobid_port)
@@ -103,8 +105,11 @@ def main():
             p["textHash"] = hashlib.sha256(p["text"].encode()).hexdigest()
         if args.model_port:
             paragraphs[0]["candidates"] = propose(paragraphs[0]["text"], args.model_port)
+            node = shutil.which("node")
+            if not node:
+                raise FileNotFoundError("Node.js required for evidence validation")
             checked = subprocess.run(
-                ["node", str(Path(__file__).with_name("bench-spans.ts"))],
+                [node, str(Path(__file__).with_name("bench-spans.ts"))],
                 input=json.dumps({"pdfHash": result["pdfHash"], "paragraph": paragraphs[0]}),
                 encoding="utf8", check=True, capture_output=True, timeout=20)
             result["reviewCandidates"] = json.loads(checked.stdout)

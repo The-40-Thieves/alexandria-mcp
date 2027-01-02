@@ -55,7 +55,7 @@ function setup(t: TestContext) {
     }
   };
 }
-test('parallel identical misses dispatch once, repeated search hits cache under an exhausted paid allowance', async (t) => {
+void test('parallel identical misses dispatch once, repeated search hits cache under an exhausted paid allowance', async (t) => {
   const spent = setup(t);
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async () => {
@@ -69,8 +69,8 @@ test('parallel identical misses dispatch once, repeated search hits cache under 
       await fetchWithRetry(oa);
       return [{ source: 'priced-test', title: 'Birch', id: '1', authors: [], hasFullText: false }];
     },
-    async read() {
-      throw Error('unexpected read');
+    read() {
+      return Promise.reject(Error('unexpected read'));
     },
   });
   const m = meter();
@@ -85,7 +85,7 @@ test('parallel identical misses dispatch once, repeated search hits cache under 
   assert.equal(spent(), 1000000);
 });
 
-test('nonpersistent ledgers fail closed and overrun is charged and stops dispatch', (t) => {
+void test('nonpersistent ledgers fail closed and overrun is charged and stops dispatch', (t) => {
   const spent = setup(t);
   const file = process.env.ALEXANDRIA_RESEARCH_LEDGER;
   process.env.ALEXANDRIA_RESEARCH_LEDGER = ':memory:';
@@ -100,7 +100,7 @@ test('nonpersistent ledgers fail closed and overrun is charged and stops dispatc
   });
   assert.equal(spent(), 1100000);
 });
-test('integer prices cover singleton, filter, search, rerank, basic search and unknown services', (t) => {
+void test('integer prices cover singleton, filter, search, rerank, basic search and unknown services', (t) => {
   setup(t);
   assert.equal(nanos('0.000000001'), 1);
   for (const v of ['-1', '1.0000000001', '1e-7', 'NaN']) assert.throws(() => nanos(v));
@@ -126,7 +126,7 @@ test('integer prices cover singleton, filter, search, rerank, basic search and u
   process.env.ALEXANDRIA_RESEARCH_HOST_USD = '{"example.invalid":"0.0002"}';
   assert.equal(httpQuote('https://example.invalid/data').reserve, 200000);
 });
-test('two processes share one last deployment reservation without overdrawing a client', async (t) => {
+void test('two processes share one last deployment reservation without overdrawing a client', async (t) => {
   const spent = setup(t);
   researchMeter.run(meter(), () => reserveResearchCall(price));
   assert.throws(
@@ -149,7 +149,7 @@ test('two processes share one last deployment reservation without overdrawing a 
   assert.equal(spent(), 2_000_000);
   assert.equal(Number(spent('client:two')) + Number(spent('client:three')), 1_000_000);
 });
-test('reconciliation is idempotent and accounts for observed browser and OpenAlex usage without logging inputs', async (t) => {
+void test('reconciliation is idempotent and accounts for observed browser and OpenAlex usage without logging inputs', async (t) => {
   const spent = setup(t);
   process.env.ALEXANDRIA_RESEARCH_CLIENT_DAILY_USD = '0.002';
   const logs: string[] = [];
@@ -159,13 +159,12 @@ test('reconciliation is idempotent and accounts for observed browser and OpenAle
       logs.push(line);
     },
   };
-  t.mock.method(
-    globalThis,
-    'fetch',
-    async () =>
+  t.mock.method(globalThis, 'fetch', () =>
+    Promise.resolve(
       new Response('{}', {
         headers: { 'X-RateLimit-Credits-Used': '2', 'X-Browser-Ms-Used': '4000' },
       }),
+    ),
   );
   const m = meter();
   await researchMeter.run(m, async () => {
@@ -186,7 +185,7 @@ test('reconciliation is idempotent and accounts for observed browser and OpenAle
   assert.match(logs.join(''), /free/);
   assert.doesNotMatch(logs.join(''), /fixture-secret|birch|https:/);
 });
-test('429 and ambiguous paid failures retain reservations and never retry paid transport', async (t) => {
+void test('429 and ambiguous paid failures retain reservations and never retry paid transport', async (t) => {
   const spent = setup(t);
   let attempts = 0;
   t.mock.method(globalThis, 'fetch', async () => {
@@ -206,7 +205,7 @@ test('429 and ambiguous paid failures retain reservations and never retry paid t
   assert.equal(attempts, 2);
   assert.equal(spent(), 2_000_000);
 });
-test('hosted embeddings and capped completion settle reported units and missing usage retains its reserve', async (t) => {
+void test('hosted embeddings and capped completion settle reported units and missing usage retains its reserve', async (t) => {
   const spent = setup(t);
   Object.assign(process.env, {
     ALEXANDRIA_RESEARCH_CLIENT_DAILY_USD: '0.02',

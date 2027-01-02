@@ -13,11 +13,11 @@ function normalize(input: string) {
       'pmcid:$1',
     )
     .replace(/^openalex:https?:\/\/openalex\.org\//, 'openalex:');
-  if (
-    /^(?:doi:10\.\d{4,9}\/\S+|pmid:\d+|pmcid:pmc\d+|arxiv:(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?|openalex:w\d+|firecrawl:\d+)$/.test(
-      v,
-    )
-  )
+  if (v.startsWith('arxiv:')) {
+    const base = v.slice(6).replace(/v\d+$/, '');
+    return /^(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})$/.test(base) ? v : undefined;
+  }
+  if (/^(?:doi:10\.\d{4,9}\/\S+|pmid:\d+|pmcid:pmc\d+|openalex:w\d+|firecrawl:\d+)$/.test(v))
     return v;
   return undefined;
 }

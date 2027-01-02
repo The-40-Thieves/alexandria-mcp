@@ -3,7 +3,7 @@ import test from 'node:test';
 import { pinned, readTex, sections } from '../sources/arxivTex.ts';
 import { rankPapers } from './localRecommend.ts';
 
-test('TeX inclusion, equations and versioned excerpts', async (t) => {
+void test('TeX inclusion, equations and versioned excerpts', async (t) => {
   const raw = String.raw`\documentclass{article}\begin{document}\section{First}A\input{nested/a}\end{document}`;
   const id = pinned('https://arxiv.org/pdf/1706.03762v2.pdf');
   const p = sections(
@@ -30,7 +30,7 @@ test('TeX inclusion, equations and versioned excerpts', async (t) => {
   assert.equal(calls, 2);
   assert.throws(() => sections(id, new Map()), /No supported/);
 });
-test('local recommendation excludes duplicate and seed with explainable ranking', () => {
+void test('local recommendation excludes duplicate and seed with explainable ranking', () => {
   const papers = [
     'bee pollination flowers',
     'bee garden flowers',

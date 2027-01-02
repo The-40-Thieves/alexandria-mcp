@@ -21,11 +21,11 @@ register(source, {
   description: 'fixture',
   freshness: 'static',
   supportsIngest: true,
-  async search() {
-    return [];
+  search() {
+    return Promise.resolve([]);
   },
-  async read() {
-    throw Error('offline');
+  read() {
+    return Promise.reject(Error('offline'));
   },
 });
 const timed = async <T>(run: () => Promise<T>) => {
@@ -101,8 +101,8 @@ try {
   closeLocalStore();
   const cached = resolve('data');
   assert.ok(existsSync(join(cached, 'models/nomic-ai')));
-  globalThis.fetch = async () => {
-    throw Error('Network disabled');
+  globalThis.fetch = () => {
+    return Promise.reject(Error('Network disabled'));
   };
   // Load the cached embedder only while the model root is selected. All DB writes stay in temp.
   const { embedLocal } = await import('../src/pipeline/providers/local.ts');

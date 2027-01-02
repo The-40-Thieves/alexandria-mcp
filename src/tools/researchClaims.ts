@@ -176,10 +176,13 @@ export function revise(
     }),
   }));
   for (const p of proposals) {
-    const doc = passages[p.citation - 1];
+    const doc =
+      Number.isInteger(p.citation) && p.citation > 0 ? passages.at(p.citation - 1) : undefined;
     const start = doc?.text.indexOf(p.quote) ?? -1;
     if (
       !doc?.current ||
+      !Number.isInteger(p.objective) ||
+      p.objective < 0 ||
       p.objective >= objectives.length ||
       start < 0 ||
       (p.stance === 'support' &&

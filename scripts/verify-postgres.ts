@@ -2,7 +2,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
-import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +10,7 @@ import { OpenAIEmbeddingProvider } from '../src/pipeline/providers/openai.ts';
 import { PostgresVectorStore } from '../src/pipeline/providers/postgres.ts';
 import { SqliteVectorStore } from '../src/pipeline/providers/sqlite.ts';
 import type { Chunk } from '../src/types.ts';
+import { createFixtureServer } from './fixture-http.ts';
 
 const url = process.env.ALEXANDRIA_TEST_POSTGRES;
 if (!url) throw new Error('Set ALEXANDRIA_TEST_POSTGRES to a disposable migrated database');
@@ -18,7 +18,7 @@ const root = mkdtempSync(join(tmpdir(), 'alex-profiles-'));
 process.env.ALEXANDRIA_LOCAL_DIR = root;
 delete process.env.OPENAI_API_KEY;
 delete process.env.EMBEDDING_PROVIDER;
-const fake = createServer(async (req, res) => {
+const fake = createFixtureServer(async (req, res) => {
   let raw = '';
   for await (const data of req) raw += data;
   const inputs = JSON.parse(raw).input as string[];

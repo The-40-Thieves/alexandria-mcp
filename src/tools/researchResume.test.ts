@@ -81,17 +81,17 @@ async function call(args: Record<string, unknown>) {
     await server.close();
   }
 }
-test('fresh MCP clients can inspect and reuse only current local evidence', async (t) => {
+void test('fresh MCP clients can inspect and reuse only current local evidence', async (t) => {
   const root = setup(t);
   register(source, {
     description: 'Birch',
     supportsIngest: true,
     ingestPolicy: 'allowed',
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
-    async read() {
-      return { text, authors: [], title: 'Birch' };
+    read() {
+      return Promise.resolve({ text, authors: [], title: 'Birch' });
     },
   });
   const when = new Date(Date.now() - 1000).toISOString();
@@ -182,7 +182,7 @@ test('fresh MCP clients can inspect and reuse only current local evidence', asyn
   );
 });
 
-test('no eligible cache entry falls back to public metadata without synthesis or a paid call', async (t) => {
+void test('no eligible cache entry falls back to public metadata without synthesis or a paid call', async (t) => {
   setup(t);
   process.env.ALEXANDRIA_RESEARCH_CLIENT_DAILY_USD = '0';
   process.env.OPENAI_API_KEY = 'fake-test-key';
@@ -232,7 +232,7 @@ test('no eligible cache entry falls back to public metadata without synthesis or
   assert.match(result.warnings.join(' '), /Coverage reduced/);
 });
 
-test('research reservations isolate clients, roll back denied requests and cap concurrent attempts', async (t) => {
+void test('research reservations isolate clients, roll back denied requests and cap concurrent attempts', async (t) => {
   const root = setup(t);
   const retry = {
     maxCalls: 1,
@@ -278,7 +278,7 @@ test('research reservations isolate clients, roll back denied requests and cap c
   process.env.ALEXANDRIA_RESEARCH_LEDGER = root;
   await assert.rejects(attempt(), /budget/);
 });
-test('historic corrections, rechecks and preview-bound erasure survive reopening', async (t) => {
+void test('historic corrections, rechecks and preview-bound erasure survive reopening', async (t) => {
   const dir = setup(t);
   let phase = 0;
   register(source, {
@@ -323,7 +323,7 @@ test('historic corrections, rechecks and preview-bound erasure survive reopening
   await review({ op: 'forget', confirm: (await review({ op: 'preview_forget' })).confirm });
   assert.deepEqual(searchResearch(question), []);
 });
-test('Crossref notices keep both providers, dates, missing status and duplicates distinct', async (t) => {
+void test('Crossref notices keep both providers, dates, missing status and duplicates distinct', async (t) => {
   const doi = '10.1234/test';
   let type = 'correction';
   t.mock.method(globalThis, 'fetch', async () => {
@@ -342,7 +342,7 @@ test('Crossref notices keep both providers, dates, missing status and duplicates
   assert.equal((await reviewDoi(doi, { retracted: false })).status, 'unknown');
 });
 
-test('matching investigations are isolated, duplicates consolidate, interrupted saves can be erased', async (t) => {
+void test('matching investigations are isolated, duplicates consolidate, interrupted saves can be erased', async (t) => {
   const dir = setup(t);
   register(source, {
     description: 'Birch',
@@ -406,7 +406,7 @@ test('matching investigations are isolated, duplicates consolidate, interrupted 
   assert.equal(inspectResearch('duplicate').claims.length, 2);
 });
 
-test('forget traverses corrected descendants, clears anchors and preserves unrelated records', async (t) => {
+void test('forget traverses corrected descendants, clears anchors and preserves unrelated records', async (t) => {
   setup(t);
   register(source, {
     description: 'Test',
@@ -448,7 +448,7 @@ test('forget traverses corrected descendants, clears anchors and preserves unrel
   }
   assert.equal(inspectResearch('unrelated').claims[0].text, text);
 });
-test('a forgotten tag no longer generates private recommendations', async (t) => {
+void test('a forgotten tag no longer generates private recommendations', async (t) => {
   setup(t);
   register(source, {
     description: 'Test',
@@ -499,7 +499,7 @@ test('a forgotten tag no longer generates private recommendations', async (t) =>
   }
 });
 
-test('a bounded recheck does not reuse unknown evidence, and a new objection survives clients', async (t) => {
+void test('a bounded recheck does not reuse unknown evidence, and a new objection survives clients', async (t) => {
   setup(t);
   const conflict = 'Birch recorded 9 units.';
   let calls = 0;
@@ -556,7 +556,7 @@ test('a bounded recheck does not reuse unknown evidence, and a new objection sur
   assert.equal(again.checkpoint.claims[0].evidence[2].effective, '2024-03-01T00:00:00Z');
   assert.match(again.checkpoint.remaining[0], /conflicting/i);
 });
-test('explicit local change reviews preserve prior evidence, are idempotent and cannot revive forgotten records', async (t) => {
+void test('explicit local change reviews preserve prior evidence, are idempotent and cannot revive forgotten records', async (t) => {
   setup(t);
   register(source, {
     description: 'test',
@@ -600,7 +600,7 @@ test('explicit local change reviews preserve prior evidence, are idempotent and 
     await assert.rejects(editResearch(run, event), /unavailable/);
   }
 });
-test('replay public change statuses through MCP review, history and erasure', async (t) => {
+void test('replay public change statuses through MCP review, history and erasure', async (t) => {
   setup(t);
   register(source, {
     description: 'test',

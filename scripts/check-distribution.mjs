@@ -36,7 +36,7 @@ for (const path of paths) {
 const count = readFileSync('docs/sources.md', 'utf8').match(/^(\d+) sources across /m)?.[1];
 assert.ok(count);
 for (const surface of [pkg, desktop, registry, plugin])
-  assert.match(surface.description, new RegExp(`\\b${count}\\b`));
+  assert.ok(surface.description.split(/\W+/).includes(count));
 assert.ok(readFileSync('skills/alexandria/SKILL.md', 'utf8').includes(`npx -y ${pkg.name}`));
 console.log(
   pkg.name,

@@ -39,14 +39,16 @@ for (let i = 0; i < 24; i++) {
   for (const conflict of [false, true]) {
     const memo = conflict ? bad : mention;
     const start = performance.now();
-    const expanded = await graphPool(direct, 3, async ({ source, id, direction }) => ({
-      seed: { source, id },
-      direction,
-      results:
-        id === lead.id && direction === (i % 2 ? 'citations' : 'references')
-          ? [i % 4 === 0 ? other : link]
-          : [],
-    }));
+    const expanded = await graphPool(direct, 3, ({ source, id, direction }) =>
+      Promise.resolve({
+        seed: { source, id },
+        direction,
+        results:
+          id === lead.id && direction === (i % 2 ? 'citations' : 'references')
+            ? [i % 4 === 0 ? other : link]
+            : [],
+      }),
+    );
     const ms = performance.now() - start;
     for (const mode of ['direct', 'graph', 'trust', 'stance', 'links']) {
       const pool = mode === 'direct' ? direct : expanded.ranked;

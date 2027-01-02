@@ -32,7 +32,7 @@ function chunk(source: string, ordinal = 0): Chunk {
   };
 }
 
-test('local defaults, hosted compatibility and empty corpus avoid model downloads', async (t) => {
+void test('local defaults, hosted compatibility and empty corpus avoid model downloads', async (t) => {
   const original = { ...process.env };
   const root = mkdtempSync(join(tmpdir(), 'alex-empty-'));
   t.after(() => {
@@ -48,11 +48,11 @@ test('local defaults, hosted compatibility and empty corpus avoid model download
     description: 'Fixture',
     supportsIngest: true,
     freshness: 'static',
-    async read() {
-      return { title: 'Item', authors: [] };
+    read() {
+      return Promise.resolve({ title: 'Item', authors: [] });
     },
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
   });
   assert.deepEqual(resolveConfig(), { embedding: 'local', vectorStore: 'sqlite' });
@@ -77,7 +77,7 @@ test('local defaults, hosted compatibility and empty corpus avoid model download
   assert.throws(() => resolveConfig(), /Incompatible providers/);
 });
 
-test('local writes are atomic across retry, reopen and duplicate checks', async (t) => {
+void test('local writes are atomic across retry, reopen and duplicate checks', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'alex-sqlite-'));
   const file = join(root, 'test.sqlite');
   let db = new SqliteVectorStore(file);
@@ -102,9 +102,11 @@ test('local writes are atomic across retry, reopen and duplicate checks', async 
   assert.deepEqual(await db.query(vector(0), 1, { sources: ['missing'] }), []);
 });
 
-test('expired vectors and text are removed together and may be re-ingested', async (t) => {
+void test('expired vectors and text are removed together and may be re-ingested', async (t) => {
   const db = new SqliteVectorStore(':memory:');
-  t.after(() => db.close());
+  t.after(() => {
+    db.close();
+  });
   const entry = chunk('timed');
   const now = Date.now();
   const clock = t.mock.method(Date, 'now', () => now);
@@ -119,9 +121,11 @@ test('expired vectors and text are removed together and may be re-ingested', asy
   assert.equal((await db.query(vector(3), 2)).length, 1);
 });
 
-test('refuses an incompatible model even at equal dimensions', (t) => {
+void test('refuses an incompatible model even at equal dimensions', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'alex-compat-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
   const file = join(root, 'test.sqlite');
   new SqliteVectorStore(file).close();
   const raw = new DatabaseSync(file);
@@ -130,7 +134,7 @@ test('refuses an incompatible model even at equal dimensions', (t) => {
   assert.throws(() => new SqliteVectorStore(file), /re-ingest/);
 });
 
-test('ingestion retains the end of a document beyond the read preview limit', async (t) => {
+void test('ingestion retains the end of a document beyond the read preview limit', async (t) => {
   const db = new SqliteVectorStore(':memory:');
   t.after(() => db.close());
   const body =
@@ -141,8 +145,8 @@ test('ingestion retains the end of a document beyond the read preview limit', as
   assert.ok(text.length > 200000);
   const embedder = {
     dimensions: DIMENSIONS,
-    async embed(texts: string[]) {
-      return texts.map((s) => vector(s.includes('Final marker') ? 2 : 1));
+    embed(texts: string[]) {
+      return Promise.resolve(texts.map((s) => vector(s.includes('Final marker') ? 2 : 1)));
     },
   };
   const report = await ingestText(

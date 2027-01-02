@@ -21,8 +21,8 @@ import {
 // Only the previously recorded, public benchmark is read. Never call a hosted judge.
 process.env.ALEXANDRIA_LOCAL_DIR = resolve('data');
 process.env.ALEXANDRIA_STATE_DB = ':memory:';
-globalThis.fetch = async () => {
-  throw Error('Network disabled for offline replay');
+globalThis.fetch = () => {
+  return Promise.reject(Error('Network disabled for offline replay'));
 };
 const root = process.argv[2];
 const read = (name: string) => readFileSync(join(root, 'decisions-' + name), 'utf8');

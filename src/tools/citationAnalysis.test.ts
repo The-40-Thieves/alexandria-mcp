@@ -12,7 +12,7 @@ const mixed = Array.from({ length: 20 }, (_, i) => ({
   ...(i % 5 === 0 ? { doi: '10.1000/' + i, withdrawn: true } : {}),
   ...(i % 5 === 1 ? { reporter: '12 F.3d 3' } : {}),
 }));
-test('mixed CSL export preserves twenty distinct metadata records and legal fields', () => {
+void test('mixed CSL export preserves twenty distinct metadata records and legal fields', () => {
   const rows = bibliography(mixed);
   assert.equal(rows.length, 20);
   assert.equal(rows[0].record.DOI, '10.1000/0');
@@ -24,7 +24,7 @@ test('mixed CSL export preserves twenty distinct metadata records and legal fiel
   for (const [i, r] of rows.entries())
     assert.equal(JSON.parse(JSON.stringify(r.record)).title, mixed[i].title);
 });
-test('passage stance preserves evidence and graph edges survive deduplication and errors', async () => {
+void test('passage stance preserves evidence and graph edges survive deduplication and errors', async () => {
   for (const [input, expected] of [
     ['This confirms Lee', 'supporting'],
     ['Did not replicate Lee', 'contrasting'],

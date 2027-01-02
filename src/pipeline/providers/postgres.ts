@@ -1,6 +1,14 @@
 import { Client } from 'pg';
 import type { Chunk, ChunkMetadata, VectorQueryHit, VectorStoreProvider } from '../../types.ts';
 
+// pg-protocol startup fields are NUL-terminated. Reject raw controls before
+// URL normalization, and encoded NULs before pg decodes any connection field.
+export function validatePostgresUrl(connection: string) {
+  if (connection.includes('%00') || [...connection].some((ch) => ch.charCodeAt(0) < 32))
+    throw new Error('Invalid ALEXANDRIA_DATABASE_URL');
+  return connection;
+}
+
 export interface IndexProfile {
   model: string;
   width: number;
@@ -23,7 +31,7 @@ export class PostgresVectorStore implements VectorStoreProvider {
     if (!library.trim() || !profile.model || ![768, 1536].includes(profile.width))
       throw new Error('Invalid library or model profile');
     try {
-      const url = new URL(connection);
+      const url = new URL(validatePostgresUrl(connection));
       if (
         !['postgresql:', 'postgres:'].includes(url.protocol) ||
         !url.hostname ||

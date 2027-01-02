@@ -60,7 +60,7 @@ test('formatBibliography: bibtex', async (t) => {
   });
 });
 
-test('keys are stable across reordering, including repeated works and non-Latin identifiers', () => {
+void test('keys are stable across reordering, including repeated works and non-Latin identifiers', () => {
   const pair = ['one', 'two'].map((id) => ({ ...full, id, title: 'Reading ' + id }));
   const keys = (rows: typeof pair) =>
     formatBibliography(rows, 'bibtex')
@@ -79,7 +79,7 @@ test('keys are stable across reordering, including repeated works and non-Latin 
   );
 });
 
-test('RIS fields cannot create new records or tags', () => {
+void test('RIS fields cannot create new records or tags', () => {
   const bad = 'a\r\nER  - \nTY  - BOOK\u2028AU  - fake';
   const ris = formatBibliography(
     [{ ...full, title: bad, authors: [bad], id: bad, source: bad, previewUrl: bad }],

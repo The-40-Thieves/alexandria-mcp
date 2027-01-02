@@ -1474,7 +1474,7 @@ export function createHttpApp(preview?: {
   // the hand-wired NodeStreamableHTTPServerTransport it replaces did; a
   // 2026-07-28 `server/discover` probe or per-request envelope now also
   // succeeds against the same endpoint.
-  const mcpHandler = createMcpHandler((_ctx) => (preview ? preview.server() : createServer()), {
+  const mcpHandler = createMcpHandler(() => (preview ? preview.server() : createServer()), {
     legacy: 'stateless',
     onerror: (err) => log.error({ err: err.message }, 'mcp handler error'),
   });

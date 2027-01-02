@@ -5,7 +5,7 @@ import { observation as readObservation } from './sdmxObservation.ts';
 import './patentsStats.ts';
 import { europeanaText, locText } from './culturalReads.ts';
 
-test('versioned dataflows and patent records keep stable keys, titles and policy', async (t) => {
+void test('versioned dataflows and patent records keep stable keys, titles and policy', async (t) => {
   const before = { ...process.env };
   t.after(() => {
     process.env = before;
@@ -57,7 +57,7 @@ test('versioned dataflows and patent records keep stable keys, titles and policy
     assert.equal(read.metadataOnly, true);
   }
 });
-test('restricted manifests do not trigger text retrieval', async (t) => {
+void test('restricted manifests do not trigger text retrieval', async (t) => {
   let allow = false;
   let reads = 0;
   t.mock.method(globalThis, 'fetch', async (input: string) => {
@@ -87,7 +87,7 @@ test('restricted manifests do not trigger text retrieval', async (t) => {
   assert.equal((await europeanaText('/1/a', 'fixture'))?.text, 'Transcript');
 });
 
-test('exact annual SDMX reads validate every dimension, version, year, units and source vintage', async (t) => {
+void test('exact annual SDMX reads validate every dimension, version, year, units and source vintage', async (t) => {
   const key = 'obs:IMF.RES/WEO/9.0.0/USA.NGDP_RPCH.A/2022';
   const h =
     'STRUCTURE_ID,COUNTRY,INDICATOR,FREQUENCY,TIME_PERIOD,OBS_VALUE,UNIT,COUNTRY_UPDATE_DATE,COMMENT';
@@ -137,7 +137,7 @@ test('exact annual SDMX reads validate every dimension, version, year, units and
   assert.equal(JSON.parse(o.note ?? '{}').unit, 'PA');
   assert.equal(JSON.parse(o.note ?? '{}').sourceUpdated, null);
 });
-test('patent adapters reject missing credentials before transport and never follow a redirect', async (t) => {
+void test('patent adapters reject missing credentials before transport and never follow a redirect', async (t) => {
   const env = { ...process.env };
   t.after(() => {
     process.env = env;
@@ -152,16 +152,21 @@ test('patent adapters reject missing credentials before transport and never foll
     ['epo', 'EPO_OPS_TOKEN'],
   ]) {
     const calls = requests;
-    delete process.env[key];
-    await assert.rejects(getAdapter(source).search('solar', 1), new RegExp(key));
+    if (source === 'uspto') delete process.env.USPTO_API_KEY;
+    else delete process.env.EPO_OPS_TOKEN;
+    await assert.rejects(
+      getAdapter(source).search('solar', 1),
+      (err: unknown) => err instanceof Error && err.message.includes(key),
+    );
     assert.equal(requests, calls);
-    process.env[key] = 'fixture';
+    if (source === 'uspto') process.env.USPTO_API_KEY = 'fixture';
+    else process.env.EPO_OPS_TOKEN = 'fixture';
     await assert.rejects(getAdapter(source).search('solar', 1), /Redirect refused/);
     assert.equal(requests, calls + 1);
   }
 });
 
-test('local patent credentials are resolved per operation and withheld from results', async (t) => {
+void test('local patent credentials are resolved per operation and withheld from results', async (t) => {
   const before = { ...process.env };
   t.after(() => {
     process.env = before;

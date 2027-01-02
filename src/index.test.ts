@@ -500,7 +500,7 @@ for (const [framing, header, body] of [
   ['Content-Length', 'Content-Length: 10485760', 'x'.repeat(150 * 1024)],
   ['chunked', 'Transfer-Encoding: chunked', `19001\r\n${'x'.repeat(100 * 1024 + 1)}\r\n`],
 ] as const) {
-  test(`oversized unfinished POST (${framing}) gets the 413 envelope before close`, async (t) => {
+  void test(`oversized unfinished POST (${framing}) gets the 413 envelope before close`, async (t) => {
     const server = createHttpApp().listen(0);
     await new Promise<void>((resolve) => server.once('listening', resolve));
     const port = (server.address() as AddressInfo).port;
@@ -510,12 +510,16 @@ for (const [framing, header, body] of [
     let data = '';
     try {
       await new Promise<void>((resolve, reject) => {
-        socket.setTimeout(2000, () => reject(new Error('server did not close the connection')));
+        socket.setTimeout(2000, () => {
+          reject(new Error('server did not close the connection'));
+        });
         socket.on('data', (chunk) => {
           data += chunk.toString();
         });
         socket.once('error', reject);
-        socket.once('close', () => resolve());
+        socket.once('close', () => {
+          resolve();
+        });
         socket.write(
           `POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n${header}\r\n\r\n`,
         );

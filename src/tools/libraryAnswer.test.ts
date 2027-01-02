@@ -94,7 +94,7 @@ function allSupportedVerifyDecide(body: { messages: Array<{ role: string; conten
 // registered, without needing an embeddings key.
 const TOKEN = 'zzftestcorpus';
 
-test('the synthesis prompt keeps weak dissent separate from the strong excerpt', async (t) => {
+void test('the synthesis prompt keeps weak dissent separate from the strong excerpt', async (t) => {
   const prev = { ...process.env };
   t.after(() => {
     process.env = prev;

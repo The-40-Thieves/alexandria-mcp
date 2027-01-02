@@ -32,11 +32,11 @@ register(source, {
   description: 'Measurements',
   freshness: 'static',
   supportsIngest: true,
-  async search() {
-    return [];
+  search() {
+    return Promise.resolve([]);
   },
-  async read() {
-    throw Error('offline');
+  read() {
+    return Promise.reject(Error('offline'));
   },
 });
 try {

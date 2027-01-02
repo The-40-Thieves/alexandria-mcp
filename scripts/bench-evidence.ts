@@ -37,7 +37,7 @@ async function oa(filter: string) {
 }
 function doi(row: LibraryResult) {
   const a = [row.id, ...(row.identifiers ?? [])].find((i) =>
-    /^arxiv:\d{4}\.\d{4,5}(v\d+)?$/i.test(i),
+    /^arxiv:\d{4}\.\d{4,5}$/i.test(i.replace(/v\d+$/i, '')),
   );
   return (a ? '10.48550/arxiv.' + a.slice(6).replace(/v\d+$/i, '') : row.doi)?.toLowerCase();
 }
@@ -130,7 +130,8 @@ async function run() {
     }
   }
 }
-run().catch((e) => {
+run().catch((cause: unknown) => {
+  const e = cause instanceof Error ? cause : new Error('provider unavailable');
   console.error(
     'Trial stopped',
     e.name,

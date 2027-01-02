@@ -7,7 +7,7 @@ const { version, models, rows, ...recorded } = JSON.parse(
   readFileSync('eval/fixtures/citation-scores-v1.json', 'utf8'),
 );
 const trials: Trial[] = rows;
-test('recorded calibration and failures reproduce from work-disjoint public pairs', () => {
+void test('recorded calibration and failures reproduce from work-disjoint public pairs', () => {
   assert.equal(version, 1);
   assert.equal(models.length, 2);
   const works: { title: string; id: string; category: string }[] = JSON.parse(
@@ -33,7 +33,7 @@ test('recorded calibration and failures reproduce from work-disjoint public pair
   assert.equal(recorded.test.misses.n, 12);
   assert.equal(recorded.guard.rank, 12);
 });
-test('held-out data cannot tune the cutoff and ties abstain', () => {
+void test('held-out data cannot tune the cutoff and ties abstain', () => {
   const before = cutoff(trials);
   const ties = trials.map((r) => (r.split === 'test' ? { ...r, score: before.threshold } : r));
   assert.deepEqual(cutoff(ties), before);

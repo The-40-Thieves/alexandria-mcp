@@ -10,7 +10,7 @@ import {
   wilson,
 } from './audit-metrics.ts';
 
-test('paired retrieval metrics count a work once and penalize missing results', () => {
+void test('paired retrieval metrics count a work once and penalize missing results', () => {
   assert.deepEqual(metrics(['a', 'a', 'b'], ['a', 'b']), { recall5: 1, ndcg10: 1 });
   assert.deepEqual(metrics([], ['a']), { recall5: 0, ndcg10: 0 });
   assert.ok(metrics(['b', 'a'], ['a']).ndcg10 < 1);
@@ -21,7 +21,7 @@ test('paired retrieval metrics count a work once and penalize missing results', 
   assert.deepEqual(paired([1, 1]).ci95, [1, 1]);
 });
 
-test('review calibration uses development works only and sampling does not use labels', () => {
+void test('review calibration uses development works only and sampling does not use labels', () => {
   const works = Array.from({ length: 100 }, (_, i) => String(i));
   const rows: Decision[] = works.map((work) => ({
     work,

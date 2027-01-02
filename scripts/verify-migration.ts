@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { Client } from 'pg';
 import { closeLocalStore, localStore } from '../src/pipeline/providers/index.ts';
 import { corpusPath, LOCAL_INDEX_ID } from '../src/pipeline/providers/local.ts';
+import { validatePostgresUrl } from '../src/pipeline/providers/postgres.ts';
 import { register } from '../src/sources/registry.ts';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { readPassage, searchPassages } from '../src/tools/passages.ts';
@@ -19,6 +20,7 @@ import { migrate } from './migrate.ts';
 
 const url = process.env.ALEXANDRIA_TEST_POSTGRES;
 if (!url) throw Error('Disposable PostgreSQL connection required');
+validatePostgresUrl(url);
 const client = new Client({ connectionString: url });
 try {
   await client.connect();
@@ -46,11 +48,11 @@ register(source, {
   supportsIngest: true,
   freshness: 'static',
   ingestPolicy: 'allowed',
-  async search() {
-    return [];
+  search() {
+    return Promise.resolve([]);
   },
-  async read() {
-    return { text, title: 'Birch', authors: [] };
+  read() {
+    return Promise.resolve({ text, title: 'Birch', authors: [] });
   },
 });
 try {
@@ -145,10 +147,13 @@ try {
     expected,
   );
   assert.equal((await readPassage(ref)).text, text);
-  assert.deepEqual(await privateMemory(true, async () => inspectResearch(runId)), checkpoint);
+  assert.deepEqual(
+    await privateMemory(true, () => Promise.resolve(inspectResearch(runId))),
+    checkpoint,
+  );
   await privateMemory(true, () => editResearch(runId, { op: 'tag', tags: ['forest'] }));
   process.env.ALEXANDRIA_LIBRARY = randomUUID();
-  assert.deepEqual(await privateMemory(true, async () => searchResearch('Birch')), []);
+  assert.deepEqual(await privateMemory(true, () => Promise.resolve(searchResearch('Birch'))), []);
   process.env.ALEXANDRIA_LIBRARY = library;
   process.env.ALEXANDRIA_DATABASE_URL = 'postgres://localhost:1/unreachable';
   await assert.rejects(

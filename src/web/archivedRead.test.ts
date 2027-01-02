@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { requestContext } from '../utils/http.ts';
 import { archivedRead } from './archivedRead.ts';
 
-test('isolated dated read returns only exact eligible WARC text and fails closed', async (t) => {
+void test('isolated dated read returns only exact eligible WARC text and fails closed', async (t) => {
   const old = process.env.ALEXANDRIA_OPEN_WEB;
   t.after(() => {
     if (old === undefined) delete process.env.ALEXANDRIA_OPEN_WEB;

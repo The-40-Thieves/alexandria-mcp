@@ -505,7 +505,7 @@ interface OpenAIRequest {
   messages: Array<{ role: string; content: string }>;
 }
 
-test('direct chat and gateway failover use the right wire contract', async (t) => {
+void test('direct chat and gateway failover use the right wire contract', async (t) => {
   const originalEnv = { ...process.env };
   const originalBase = openaiBaseUrlOverride.value;
   t.after(() => {

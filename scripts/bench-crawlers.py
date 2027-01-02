@@ -2,6 +2,8 @@
 import base64
 import json
 import os
+import re
+import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from subprocess import check_output
@@ -44,9 +46,21 @@ class Fixture(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-def run(*cmd, cwd=None):
-    return check_output(cmd, cwd=cwd, timeout=50, encoding="utf8",
-                        env={**os.environ, "CRAWLEE_PERSIST_STORAGE": "false",
+def run(program, *args, cwd=None):
+    if program == "spider":
+        suffix = ".exe" if os.name == "nt" else ""
+        binary = Path("data/2268-target/debug/alexandria-spider-trial" + suffix).resolve(strict=True)
+    elif program in ("node", "docker"):
+        binary = shutil.which(program)
+        if not binary:
+            raise FileNotFoundError(program)
+    else:
+        raise ValueError("Unknown crawler executable")
+    allowed = {"PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "TEMP", "TMP", "APPDATA",
+               "LOCALAPPDATA", "PROGRAMDATA", "DOCKER_HOST", "DOCKER_CONTEXT"}
+    env = {k: v for k, v in os.environ.items() if k.upper() in allowed}
+    return check_output([binary, *args], cwd=cwd, timeout=50, encoding="utf8",
+                        env={**env, "CRAWLEE_PERSIST_STORAGE": "false",
                              "CRAWLEE_LOG_LEVEL": "OFF"}).strip()
 
 
@@ -68,8 +82,7 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         port = str(server.server_port)
         start = perf_counter()
-        binary = Path("data/2268-target/debug/alexandria-spider-trial")
-        check("Spider", json.loads(run(str(binary)+(".exe" if os.name=="nt" else ""), port)), start)
+        check("Spider", json.loads(run("spider", port)), start)
         start = perf_counter()
         js = """
         const { CheerioCrawler } = require('@crawlee/cheerio');
@@ -89,6 +102,8 @@ def main():
                  "node", "-e", "require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html');"
                  "r.end(Buffer.from('" + base64.b64encode(html("/js").encode()).decode() +
                  "','base64'))}).listen(8080,'127.0.0.1');setTimeout(()=>process.exit(),60000)")
+    if not re.fullmatch("[0-9a-f]{64}", origin):
+        raise ValueError("Unexpected fixture container ID")
     try:
         url = "http://127.0.0.1:8080/js"
         rendered = run("docker", "run", "--rm", "--network", "container:"+origin, "-e",

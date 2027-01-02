@@ -23,7 +23,12 @@ import {
   removeCitationMarkers,
   splitSentences,
 } from '../tools/libraryAnswer.ts';
-import { isTitleClaim, quotedTitleClaims, titleMismatch } from './citationTitle.ts';
+import {
+  endsWithMarkers,
+  isTitleClaim,
+  quotedTitleClaims,
+  titleMismatch,
+} from './citationTitle.ts';
 import { verifyLocal } from './localVerifier.ts';
 import { dataBlock, escapeSourceText, UNTRUSTED_DATA_SENTENCE } from './promptData.ts';
 import { chatJSON } from './providers.ts';
@@ -158,9 +163,9 @@ interface Candidate {
 function claimSentences(answer: string) {
   const result: string[] = [];
   let start = 0;
-  for (const match of answer.matchAll(quotedTitleClaims)) {
-    result.push(...splitSentences(answer.slice(start, match.index)), match[1].trim());
-    start = match.index + match[0].length;
+  for (const match of quotedTitleClaims(answer)) {
+    result.push(...splitSentences(answer.slice(start, match.start)), match.sentence);
+    start = match.end;
   }
   return result.concat(splitSentences(answer.slice(start)));
 }
@@ -175,10 +180,7 @@ function localSentences(answer: string) {
       if (part[0].length !== 1) continue;
       const end = part.index + 1;
       // Keep terminal citation markers and dotted abbreviations with the fact.
-      if (
-        /^\s+(?:\[\d{1,3}(?:\s*,\s*\d{1,3})*\]\s*)+(?:$|[.!?])/.test(line.slice(end)) ||
-        /(?:\b[A-Za-z]\.){2}$/.test(line.slice(start, end))
-      )
+      if (endsWithMarkers(line.slice(end)) || /(?:\b[A-Za-z]\.){2}$/.test(line.slice(start, end)))
         continue;
       out.push(line.slice(start, end).trim());
       start = end;
@@ -228,13 +230,12 @@ export async function checkClaims(
         : {}),
   }));
 
-  const judgeableIndexes = candidates
-    .map((_, i) => i)
-    .filter((i) => candidates[i].evidence && !candidates[i].mismatch);
+  const judgeableIndexes = candidates.flatMap((c, i) => (c.evidence && !c.mismatch ? [i] : []));
 
   if (local) {
     for (const idx of judgeableIndexes) {
-      const v = verdicts[idx];
+      const v = verdicts.at(idx);
+      if (!v) throw Error('Missing citation verdict');
       const claim = removeCitationMarkers(v.sentence);
       // A valid reference must not rescue a second, unrelated citation.
       for (const n of v.citations) {

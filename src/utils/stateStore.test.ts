@@ -20,7 +20,7 @@ function tmpDbPath(name: string): string {
   return path.join(fs.mkdtempSync(path.join(tmpRoot, 'state-')), name);
 }
 
-test('Trove results bypass cache and legacy SQLite rows are purged on reopen', () => {
+void test('Trove results bypass cache and legacy SQLite rows are purged on reopen', () => {
   const file = tmpDbPath('trove.db');
   for (const store of [new MemoryStateStore(), new SqliteStateStore(file)]) {
     for (const key of ['trove|example|1', 'read|trove|15']) {
@@ -306,7 +306,9 @@ test('SqliteStateStore', async (t) => {
   await t.test('creates a writable directory with owner-only mode on POSIX', (subtest) => {
     const dir = tmpDbPath('nested');
     const store = new SqliteStateStore(path.join(dir, 'alexandria.db'));
-    subtest.after(() => store.close());
+    subtest.after(() => {
+      store.close();
+    });
     assert.ok(fs.statSync(dir).isDirectory());
     fs.accessSync(dir, fs.constants.R_OK | fs.constants.W_OK);
     if (process.platform !== 'win32') {

@@ -19,7 +19,10 @@ for (const [index, { query, id, catalog }] of targets.entries()) {
       ? /^(www\.)?gutenberg\.org$/i.test(hostname) &&
           pathname.match(/^\/(?:ebooks|files|cache\/epub)\/(\d+)\b/)?.[1] === id
       : /^(www\.)?arxiv\.org$/i.test(hostname) &&
-          pathname.replace(/^\/(?:html|pdf|abs)\//, '').replace(/(?:v\d+)?(?:\.pdf)?$/, '') === id;
+          pathname
+            .replace(/^\/(?:html|pdf|abs)\//, '')
+            .replace(/\.pdf$/, '')
+            .replace(/v\d+$/, '') === id;
   };
   if (!process.argv.includes('--reads-only'))
     for (const targeted of index % 4 < 2 ? [false, true] : [true, false]) {

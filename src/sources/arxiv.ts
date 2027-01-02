@@ -83,7 +83,7 @@ export function normalizeArxiv(xml: string): LibraryResult[] {
 export async function arxivSearch(query: string, limit = 10): Promise<LibraryResult[]> {
   // Only a complete quoted phrase opts into title search. Keep ordinary queries
   // (including embedded quoted phrases) on the original all-field path.
-  const match = /^(?:ti:\s*)?(?:"([^"]+)"|“([^“”"]+)”)$/iu.exec(query.trim());
+  const match = /^(?:"([^"]+)"|“([^“”"]+)”)$/u.exec(query.trim().replace(/^ti:\s*/iu, ''));
   const title = (match?.[1] ?? match?.[2])?.trim().replace(/\s+/gu, ' ');
   const search = title
     ? `ti:${encodeURIComponent(`"${title}"`)}`

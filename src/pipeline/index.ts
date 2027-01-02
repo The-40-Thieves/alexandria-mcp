@@ -99,6 +99,16 @@ export function chunkSemantic(
     currentWords = 0;
   };
 
+  function append(part: string, wordCount: number) {
+    if (
+      currentWords + wordCount > TARGET_CHUNK_WORDS ||
+      currentText.length + part.length + 2 > MAX_CHARS
+    )
+      flush();
+    currentText += (currentText ? '\n\n' : '') + part;
+    currentWords += wordCount;
+  }
+
   for (const para of paragraphs) {
     const trimmed = para.trim();
     if (!trimmed) continue;
@@ -118,16 +128,15 @@ export function chunkSemantic(
       continue;
     }
 
-    for (const part of splitParagraph(trimmed)) {
-      const wordCount = part.split(/\s+/).length;
-      if (
-        currentWords + wordCount > TARGET_CHUNK_WORDS ||
-        currentText.length + part.length + 2 > MAX_CHARS
-      )
-        flush();
-      currentText += (currentText ? '\n\n' : '') + part;
-      currentWords += wordCount;
+    // Ordinary paragraphs need a count, not an array of match objects and offsets.
+    if (trimmed.length <= MAX_CHARS) {
+      const count = trimmed.split(/\s+/).length;
+      if (count <= TARGET_CHUNK_WORDS) {
+        append(trimmed, count);
+        continue;
+      }
     }
+    for (const part of splitParagraph(trimmed)) append(part, part.split(/\s+/).length);
   }
 
   flush();

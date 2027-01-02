@@ -7,7 +7,7 @@ import { catalog, getAdapter } from './registry.ts';
 import './firecrawlResearch.ts';
 import { expandResearch } from '../tools/citationAnalysis.ts';
 
-test('Firecrawl Research uses explicit local, non-ingestible, live reads', async (t) => {
+void test('Firecrawl Research uses explicit local, non-ingestible, live reads', async (t) => {
   const original = process.env.FIRECRAWL_API_KEY;
   t.after(() => {
     if (original === undefined) delete process.env.FIRECRAWL_API_KEY;
@@ -19,7 +19,9 @@ test('Firecrawl Research uses explicit local, non-ingestible, live reads', async
     catalog().some((x) => x.name === name),
     false,
   );
-  assert.throws(() => assertIngestAllowed({ name, ingestPolicy: adapter.ingestPolicy }));
+  assert.throws(() => {
+    assertIngestAllowed({ name, ingestPolicy: adapter.ingestPolicy });
+  });
   const id = 'arxiv:1706.03762',
     paper = {
       paperId: '9988',

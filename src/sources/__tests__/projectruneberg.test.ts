@@ -4,7 +4,7 @@ import { internetClassicsSearch } from '../internetclassics.ts';
 import { runbergSearch } from '../projectruneberg.ts';
 import { getAdapter } from '../registry.ts';
 
-test('Runeberg exposes only individually addressable Norwegian scenes', () => {
+void test('Runeberg exposes only individually addressable Norwegian scenes', () => {
   const all = runbergSearch('  Henrik   IBsen ', 50);
   assert.equal(all.length, 38);
   assert.equal(all[0].language, 'no');
@@ -17,7 +17,7 @@ test('Runeberg exposes only individually addressable Norwegian scenes', () => {
   assert.deepEqual(runbergSearch('Henrik doll', 10), []);
 });
 
-test('Internet Classics exposes verified HTTPS paths and rejects missing books', async () => {
+void test('Internet Classics exposes verified HTTPS paths and rejects missing books', async () => {
   assert.equal(internetClassicsSearch('  ', 10).length, 0);
   assert.equal(internetClassicsSearch('Machiavelli', 10).length, 0);
   assert.equal(internetClassicsSearch('Dante', 10).length, 0);
@@ -28,7 +28,7 @@ test('Internet Classics exposes verified HTTPS paths and rejects missing books',
   await assert.rejects(getAdapter('internetclassics').read('unknown-work'), /Unknown/);
 });
 
-test('readers return the requested passage, never navigation or the wrong title', async (t) => {
+void test('readers return the requested passage, never navigation or the wrong title', async (t) => {
   const responses = new Map<string, string>();
   t.mock.method(globalThis, 'fetch', async (url: RequestInfo | URL) => {
     const key = url instanceof Request ? url.url : String(url);

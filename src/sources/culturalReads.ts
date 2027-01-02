@@ -29,7 +29,7 @@ async function newspaperPage(segment: string, expectedIssue?: string) {
     25000,
     0,
   );
-  const raw = response[segment]?.full_text;
+  const raw = Object.getOwnPropertyDescriptor(response, segment)?.value?.full_text;
   if (typeof raw !== 'string' || !raw.trim()) return;
   return {
     title: 'Chronicling America · ' + issue,
@@ -43,10 +43,9 @@ async function newspaperPage(segment: string, expectedIssue?: string) {
 
 export async function locText(id: string) {
   if (id.startsWith('/service/ndnp/')) return newspaperPage(id);
+  const locator = id.replace(/^https?:\/\/www\.loc\.gov\/(?:item|resource)\//, '');
   const issue =
-    /^(?:https?:\/\/www\.loc\.gov\/(?:item|resource)\/)?(sn\d{8}\/((?:17|18|19)\d{2})-\d{2}-\d{2}\/ed-\d+)\/?(?:\?sp=([1-9]\d{0,3}))?$/.exec(
-      id,
-    );
+    /^(sn\d{8}\/((?:17|18|19)\d{2})-\d{2}-\d{2}\/ed-\d+)\/?(?:\?sp=([1-9]\d{0,3})|)$/.exec(locator);
   if (issue) {
     if (Number(issue[2]) > 1929) return;
     const resource =
@@ -154,7 +153,7 @@ export async function europeanaText(id: string, key: string) {
   let partial = pages.length > 3;
   for (const p of pages.slice(0, 3)) {
     const suffix = p.id?.startsWith(base + '/annopage/') ? p.id.slice(base.length) : '';
-    const match = /^\/annopage\/([\w-]+)(\?lang=[a-z]{2})?$/.exec(suffix);
+    const match = /^\/annopage\/([\w-]+)(\?lang=[a-z]{2}|)$/.exec(suffix);
     if (!match) {
       partial = true;
       continue;
@@ -175,7 +174,7 @@ export async function europeanaText(id: string, key: string) {
         type?: string;
         edmRights?: License;
         value?: string;
-      }>(resource + (match[2] ?? ''), {
+      }>(resource + match[2], {
         headers: { 'X-Api-Key': key, Accept: 'application/ld+json' },
         maxBytes: 500000,
       });

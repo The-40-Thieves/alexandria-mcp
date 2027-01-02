@@ -64,16 +64,16 @@ if (!stage) {
     description: 'Trial',
     supportsIngest: true,
     ingestPolicy: 'allowed',
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
-    async read(id) {
-      return {
+    read(id) {
+      return Promise.resolve({
         title: 'Report',
         authors: [],
         text: docs[Number(id)].text,
         doi: id === '0' ? doi : undefined,
-      };
+      });
     },
   });
   const notice = {
@@ -81,10 +81,12 @@ if (!stage) {
     source: 'retraction-watch',
     updated: { 'date-parts': [[2024, 2, 9]] },
   };
-  globalThis.fetch = async (u) =>
-    String(u).includes('api.openalex.org')
-      ? Response.json({ results: [{ doi, is_retracted: false }] })
-      : Response.json({ message: { DOI: doi, 'updated-by': [notice, notice] } });
+  globalThis.fetch = (u) =>
+    Promise.resolve(
+      String(u).includes('api.openalex.org')
+        ? Response.json({ results: [{ doi, is_retracted: false }] })
+        : Response.json({ message: { DOI: doi, 'updated-by': [notice, notice] } }),
+    );
   if (stage === 'save')
     saveResearch(
       { runId, actor: 'local-stdio', question: 'Measures?', started: observed, objectives, claims },

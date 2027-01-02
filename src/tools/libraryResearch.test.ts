@@ -120,7 +120,7 @@ function fakeAnswer(citationId: string, n: number): LibraryAnswerResult {
   };
 }
 
-test('libraryResearch defaults to no save and persists only admitted claims on opt-in', async (t) => {
+void test('libraryResearch defaults to no save and persists only admitted claims on opt-in', async (t) => {
   const old = { ...process.env };
   const dir = mkdtempSync(join(tmpdir(), 'alex-research-opt-'));
   t.after(() => {
@@ -153,11 +153,11 @@ test('libraryResearch defaults to no save and persists only admitted claims on o
   register('research_fixture', {
     supportsIngest: true,
     description: 'Trial',
-    async read() {
-      return { text: fact, title: 'Trial', authors: [] };
+    read() {
+      return Promise.resolve({ text: fact, title: 'Trial', authors: [] });
     },
-    async search() {
-      return [];
+    search() {
+      return Promise.resolve([]);
     },
   });
   const run = (save?: boolean) =>
@@ -166,16 +166,17 @@ test('libraryResearch defaults to no save and persists only admitted claims on o
       { depth: 1, breadth: 1, runId: 'record-1', save },
       undefined,
       {
-        answerFn: async () => ({
-          ...fakeAnswer('a', 1),
-          citations: [1, 2].map((n) => ({
-            n,
-            id: String(n),
-            title: 'Trial',
-            source: 'research_fixture',
-          })),
-          passages: [1, 2].map((n) => ({ n, text: fact })),
-        }),
+        answerFn: () =>
+          Promise.resolve({
+            ...fakeAnswer('a', 1),
+            citations: [1, 2].map((n) => ({
+              n,
+              id: String(n),
+              title: 'Trial',
+              source: 'research_fixture',
+            })),
+            passages: [1, 2].map((n) => ({ n, text: fact })),
+          }),
       },
     );
   assert.equal((await run()).saved, undefined);
@@ -195,8 +196,8 @@ test('libraryResearch defaults to no save and persists only admitted claims on o
         cancel.abort();
       },
       {
-        answerFn: async () => {
-          throw Error('Cancelled work must not start');
+        answerFn: () => {
+          return Promise.reject(Error('Cancelled work must not start'));
         },
       },
     ),

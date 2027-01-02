@@ -28,7 +28,11 @@ const readSchema = z.object({
 });
 
 function sourceUrl(id: string) {
-  if (/^arxiv:(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z-]+)?\/\d{7})(?:v\d+)?$/i.test(id))
+  if (
+    /^arxiv:(?:\d{4}\.\d{4,5}|[a-z-]+\/\d{7}|[a-z-]+\.[a-z-]+\/\d{7})$/i.test(
+      id.replace(/v\d+$/i, ''),
+    )
+  )
     return 'https://arxiv.org/abs/' + id.slice(6);
   if (/^pmid:\d{1,10}$/i.test(id)) return 'https://pubmed.ncbi.nlm.nih.gov/' + id.slice(5) + '/';
   if (/^pmcid:PMC\d{1,12}$/i.test(id))

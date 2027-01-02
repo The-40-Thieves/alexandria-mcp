@@ -15,7 +15,8 @@ data = json.loads(Path("eval/fixtures/grounded-confirm.json" if "--confirm" in s
 arms = {}
 for mode in ["direct", "graph", "conflict", "stance", "stance-conflict"]:
     rows = [r for r in data["rows"] if r["mode"] == mode]
-    assert [r["i"] for r in rows] == list(range(224))
+    if [r["i"] for r in rows] != list(range(224)):
+        raise ValueError("Expected all 224 ordered benchmark cases")
     arms[mode] = rows
     counts = {k: sum(r[k] for r in rows) for k in ["valid","correct","supported","abstain","review","tokens"]}
     counts["grounded"] = sum(r["supported"] and r["correct"] for r in rows)

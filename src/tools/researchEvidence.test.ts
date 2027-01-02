@@ -18,7 +18,7 @@ const item = {
   hasFullText: true,
   score: 1,
 };
-test('one hop preserves public provenance and excludes cached material', async () => {
+void test('one hop preserves public provenance and excludes cached material', async () => {
   const other = { ...item, id: '1801.01234' };
   const result = await graphPool(
     [item, { ...other, fullText: 'private' }],
@@ -37,14 +37,16 @@ test('one hop preserves public provenance and excludes cached material', async (
   assert.equal(result.graph.links.length, 3);
   assert.equal(result.ranked.length, 3);
   assert.equal(result.ranked[1].id, '1901.12345');
-  const empty = await graphPool([item], 2, async ({ id, source, direction }) => ({
-    seed: { id, source },
-    direction,
-    results: [],
-  }));
+  const empty = await graphPool([item], 2, ({ id, source, direction }) =>
+    Promise.resolve({
+      seed: { id, source },
+      direction,
+      results: [],
+    }),
+  );
   assert.deepEqual(empty.ranked, [item]);
 });
-test('a derived claim inherits the weakest dependency including cycles and missing inputs', () => {
+void test('a derived claim inherits the weakest dependency including cycles and missing inputs', () => {
   const input = (id: string, tier: 'A' | 'C'): ResearchClaim => ({
     id,
     objective: 0,
@@ -76,7 +78,7 @@ test('a derived claim inherits the weakest dependency including cycles and missi
   c.dependsOn = ['b'];
   assert.equal(evidenceTier(b, [a, b, c]), 'D');
 });
-test('detailed trace keeps uncited conflicting excerpts separate from inference', () => {
+void test('detailed trace keeps uncited conflicting excerpts separate from inference', () => {
   const trace = traceAnswer('Inference from measurement [1]. No citation.', [
     { item, text: 'Confirmed.' },
     { item, text: 'Did not support the claim.' },
@@ -89,7 +91,7 @@ test('detailed trace keeps uncited conflicting excerpts separate from inference'
   assert.equal(stance('not consistent with the report').stance, 'contrasting');
 });
 
-test('a weak conflict remains visible without changing synthesis inputs', () => {
+void test('a weak conflict remains visible without changing synthesis inputs', () => {
   const primary = {
     item,
     text: 'Audit records 17 units.',
@@ -112,7 +114,7 @@ test('a weak conflict remains visible without changing synthesis inputs', () => 
   assert.equal(trace.reviewOnly[0].id, 'memo');
   assert.ok(!JSON.stringify(trace.reviewOnly).includes('81 units'));
 });
-test('trace distinguishes exact spans from paraphrases, ambiguous matches, invalid and combined references', () => {
+void test('trace distinguishes exact spans from paraphrases, ambiguous matches, invalid and combined references', () => {
   const docs = [
     { n: 1, source: 'a', id: 'x', text: 'Prior. Result.' },
     { n: 2, source: 'a', id: 'y', text: 'Result. Result.' },

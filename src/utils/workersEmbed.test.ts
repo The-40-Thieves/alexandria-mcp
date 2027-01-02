@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { embed } from './providers.ts';
 
-test('Workers AI ordered vectors, explicit gateway policy, no model failover', async (t) => {
+void test('Workers AI ordered vectors, explicit gateway policy, no model failover', async (t) => {
   const env = { ...process.env };
   t.after(() => {
     process.env = env;

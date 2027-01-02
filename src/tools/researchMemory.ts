@@ -55,7 +55,6 @@ function admit(run: ResearchRun, passages: Passage[], prior?: Checkpoint) {
     const evaluated = assess(c);
     if (c.status !== evaluated.status) throw new Error('Unsupported claim promotion');
     const evidenceIds = new Set<string>();
-    let restricted = false;
     const evidence = c.evidence.map((e) => {
       const p = docs.get(workKey(e));
       const original = trusted.get(c.id + e.id);
@@ -103,7 +102,6 @@ function admit(run: ResearchRun, passages: Passage[], prior?: Checkpoint) {
         (!source.ingestPolicy ||
           source.ingestPolicy === 'allowed' ||
           source.ingestPolicy === 'attribution');
-      if (!keep) restricted = true;
       return {
         ...e,
         attribution:
@@ -122,6 +120,9 @@ function admit(run: ResearchRun, passages: Passage[], prior?: Checkpoint) {
       !prior?.claims.some((p) => p.origin === 'user' && c.id === p.id && c.text === p.text)
     )
       throw new Error('Cannot replace a user statement');
+    const restricted = evidence.some(
+      (e) => 'verification' in e && e.verification === 'reference only; re-fetch required',
+    );
     return {
       ...evaluated,
       text: restricted ? undefined : c.text,

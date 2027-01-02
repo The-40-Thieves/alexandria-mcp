@@ -6,7 +6,9 @@ import { reconcile } from './paperIdentity.ts';
 function doi(r: LibraryResult) {
   const value =
     r.doi ??
-    [r.id, r.previewUrl, r.url].find((u) => u && /^(https?:\/\/doi\.org\/)?10\.\d{4,9}\//i.test(u));
+    [r.id, r.previewUrl, r.url].find(
+      (u) => u && /^10\.\d{4,9}\//.test(u.replace(/^https?:\/\/doi\.org\//i, '')),
+    );
   return value?.replace(/^https?:\/\/doi\.org\//i, '');
 }
 export function bibliography(rows: LibraryResult[]) {
@@ -101,22 +103,24 @@ async function collect(
     }
   }
   const { unique, conflicts } = reconcile(rows);
+  function work(index: number) {
+    const row = rows.at(index);
+    if (!row || index < 0) throw Error('Missing citation result');
+    return row;
+  }
   const results = unique
     .filter((i) => i >= seeds.length)
     .slice(0, limit)
-    .map((i) => rows[i]);
+    .map(work);
   return {
     results,
     links,
     failures,
     conflicts: conflicts.map((c) => ({
       fields: c.fields,
-      works: c.indices.map((i) => ({
-        source: rows[i].source,
-        id: rows[i].id,
-        identifiers: rows[i].identifiers,
-        doi: rows[i].doi,
-      })),
+      works: c.indices
+        .map(work)
+        .map(({ source, id, identifiers, doi }) => ({ source, id, identifiers, doi })),
     })),
   };
 }

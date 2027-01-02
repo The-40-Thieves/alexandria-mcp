@@ -4,7 +4,25 @@ import { corpusSearch } from '../corpusSearch.ts';
 import { buildVectorStoreProvider, indexProfile, resolveConfig } from './index.ts';
 import { PostgresVectorStore } from './postgres.ts';
 
-test('private providers fail closed outside stdio and never expose connection data', async (t) => {
+void test('PostgreSQL rejects control characters before connecting or logging connection data', () => {
+  const profile = { model: 'test', width: 768 };
+  for (const url of [
+    'postgres://user:private@localhost/db%00',
+    'postgres://user%00:private@localhost/db',
+    'postgres://user:private@localhost/db?application_name=name%00',
+    'postgres://user:private@localhost/db?options=x\0',
+    'postgres://user:private@localhost/db%\t00',
+  ]) {
+    assert.throws(() => new PostgresVectorStore(url, 'local', profile), {
+      message: 'Invalid ALEXANDRIA_DATABASE_URL',
+    });
+  }
+  assert.doesNotThrow(
+    () => new PostgresVectorStore('postgres://user:p%40ss@localhost/db%20name', 'local', profile),
+  );
+});
+
+void test('private providers fail closed outside stdio and never expose connection data', async (t) => {
   const env = { ...process.env };
   t.after(() => {
     process.env = env;

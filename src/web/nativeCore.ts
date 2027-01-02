@@ -78,7 +78,11 @@ export function rankWeb(query: string, rows: LibraryResult[], load = webCore) {
   try {
     return load()
       .rank(query, JSON.stringify(input))
-      .map((i) => candidates[i]);
+      .map((i) => {
+        if (!Number.isSafeInteger(i) || i < 0 || i >= candidates.length)
+          throw Error('Invalid native rank');
+        return candidates.at(i) as (typeof candidates)[number];
+      });
   } catch {
     return [...new Map(candidates.map((r) => [r.url, r])).values()];
   }
