@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
+import { fixtureEnv } from './fixture-env.ts';
 import { createFixtureServer } from './fixture-http.ts';
 
 type Work = { id: string; text: string };
@@ -15,8 +16,7 @@ type Task = {
   split: string;
 };
 // Never allow a developer's real credentials to turn a replay into a paid fallback.
-for (const key of Object.keys(process.env))
-  if (/^(ALEXANDRIA_|OPENAI_)/.test(key)) delete process.env[key];
+process.env = fixtureEnv();
 process.env.ALEXANDRIA_STATE_DB = ':memory:';
 const tasks: Task[] = JSON.parse(readFileSync('eval/research-v1.json', 'utf8'));
 function resolve(docs: Work[], id: string, start: number, end: number, quote: string) {
@@ -82,11 +82,13 @@ async function replay(task: Task) {
     );
   });
   await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok));
-  for (const role of ['RESEARCH', 'SYNTH']) {
-    process.env[`ALEXANDRIA_${role}_BASE_URL`] =
-      `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
-    process.env[`ALEXANDRIA_${role}_API_KEY`] = 'offline';
-  }
+  const baseURL = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
+  Object.assign(process.env, {
+    ALEXANDRIA_RESEARCH_BASE_URL: baseURL,
+    ALEXANDRIA_SYNTH_BASE_URL: baseURL,
+    ALEXANDRIA_RESEARCH_API_KEY: 'offline',
+    ALEXANDRIA_SYNTH_API_KEY: 'offline',
+  });
   try {
     const result = await libraryResearch(
       task.question,
@@ -94,7 +96,8 @@ async function replay(task: Task) {
       undefined,
       {
         answerFn: async () => {
-          const w = task.docs[Math.min(calls++, task.docs.length - 1)];
+          const w = task.docs.at(Math.min(calls++, task.docs.length - 1));
+          if (!w) throw Error('Empty research fixture');
           if (!seen.includes(w)) seen.push(w);
           return {
             answer: `${w.text} [1]`,

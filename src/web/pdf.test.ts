@@ -56,20 +56,24 @@ void test('PDF limits bound page requests and cleanup, including blank and malfo
 });
 
 void test('PDF boundary preserves UTF-16 and distinguishes exact completion from omitted pages', async () => {
+  let cleaned = 0;
   const doc = {
     numPages: 1,
     getPage() {
       return Promise.resolve({
-        async getTextContent() {
-          return { items: [{ str: 'a🌍' }] };
+        getTextContent() {
+          return Promise.resolve({ items: [{ str: 'a🌍' }] });
         },
-        cleanup() {},
+        cleanup() {
+          cleaned++;
+        },
       });
     },
   };
   const read = (maxTextChars: number) => readPdfPages(doc, { maxPages: 2, maxTextChars });
   assert.deepEqual(await read(2), { pages: [{ page: 1, text: 'a' }], truncated: true });
   assert.equal((await read(3)).truncated, false);
+  assert.equal(cleaned, 2);
   doc.numPages = 2;
   assert.deepEqual(await read(4), { pages: [{ page: 1, text: 'a🌍' }], truncated: true });
 });

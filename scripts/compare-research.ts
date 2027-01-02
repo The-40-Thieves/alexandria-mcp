@@ -11,11 +11,12 @@ type Row = {
   ms: number;
   usd: number;
 };
-function rows(name: string): Row[] {
-  return JSON.parse(readFileSync(`eval/fixtures/research-${name}-v1.json`, 'utf8')).rows;
-}
-const before = rows('control');
-const after = rows('compact');
+const before: Row[] = JSON.parse(
+  readFileSync('eval/fixtures/research-control-v1.json', 'utf8'),
+).rows;
+const after: Row[] = JSON.parse(
+  readFileSync('eval/fixtures/research-compact-v1.json', 'utf8'),
+).rows;
 assert.deepEqual(
   before.map((r) => r.id),
   after.map((r) => r.id),

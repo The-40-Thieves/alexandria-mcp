@@ -11,8 +11,8 @@ import { createServer } from '../src/index.ts';
 import { corpusSearch } from '../src/pipeline/corpusSearch.ts';
 import { LOCAL_INDEX_ID } from '../src/pipeline/providers/local.ts';
 import { register } from '../src/sources/registry.ts';
-
 import { checkHosted } from './check-hosted.ts';
+import { fixtureEnv } from './fixture-env.ts';
 
 const source = 'fixture_local_library';
 const passage =
@@ -83,15 +83,15 @@ async function verify(offline: boolean) {
           arguments: { source: 'corpus', mode, query },
         });
         const first = (
-          (hit.structuredContent as Record<string, unknown>)?.results as { id: string }[]
-        )?.[0];
+          hit.structuredContent as { results?: { id: string }[] } | undefined
+        )?.results?.at(0);
         assert.ok(first, JSON.stringify(hit.content));
         const read = await client.callTool({
           name: 'library_read',
           arguments: { source: 'corpus', id: first.id, context: 1 },
         });
         assert.equal(
-          (read.structuredContent as Record<string, unknown>)?.text,
+          (read.structuredContent as { text?: string } | undefined)?.text,
           passage,
           JSON.stringify(read.content),
         );
@@ -159,11 +159,7 @@ if (process.argv[2] === 'write' || process.argv[2] === 'read') {
 } else {
   const dir = mkdtempSync(join(tmpdir(), 'alexandria-local-check-'));
   try {
-    const env: NodeJS.ProcessEnv = { ...process.env };
-    for (const key of Object.keys(env)) {
-      if (/^(ALEXANDRIA_|OPENAI_|SUPABASE_|EMBEDDING_PROVIDER|VECTOR_STORE_PROVIDER)/i.test(key))
-        delete env[key];
-    }
+    const env = fixtureEnv();
     Object.assign(env, {
       TRANSPORT: 'stdio',
       ALEXANDRIA_LOCAL_DIR: dir,

@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test, { type TestContext } from 'node:test';
 import { promisify } from 'node:util';
+import { fixtureEnv } from '../../scripts/fixture-env.ts';
 import { destinationOverride } from '../log.ts';
 import { getAdapter, register } from '../sources/registry.ts';
 import { fetchWithRetry } from './http.ts';
@@ -35,8 +36,7 @@ function setup(t: TestContext) {
     destinationOverride.value = undefined;
     rmSync(root, { recursive: true, force: true });
   });
-  for (const k of Object.keys(process.env))
-    if (/^(ALEXANDRIA_|OPENAI_)/.test(k)) delete process.env[k];
+  process.env = fixtureEnv();
   const file = join(root, 'usage.sqlite');
   Object.assign(process.env, {
     NODE_ENV: 'test',

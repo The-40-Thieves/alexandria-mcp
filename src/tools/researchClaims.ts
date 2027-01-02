@@ -213,7 +213,7 @@ export function revise(
     const e = anchor(doc, start, start + p.quote.length, p.stance);
     const old = c.evidence.findIndex((item) => item.id === e.id);
     if (old < 0) c.evidence.push(e);
-    else if (!c.evidence[old].current) c.evidence[old] = e;
+    else if (!c.evidence.at(old)?.current) c.evidence.splice(old, 1, e);
   }
   for (const [i, text] of objectives.entries()) {
     if (!claims.some((c) => c.objective === i || c.alsoSupports?.includes(i)))

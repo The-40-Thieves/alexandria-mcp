@@ -87,6 +87,10 @@ void test('local writes are atomic across retry, reopen and duplicate checks', a
   });
   const chunks = [chunk('first'), chunk('first', 1)];
   await assert.rejects(db.upsert(chunks, [vector(0), [1]], 'a'), /768/);
+  for (const invalid of [new Array<number>(768), Array<number>(768).fill(Number.MAX_VALUE)]) {
+    await assert.rejects(db.upsert(chunks, [vector(0), invalid], 'a'), /finite local embedding/);
+  }
+  await assert.rejects(db.upsert(chunks, new Array<number[]>(2), 'a'), /Missing local embeddings/);
   assert.equal(db.isEmpty(), true);
   assert.equal(await db.isDuplicate('doc', 'a'), false);
   assert.equal(await db.upsert(chunks, [vector(0), vector(1)], 'a'), 2);

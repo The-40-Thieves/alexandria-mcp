@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
+import { fixtureEnv } from '../../scripts/fixture-env.ts';
 import { createServer } from '../index.ts';
 import { corpusPath } from '../pipeline/providers/local.ts';
 import { register } from '../sources/registry.ts';
@@ -30,8 +31,7 @@ function setup(t: import('node:test').TestContext) {
     process.env = env;
     rmSync(root, { recursive: true, force: true });
   });
-  for (const k of Object.keys(process.env))
-    if (/^(ALEXANDRIA_|OPENAI_)/.test(k)) delete process.env[k];
+  process.env = fixtureEnv();
   Object.assign(process.env, {
     ALEXANDRIA_LOCAL_DIR: root,
     TRANSPORT: 'stdio',

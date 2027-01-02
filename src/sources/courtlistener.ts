@@ -50,11 +50,11 @@ interface CLResult {
 
 interface CLSearchResponse {
   count: number;
-  results: CLResult[];
+  results?: CLResult[];
 }
 
 export function normalizeCourtlistener(data: CLSearchResponse): LibraryResult[] {
-  return (data.results || []).flatMap((r): LibraryResult[] => {
+  return (data.results ?? []).flatMap((r): LibraryResult[] => {
     // Search v4 groups opinions by cluster. Only opinion IDs are readable via /opinions/.
     const ids = (r.opinions ?? []).filter((o) => Number.isSafeInteger(o.id) && Number(o.id) > 0);
     const id =

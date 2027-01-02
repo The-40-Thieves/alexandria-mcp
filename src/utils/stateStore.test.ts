@@ -309,10 +309,11 @@ test('SqliteStateStore', async (t) => {
     subtest.after(() => {
       store.close();
     });
-    assert.ok(fs.statSync(dir).isDirectory());
+    const directory = fs.lstatSync(dir);
+    assert.ok(directory.isDirectory());
     fs.accessSync(dir, fs.constants.R_OK | fs.constants.W_OK);
     if (process.platform !== 'win32') {
-      assert.equal(fs.statSync(dir).mode & 0o777, 0o700);
+      assert.equal(directory.mode & 0o777, 0o700);
     }
   });
 
@@ -323,10 +324,11 @@ test('SqliteStateStore', async (t) => {
     store.reserveQuota('src', '2026-09-01', 10);
     assert.equal(store.getQuota('src', '2026-09-01'), 1);
     for (const file of [dbPath, `${dbPath}-wal`]) {
-      assert.ok(fs.statSync(file).isFile());
+      const info = fs.lstatSync(file);
+      assert.ok(info.isFile());
       fs.accessSync(file, fs.constants.R_OK | fs.constants.W_OK);
       if (process.platform !== 'win32') {
-        assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+        assert.equal(info.mode & 0o777, 0o600);
       }
     }
   });

@@ -22,6 +22,28 @@ void test('PostgreSQL rejects control characters before connecting or logging co
   );
 });
 
+void test('Postgres rejects missing or out-of-range vector elements before opening a connection', async () => {
+  const store = new PostgresVectorStore('postgres://localhost/example', 'local', {
+    model: 'test',
+    width: 768,
+  });
+  const chunk = {
+    text: 'One',
+    metadata: {
+      source: 'test',
+      sourceId: 'doc',
+      title: 'Example',
+      authors: [],
+      chunkIndex: 0,
+      totalChunks: 1,
+      qualityScore: 1,
+    },
+  };
+  for (const invalid of [new Array<number>(768), Array<number>(768).fill(Number.MAX_VALUE)]) {
+    await assert.rejects(store.upsert([chunk], [invalid], 'test'), /Incompatible embedding/);
+  }
+});
+
 void test('private providers fail closed outside stdio and never expose connection data', async (t) => {
   const env = { ...process.env };
   t.after(() => {

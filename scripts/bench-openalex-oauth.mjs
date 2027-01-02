@@ -213,5 +213,8 @@ try {
   process.exitCode = 1;
 } finally {
   callback.close();
-  await client.close().catch(() => {});
+  await client.close().catch(() => {
+    console.error('Could not close OpenAlex client');
+    process.exitCode = 1;
+  });
 }

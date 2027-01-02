@@ -9,6 +9,7 @@ import { register } from '../src/sources/registry.ts';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { inspectResearch, searchResearch } from '../src/tools/researchMemory.ts';
 import { researchMeter, reserveResearchCall } from '../src/utils/researchBudget.ts';
+import { fixtureEnv } from './fixture-env.ts';
 import { createFixtureServer } from './fixture-http.ts';
 
 const fixture = JSON.parse(readFileSync('eval/memory-v1.json', 'utf8'));
@@ -19,8 +20,7 @@ const arm = process.argv[2];
 if (!arm) {
   const root = mkdtempSync(join(tmpdir(), 'alex-replay-'));
   try {
-    const env = { ...process.env };
-    for (const k of Object.keys(env)) if (/^(ALEXANDRIA_|OPENAI_)/.test(k)) delete env[k];
+    const env = fixtureEnv();
     Object.assign(env, {
       TRANSPORT: 'stdio',
       // Synthetic ledger prices. The loopback service does not charge real money.

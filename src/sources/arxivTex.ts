@@ -21,7 +21,7 @@ export function unpack(raw: Buffer) {
   const files = new Map<string, string>();
   if (bytes.subarray(257, 262).toString() !== 'ustar' && bytes.subarray(0, 512).indexOf(0) < 0)
     return files.set('main.tex', bytes.toString());
-  for (let start = 0; start + 512 <= bytes.length && bytes[start]; ) {
+  for (let start = 0; start + 512 <= bytes.length && bytes.at(start); ) {
     const header = bytes.subarray(start, start + 512);
     start += 512;
     const name = posix.normalize(header.subarray(0, 100).toString().split('\0')[0]);
@@ -97,11 +97,12 @@ export function sections(id: string, files: Map<string, string>) {
   };
 }
 export async function readTex(input: string) {
-  const [paper, ref, ...rest] = input.split('#');
+  const [paper, ...parts] = input.split('#');
+  const ref = parts.shift();
   const result = await loadPaper(paper);
   if (ref === undefined) return result;
   const passage = result.passages.find((p) => p.id === result.title + '#' + ref);
-  if (rest.length || !passage)
+  if (parts.length || !passage)
     throw Error('Missing or stale TeX section. Read the pinned paper again.');
   return {
     ...result,

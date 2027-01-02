@@ -57,19 +57,19 @@ function* splitParagraph(text: string) {
       yield window;
       return;
     }
-    const limit = Math.min(MAX_CHARS, words[TARGET_CHUNK_WORDS]?.index ?? MAX_CHARS);
+    const limit = Math.min(MAX_CHARS, words.at(TARGET_CHUNK_WORDS)?.index ?? MAX_CHARS);
     const target = text.length - offset - limit < 100 ? Math.floor(limit * 0.8) : limit;
     const candidates = words.filter((w) => w.index > target / 2 && w.index <= target);
     const sentence = candidates
       .reverse()
       .find((w) => /[.!?。！？]\s+$/u.test(window.slice(0, w.index)));
-    let cut = sentence?.index ?? candidates[0]?.index ?? target;
+    let cut = sentence?.index ?? candidates.at(0)?.index ?? target;
     // A single uninterrupted token still has a hard bound. Keep surrogate pairs intact.
-    if (/[\uDC00-\uDFFF]/.test(window[cut])) cut--;
+    if (/[\uDC00-\uDFFF]/.test(window.charAt(cut))) cut--;
     const piece = window.slice(0, cut).trim();
     if (piece) yield piece;
     offset += cut;
-    while (offset < text.length && /\s/u.test(text[offset])) offset++;
+    while (offset < text.length && /\s/u.test(text.charAt(offset))) offset++;
   }
 }
 

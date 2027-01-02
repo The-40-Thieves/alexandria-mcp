@@ -335,7 +335,7 @@ export async function editResearch(id: string, edit: Edit, maxCalls?: number) {
             if (!e.current && !e.awaitingCheck) continue;
             e.current = false;
             delete e.awaitingCheck;
-            e.check = 'review:' + edit.observation.provider;
+            e.check = `review:${edit.observation.provider}`;
             affected.add(c.id);
           }
           if (affected.has(c.id)) Object.assign(c, assess(c));

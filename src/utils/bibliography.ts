@@ -57,18 +57,18 @@ function toApa(item: LibraryResult): string {
   return `${authors} ${year}. ${item.title}.${url ? ` ${url}` : ''}`;
 }
 
-const FORMATTERS: Record<BibliographyStyle, (item: LibraryResult) => string> = {
-  bibtex: toBibtex,
-  ris: toRis,
-  apa: toApa,
-};
+const FORMATTERS = new Map<BibliographyStyle, (item: LibraryResult) => string>([
+  ['bibtex', toBibtex],
+  ['ris', toRis],
+  ['apa', toApa],
+]);
 
 // Resolve keys once, after DOI content negotiation. Reserve all original keys
 // first so a suffix can never collide with another work's unique key.
 export function uniqueBibtex(items: LibraryResult[], entries: string[]): string {
   const keyPattern = /^(\s*@\w+\s*[{(]\s*)([^,\s{}()]+)(?=\s*[,})])/u;
   const records = items.map((item, i) => {
-    const raw = entries[i] || '';
+    const raw = entries.at(i) ?? '';
     const entry = keyPattern.test(raw) ? raw : toBibtex(item);
     const key = entry.match(keyPattern)?.[2] ?? citeKey(item);
     return { entry, key, item };
@@ -97,6 +97,8 @@ export function uniqueBibtex(items: LibraryResult[], entries: string[]): string 
 // Formats each item independently and joins them with a blank line -
 // a valid multi-entry BibTeX/RIS file, or a plain list of APA references.
 export function formatBibliography(items: LibraryResult[], style: BibliographyStyle): string {
-  const entries = items.map(FORMATTERS[style]);
+  const formatter = FORMATTERS.get(style);
+  if (!formatter) throw Error('Unknown bibliography style');
+  const entries = items.map(formatter);
   return style === 'bibtex' ? uniqueBibtex(items, entries) : entries.join('\n\n');
 }

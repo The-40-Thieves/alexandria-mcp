@@ -18,35 +18,35 @@ export function rankPapers(
   mode: 'linear' | 'tfidf' = 'linear',
 ) {
   const docs = [...new Map(papers.map((p) => [key(p), p])).values()];
-  const tokens = docs.map(
-    (p) =>
-      new Set(
-        (p.title + ' ' + p.authors.join(' ') + ' ' + p.abstract)
-          .toLowerCase()
-          .match(/[\p{L}\p{N}]{3,}/gu) ?? [],
-      ),
-  );
+  const tokens = docs.map((p) => ({
+    paper: p,
+    words: new Set(
+      (p.title + ' ' + p.authors.join(' ') + ' ' + p.abstract)
+        .toLowerCase()
+        .match(/[\p{L}\p{N}]{3,}/gu) ?? [],
+    ),
+  }));
   const count = new Map<string, number>();
-  for (const words of tokens) for (const w of words) count.set(w, (count.get(w) ?? 0) + 1);
-  const vectors = tokens.map((words) => {
+  for (const { words } of tokens) for (const w of words) count.set(w, (count.get(w) ?? 0) + 1);
+  const vectors = tokens.map(({ paper, words }) => {
     const values = [...words].map(
       (w) => [w, Math.log((1 + docs.length) / (1 + (count.get(w) ?? 0))) + 1] as const,
     );
     const norm = Math.hypot(...values.map((v) => v[1])) || 1;
-    return new Map(values.map(([w, v]) => [w, v / norm]));
+    return { paper, terms: new Map(values.map(([w, v]) => [w, v / norm])) };
   });
   const positive = docs.filter((p) => seeds.has(key(p))).length;
   if (!positive) return [];
   const linear = mode === 'linear' && positive >= 2;
   const weights = new Map<string, number>();
-  for (const [i, p] of docs.entries()) {
+  for (const { paper: p, terms } of vectors) {
     const weight = seeds.has(key(p)) ? 1 / positive : linear ? -1 / (docs.length - positive) : 0;
-    for (const [w, v] of vectors[i]) weights.set(w, (weights.get(w) ?? 0) + weight * v);
+    for (const [w, v] of terms) weights.set(w, (weights.get(w) ?? 0) + weight * v);
   }
-  return docs
-    .flatMap((p, i) => {
+  return vectors
+    .flatMap(({ paper: p, terms: vector }) => {
       if (seeds.has(key(p))) return [];
-      const terms = [...vectors[i]]
+      const terms = [...vector]
         .map(([w, v]) => ({
           w,
           value: v * ((weights.get(w) ?? 0) + (linear ? v / (docs.length - positive) : 0)),

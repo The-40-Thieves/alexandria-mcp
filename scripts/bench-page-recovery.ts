@@ -1,5 +1,6 @@
 // Fixed public targets. Never accepts arbitrary URLs or retries a paid request.
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pageReader } from '../src/sources/openweb.ts';
 import { stripHtml } from '../src/utils/text-clean.ts';
@@ -35,8 +36,10 @@ async function probe(engine: string, url: string, warm = false) {
       data.http = r.status;
       body = stripHtml(await r.text());
     } else if (engine === 'chromium') {
-      const moduleName = process.env.PLAYWRIGHT_MODULE ?? 'playwright';
-      const { chromium } = await import(moduleName);
+      const location = new URL(process.env.PLAYWRIGHT_MODULE ?? import.meta.url);
+      if (location.protocol !== 'file:' || location.hostname)
+        throw Error('Expected a local Playwright installation');
+      const { chromium } = createRequire(location)('playwright');
       const browser = await chromium.launch({ headless: true });
       try {
         const ctx = await browser.newContext({ serviceWorkers: 'block' });

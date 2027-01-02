@@ -602,7 +602,7 @@ async function runResearch(
     remaining = state.remaining;
     coverage = state.coverage;
     outlineChanges.push(...state.changes);
-    for (const [i, o] of objectives.entries()) (coverage[i] ? reused : reopened).push(o);
+    for (const [i, o] of objectives.entries()) (coverage.at(i) ? reused : reopened).push(o);
     if (reused.length) recordCache('checkpoint');
     for (const c of claims) {
       for (const e of c.evidence) {
@@ -738,17 +738,20 @@ async function runResearch(
             current,
             via: citation.via,
           };
-          if (existing >= 0 && opts.save) history.push(passages[existing]);
           if (existing < 0) passages.push(p);
-          else passages[existing] = p;
+          else {
+            const [prior] = passages.splice(existing, 1, p);
+            if (opts.save) history.push(prior);
+          }
         } else if (!current) {
-          if (existing >= 0) passages[existing].current = false;
+          const previous = existing >= 0 ? passages.at(existing) : undefined;
+          if (previous) previous.current = false;
           for (const c of claims)
             for (const e of c.evidence)
               if (e.source === citation.source && e.work === citation.id) e.current = false;
         }
         const priorIndex = unionCitations.findIndex((c) => citationKey(c) === key);
-        if (priorIndex >= 0) unionCitations[priorIndex] = citation;
+        if (priorIndex >= 0) unionCitations.splice(priorIndex, 1, citation);
         if (!seenSourceKeys.has(key)) {
           seenSourceKeys.add(key);
           unionCitations.push(citation);

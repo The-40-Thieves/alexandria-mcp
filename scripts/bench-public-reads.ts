@@ -20,7 +20,7 @@ for (const [source, query, gold] of inputs) {
     chars = 0;
   try {
     const adapter = getAdapter(source);
-    const row = (await adapter.search(query, 1))[0];
+    const row = (await adapter.search(query, 1)).at(0);
     if (row) {
       matched =
         source === 'courtlistener' && query === 'Brown v. Board'

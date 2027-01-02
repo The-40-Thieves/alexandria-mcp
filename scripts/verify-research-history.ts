@@ -8,14 +8,13 @@ import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { revise } from '../src/tools/researchClaims.ts';
 import { editResearch } from '../src/tools/researchEdit.ts';
 import { inspectResearch, saveResearch } from '../src/tools/researchMemory.ts';
+import { fixtureEnv } from './fixture-env.ts';
 
 const stage = process.argv[2];
 if (!stage) {
   const dir = mkdtempSync(join(tmpdir(), 'alex-verdict-'));
   try {
-    const env = { ...process.env };
-    for (const key of Object.keys(env))
-      if (/^(ALEXANDRIA_|OPENAI_|SUPABASE_)|(_API_KEY|_API_TOKEN)$/.test(key)) delete env[key];
+    const env = fixtureEnv();
     Object.assign(env, {
       TRANSPORT: 'stdio',
       VECTOR_STORE_PROVIDER: 'sqlite',

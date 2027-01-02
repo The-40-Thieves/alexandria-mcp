@@ -17,11 +17,10 @@ void test('Exa sends a search objective and scopes the optional key to the Exa h
     process.env = env;
   });
   process.env.ALEXANDRIA_WEB_SEARCH = 'exa';
-  const calls = t.mock.method(pool, 'call', (..._args: Parameters<typeof pool.call>) =>
-    Promise.resolve({
-      text: 'Title: One\nURL: https://example.com/a',
-    }),
-  );
+  const calls = t.mock.method(pool, 'call', (...args: Parameters<typeof pool.call>) => {
+    assert.equal(args[1], 'web_search_exa');
+    return Promise.resolve({ text: 'Title: One\nURL: https://example.com/a' });
+  });
   for (const key of ['local-sentinel', '']) {
     process.env.EXA_API_KEY = key;
     assert.equal((await webCandidates('book', 2)).length, 1);
@@ -42,9 +41,10 @@ void test('catalog objectives are selective and leave the actual query unchanged
     process.env = env;
   });
   process.env.ALEXANDRIA_WEB_SEARCH = 'exa';
-  const calls = t.mock.method(pool, 'call', async (..._args: Parameters<typeof pool.call>) => ({
-    text: '',
-  }));
+  const calls = t.mock.method(pool, 'call', (...args: Parameters<typeof pool.call>) => {
+    assert.equal(args[1], 'web_search_exa');
+    return Promise.resolve({ text: '' });
+  });
   for (const [query, expected] of [
     ['The Time Machine on Project Gutenberg', 'Gutenberg book catalog'],
     ['site:gutenberg.org "Emma"', 'Gutenberg book catalog'],

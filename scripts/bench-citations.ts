@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { checkClaims } from '../src/utils/claimCheck.ts';
 import { cutoff, passes, summary, type Trial } from './citation-calibration.ts';
+import { fixtureEnv } from './fixture-env.ts';
 import { createFixtureServer } from './fixture-http.ts';
 
 const root = process.env.ALEX_EVAL_RUNTIME;
@@ -67,8 +68,7 @@ const server = createFixtureServer(async (req, res) => {
   );
 });
 await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok));
-for (const key of Object.keys(process.env))
-  if (/^(ALEXANDRIA_|OPENAI_)/.test(key)) delete process.env[key];
+process.env = fixtureEnv();
 process.env.ALEXANDRIA_STATE_DB = ':memory:';
 process.env.ALEXANDRIA_BASE_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
 process.env.ALEXANDRIA_API_KEY = 'local-test';
@@ -78,7 +78,9 @@ let threshold = 1;
 const usedIds = new Set<string>();
 async function titleControls(set: 'controls' | 'confirm') {
   const controls: { id: string; topic: string; title: string }[] = JSON.parse(
-    readFileSync(`eval/fixtures/citation-${set}-v2.json`, 'utf8'),
+    set === 'controls'
+      ? readFileSync('eval/fixtures/citation-controls-v2.json', 'utf8')
+      : readFileSync('eval/fixtures/citation-confirm-v2.json', 'utf8'),
   );
   assert.equal(controls.length, set === 'controls' ? 48 : 96);
   const controlsReport = {

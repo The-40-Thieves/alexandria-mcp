@@ -41,7 +41,7 @@ export async function locSearch(query: string, limit: number): Promise<LibraryRe
     c: String(limit),
     fa: 'online-format:online text',
   });
-  const data = await fetchJSON<LOCResponse>(`${LOC}/search/?${params}`, {}, 40000, 0);
+  const data = await fetchJSON<LOCResponse>(`${LOC}/search/?${params.toString()}`, {}, 40000, 0);
   return normalizeLoc(data, limit);
 }
 

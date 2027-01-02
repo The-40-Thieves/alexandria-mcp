@@ -35,11 +35,14 @@ async function index(url: string) {
     limit: '5',
     filter: 'status:200',
   });
-  const response = await fetch('https://index.commoncrawl.org/CC-MAIN-2026-51-index?' + params, {
-    headers: { 'user-agent': 'Alexandria/12 limited research benchmark' },
-    signal: AbortSignal.timeout(45000),
-    redirect: 'error',
-  });
+  const response = await fetch(
+    'https://index.commoncrawl.org/CC-MAIN-2026-51-index?' + params.toString(),
+    {
+      headers: { 'user-agent': 'Alexandria/12 limited research benchmark' },
+      signal: AbortSignal.timeout(45000),
+      redirect: 'error',
+    },
+  );
   const lines = response.ok ? (await response.text()).trim().split('\n').filter(Boolean) : [];
   const retrievedAt = new Date().toISOString();
   const matches = lines

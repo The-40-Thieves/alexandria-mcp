@@ -1,18 +1,27 @@
 // Run from the server checkout. Pass the site checkout to compare its actual pure contracts.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { createServer } from '../src/index.ts';
 import { utcDay } from '../src/utils/quotaLedger.ts';
 
-const site = process.argv[2];
-const load = (file: string) => import(pathToFileURL(resolve(site, file)).href);
-const quota = site ? await load('workers/relay/src/quota.ts') : undefined;
-const browser = site ? await load('packages/manifest/src/webmcp.ts') : undefined;
+const site = process.argv[2] ? realpathSync(process.argv[2]) : undefined;
+function load(
+  root: string,
+  file: 'workers/relay/src/quota.ts' | 'packages/manifest/src/webmcp.ts',
+) {
+  const resolved = realpathSync(resolve(root, file));
+  const path = relative(root, resolved);
+  if (isAbsolute(path) || path === '..' || path.startsWith('..' + sep))
+    throw Error('Contract outside site checkout');
+  return import(pathToFileURL(resolved).href);
+}
+const quota = site ? await load(site, 'workers/relay/src/quota.ts') : undefined;
+const browser = site ? await load(site, 'packages/manifest/src/webmcp.ts') : undefined;
 const fixtures = [
   ['2026-01-01T00:00:00Z', '2026-01-01', 86400],
   ['2026-01-01T01:59:59.999+02:00', '2025-12-31', 1],

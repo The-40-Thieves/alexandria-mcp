@@ -22,11 +22,15 @@ function inputHash(chunk: Chunk) {
     .digest('hex');
 }
 
-function vector(values: number[], width: number): Float32Array {
-  if (values.length !== width || !values.every(Number.isFinite)) {
+function vector(values: number[] | undefined, width: number): Float32Array {
+  if (!values || values.length !== width || !values.every(Number.isFinite))
+    throw Error(`Expected ${width} finite local embedding values`);
+  // Array.every skips holes. Validate again after converting to sqlite-vec's float32 format.
+  const result = new Float32Array(values);
+  if (!result.every(Number.isFinite)) {
     throw new Error(`Expected ${width} finite local embedding values`);
   }
-  return new Float32Array(values);
+  return result;
 }
 
 export class SqliteVectorStore implements VectorStoreProvider {
@@ -116,32 +120,34 @@ export class SqliteVectorStore implements VectorStoreProvider {
       WHERE c.namespace=? AND c.doc=? ORDER BY c.ordinal`)
         .all(namespace, doc);
     const before = snapshot();
-    const hashes = chunks.map(inputHash);
+    const inputs = chunks.map((chunk) => ({ chunk, hash: inputHash(chunk) }));
     if (
       before.length === chunks.length &&
-      before.every(
-        (row, i) =>
-          row.hash === hashes[i] &&
-          row.body === chunks[i].text &&
-          row.metadata === JSON.stringify(chunks[i].metadata),
-      )
+      inputs.every(({ chunk, hash }, i) => {
+        const row = before.at(i);
+        return (
+          row?.hash === hash &&
+          row.body === chunk.text &&
+          row.metadata === JSON.stringify(chunk.metadata)
+        );
+      })
     )
       return 0;
 
     const prior = new Map(before.map((row) => [row.hash, row.id]));
     const missing = new Map<string, string>();
-    for (const [i, c] of chunks.entries())
-      if (!prior.has(hashes[i])) missing.set(hashes[i], c.embedText ?? c.text);
+    for (const { chunk, hash } of inputs)
+      if (!prior.has(hash)) missing.set(hash, chunk.embedText ?? chunk.text);
     const fresh = missing.size ? await embedder.embed([...missing.values()]) : [];
     if (fresh.length !== missing.size) throw Error('Missing refreshed embeddings');
     const vectors = new Map(
-      [...missing.keys()].map((key, i) => [key, vector(fresh[i], this.width)]),
+      [...missing.keys()].map((key, i) => [key, vector(fresh.at(i), this.width)]),
     );
     return this.write(chunks, namespace, () => {
       if (JSON.stringify(before) !== JSON.stringify(snapshot()))
         throw Error('Document changed during refresh. Retry with a fresh read.');
       const read = this.db.prepare('SELECT embedding FROM vectors WHERE rowid=?');
-      for (const key of hashes) {
+      for (const { hash: key } of inputs) {
         if (vectors.has(key)) continue;
         const id = prior.get(key);
         if (typeof id !== 'number') throw Error('Missing prior chunk');
@@ -151,7 +157,7 @@ export class SqliteVectorStore implements VectorStoreProvider {
         vectors.set(key, new Float32Array(bytes.slice().buffer));
       }
       this.db.prepare('DELETE FROM chunks WHERE namespace=? AND doc=?').run(namespace, doc);
-      return hashes.map((key) => {
+      return inputs.map(({ hash: key }) => {
         const value = vectors.get(key);
         if (!value) throw Error('Missing refreshed vector');
         return value;
@@ -202,7 +208,9 @@ export class SqliteVectorStore implements VectorStoreProvider {
           expiry,
         );
         inputs.run(row.lastInsertRowid, inputHash(chunk));
-        index.run(BigInt(row.lastInsertRowid), embeddings[i], source);
+        const embedding = embeddings.at(i);
+        if (!embedding) throw Error('Missing local embeddings');
+        index.run(BigInt(row.lastInsertRowid), embedding, source);
       }
       db.exec('COMMIT');
       return chunks.length;

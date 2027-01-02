@@ -14,8 +14,13 @@ export interface IndexProfile {
   width: number;
 }
 
-function checkVector(values: number[], width: number) {
-  if (values.length !== width || !values.every(Number.isFinite))
+function checkVector(values: number[] | undefined, width: number) {
+  if (
+    !values ||
+    values.length !== width ||
+    !values.every(Number.isFinite) ||
+    !new Float32Array(values).every(Number.isFinite)
+  )
     throw new Error('Incompatible embedding dimensions. Re-index with the selected profile.');
   return JSON.stringify(values);
 }
@@ -128,7 +133,7 @@ export class PostgresVectorStore implements VectorStoreProvider {
         metadata.expiresAt !== expiresAt
       )
         throw new Error('Expected one document and retention policy');
-      return { metadata, body: text, embedding: checkVector(embeddings[i], this.profile.width) };
+      return { metadata, body: text, embedding: checkVector(embeddings.at(i), this.profile.width) };
     });
     return this.transaction(true, async (c) => {
       const args = [this.library, namespace, sourceId];
