@@ -111,8 +111,8 @@ test('bls adapter is registered', () => {
 // than trying to mutate env after the fact - which would prove nothing.
 test('bls: the daily cap is key-aware', async (t) => {
   const script = `
-    const { listSources } = await import('${path.resolve(process.cwd(), 'src/sources/registry.ts')}');
-    await import('${path.resolve(process.cwd(), 'src/sources/bls.ts')}');
+    const { listSources } = await import(${JSON.stringify(new URL('../registry.ts', import.meta.url).href)});
+    await import(${JSON.stringify(new URL('../bls.ts', import.meta.url).href)});
     const bls = listSources().find((s) => s.name === 'bls');
     console.log(JSON.stringify({ dailyCap: bls?.pacing?.dailyCap }));
   `;

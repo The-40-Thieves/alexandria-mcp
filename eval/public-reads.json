@@ -1,0 +1,12 @@
+[
+  ["hathitrust", "isbn:9780679783268", "pride and prejudice"],
+  ["loc", "Benjamin Franklin", "franklin"],
+  ["gallica", "Les Misérables", "misérables"],
+  ["dpla", "Lincoln", "lincoln"],
+  ["europeana", "Faust", "faust"],
+  ["trove", "Sydney Gazette", "sydney gazette"],
+  ["gutenberg", "Pride and Prejudice", "pride and prejudice"],
+  ["courtlistener", "Brown v. Board", "brown"],
+  ["govinfo", "Civil Rights Act of 1964", "civil rights"],
+  ["eurlex", "privacy", "privacy"]
+]

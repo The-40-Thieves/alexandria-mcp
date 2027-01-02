@@ -4,7 +4,7 @@ import { config } from '../config.ts';
 import { tryBrowserRun } from './browserRun.ts';
 
 const ENDPOINT =
-  'https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/browser-rendering/markdown';
+  'https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/browser-run/markdown';
 // Loopback: the SSRF guard would otherwise refuse this target outright, and
 // these tests stub fetch anyway (no real network reaches it).
 const TARGET = 'http://127.0.0.1:1/page';
@@ -44,6 +44,7 @@ test('tryBrowserRun', async (t) => {
     const page = await tryBrowserRun(TARGET);
     assert.equal(page.via, 'browser-run');
     assert.equal(page.url, TARGET);
+    assert.equal(page.title, TARGET);
     assert.equal(page.text, '# Rendered\n\nBody text.');
 
     assert.equal(calls.length, 1);
@@ -56,6 +57,44 @@ test('tryBrowserRun', async (t) => {
     delete process.env.CLOUDFLARE_ACCOUNT_ID;
     delete process.env.CLOUDFLARE_BROWSER_RUN_TOKEN;
   });
+
+  await t.test(
+    'uses destination metadata, rejects failed origins and respects service limits',
+    async () => {
+      process.env.ALEXANDRIA_ALLOW_LOOPBACK = '1';
+      process.env.CLOUDFLARE_ACCOUNT_ID = '0123456789abcdef0123456789abcdef';
+      process.env.CLOUDFLARE_BROWSER_RUN_TOKEN = 'test-cf-token';
+      const finalUrl = `${TARGET}/revised`;
+      let meta: Record<string, unknown> = { status: 200, finalUrl, title: ' Revised title ' };
+      let result = 'Article';
+      let status = 200;
+      globalThis.fetch = async (_, init) => {
+        assert.equal(init?.redirect, 'error');
+        return Response.json({ success: true, result, meta }, { status });
+      };
+      assert.deepEqual(await tryBrowserRun(TARGET), {
+        url: finalUrl,
+        title: 'Revised title',
+        text: result,
+        via: 'browser-run',
+      });
+      meta = { finalUrl, title: ' ' };
+      assert.equal((await tryBrowserRun(TARGET)).title, finalUrl);
+      for (const code of [301, 404, 500, 0, '200']) {
+        meta = { status: code };
+        await assert.rejects(tryBrowserRun(TARGET), /origin status/);
+      }
+      for (const destination of ['file:///missing', 'http://10.0.0.1/page', '', 17]) {
+        meta = { finalUrl: destination };
+        await assert.rejects(tryBrowserRun(TARGET));
+      }
+      meta = {};
+      result = ' ';
+      await assert.rejects(tryBrowserRun(TARGET), /empty markdown/);
+      status = 429;
+      await assert.rejects(tryBrowserRun(TARGET), /HTTP 429/);
+    },
+  );
 
   await t.test('is skipped (no network call) when not configured', async () => {
     process.env.ALEXANDRIA_ALLOW_LOOPBACK = '1';

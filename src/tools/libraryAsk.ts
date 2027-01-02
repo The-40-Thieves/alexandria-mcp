@@ -34,7 +34,9 @@ import {
 } from '../utils/catalogIndex.ts';
 import { dataBlock, escapeSourceText, UNTRUSTED_DATA_SENTENCE } from '../utils/promptData.ts';
 import { chatJSON, roleConfig } from '../utils/providers.ts';
+import { recordCache, researchMeter } from '../utils/researchBudget.ts';
 import { routingCache, routingCacheKey } from '../utils/resultCache.ts';
+import { freeSearch } from './freeSearch.ts';
 
 export interface RouteItem {
   source: string;
@@ -298,6 +300,7 @@ export async function planRoute(query: string, opts: AskOptions = {}): Promise<P
   );
   const cached = routingCache.get(key);
   if (cached) {
+    recordCache('routing');
     return {
       intent: cached.intent,
       routes: cached.routes.map((r) => ({ source: r.source, query: r.query, reason: r.reason })),
@@ -400,16 +403,23 @@ export async function runAsk(
   onRouted?: (routing: RouteItem[]) => void | Promise<void>,
 ): Promise<RunAskResult> {
   const resultsPerSource = opts.resultsPerSource ?? 5;
-  const {
-    intent,
-    routes: validRoutes,
-    clusterBySource,
-    stage1,
-    stage2,
-  } = await planRoute(query, opts);
+  let plan: PlannedRoute;
+  try {
+    plan = await planRoute(query, opts);
+  } catch (err) {
+    const m = researchMeter.getStore();
+    if (!m?.degraded && !m?.exhausted) throw err;
+    const fallback = await freeSearch(query, resultsPerSource, opts.maxSources);
+    if (onRouted) await onRouted(fallback.routing);
+    return fallback;
+  }
+  const { intent, routes: validRoutes, clusterBySource, stage1, stage2 } = plan;
   if (onRouted) await onRouted(validRoutes);
 
-  const searches = validRoutes.map(async (route) => {
+  const distinct = new Map(
+    validRoutes.map((r) => [JSON.stringify([r.source, r.query.trim().toLowerCase()]), r]),
+  );
+  const searches = [...distinct.values()].map(async (route) => {
     try {
       const adapter = getAdapter(route.source);
       const results = await adapter.search(route.query, resultsPerSource);
@@ -443,6 +453,23 @@ export async function runAsk(
     }
   }
 
+  const m = researchMeter.getStore();
+  if (m?.degraded || m?.exhausted) {
+    if (!Object.values(perSource).some((rows) => rows.length)) {
+      const fallback = await freeSearch(
+        query,
+        resultsPerSource,
+        opts.maxSources,
+        Object.keys(perSource),
+      );
+      fallback.errors.push(...errors);
+      return fallback;
+    }
+    errors.push({
+      source: 'budget',
+      error: 'Budget or upstream limit reached. Coverage is partial.',
+    });
+  }
   return { intent, routing: validRoutes, perSource, errors, stage1, stage2 };
 }
 
@@ -458,15 +485,19 @@ export async function libraryAsk(
 
   const allResults = Object.values(perSource).flat();
 
-  // Deduplicate: normalize title to a short key
-  const seen = new Set<string>();
+  // Keep display text intact. A missing title key falls back to the source's work ID.
+  const works = new Set<string>();
+  const titles = new Set<string>();
   const deduped = allResults.filter((r) => {
-    const key = r.title
+    const work = r.id && JSON.stringify([r.source, r.id]);
+    const title = r.title
       .toLowerCase()
-      .replace(/[^a-z0-9]/g, '')
-      .substring(0, 60);
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
+      .normalize('NFC')
+      .replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+    if (work && works.has(work)) return false;
+    if (work) works.add(work);
+    if (title && titles.has(title)) return false;
+    if (title) titles.add(title);
     return true;
   });
 

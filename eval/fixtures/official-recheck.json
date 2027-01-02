@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-30",
+  "observations": [
+    {
+      "name": "openalex",
+      "discovery": "HTTP 401",
+      "ms": 275
+    },
+    {
+      "name": "courtlistener",
+      "discovery": true,
+      "ms": 610
+    },
+    {
+      "name": "openalex",
+      "query": "Attention Is All You Need",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 784
+    },
+    {
+      "name": "openalex",
+      "query": "Language Models are Few-Shot Learners",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 385
+    },
+    {
+      "name": "openalex",
+      "query": "Deep Residual Learning for Image Recognition",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 326
+    },
+    {
+      "name": "openalex",
+      "query": "Denoising Diffusion Probabilistic Models",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 445
+    },
+    {
+      "name": "openalex",
+      "query": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 349
+    },
+    {
+      "name": "openalex",
+      "query": "Generative Adversarial Networks",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 389
+    },
+    {
+      "name": "courtlistener",
+      "query": "Brown v. Board",
+      "mode": "rest",
+      "count": 5,
+      "rank": 0,
+      "ms": 10027
+    },
+    {
+      "name": "courtlistener",
+      "query": "Brown v. Board",
+      "mode": "mcp",
+      "count": 5,
+      "rank": 0,
+      "ms": 251
+    },
+    {
+      "name": "courtlistener",
+      "query": "Miranda v. Arizona",
+      "mode": "mcp",
+      "count": 5,
+      "rank": 3,
+      "ms": 331
+    },
+    {
+      "name": "courtlistener",
+      "query": "Miranda v. Arizona",
+      "mode": "rest",
+      "count": 5,
+      "rank": 3,
+      "ms": 213
+    },
+    {
+      "name": "courtlistener",
+      "query": "Roe v. Wade",
+      "mode": "rest",
+      "count": 5,
+      "rank": 4,
+      "ms": 586
+    },
+    {
+      "name": "courtlistener",
+      "query": "Roe v. Wade",
+      "mode": "mcp",
+      "count": 5,
+      "rank": 4,
+      "ms": 389
+    },
+    {
+      "name": "govinfo",
+      "discovery": true,
+      "ms": 933
+    },
+    {
+      "name": "govinfo",
+      "query": "Civil Rights Act of 1964",
+      "mode": "rest",
+      "count": 5,
+      "rank": 0,
+      "ms": 296
+    },
+    {
+      "name": "govinfo",
+      "query": "Civil Rights Act of 1964",
+      "mode": "mcp",
+      "count": 10,
+      "rank": 4,
+      "ms": 339
+    },
+    {
+      "name": "govinfo",
+      "query": "Clean Air Act",
+      "mode": "mcp",
+      "count": 10,
+      "rank": 1,
+      "ms": 209
+    },
+    {
+      "name": "govinfo",
+      "query": "Clean Air Act",
+      "mode": "rest",
+      "count": 5,
+      "rank": 0,
+      "ms": 221
+    },
+    {
+      "name": "govinfo",
+      "query": "Voting Rights Act",
+      "mode": "rest",
+      "count": 5,
+      "rank": 0,
+      "ms": 213
+    },
+    {
+      "name": "govinfo",
+      "query": "Voting Rights Act",
+      "mode": "mcp",
+      "count": 10,
+      "rank": 1,
+      "ms": 224
+    }
+  ],
+  "govInfoDocumentAudit": [
+    {
+      "userQuery": "Civil Rights Act of 1964",
+      "records": [
+        [
+          "CMR-CR1-00198346",
+          "Performance and Accountability Report for Fiscal Year 2025"
+        ],
+        [
+          "USREPORTS-584",
+          "Masterpiece Cakeshop, Ltd., et al. v. Colorado Civil Rights Commission et al., 584 U.S. 617 (2018)"
+        ],
+        [
+          "USREPORTS-379",
+          "Katzenbach v. McClung, 379 U.S. 294 (1964)"
+        ],
+        [
+          "CREC-2014-06-25",
+          "CIVIL RIGHTS ACT OF 1964"
+        ],
+        [
+          "CREC-1994-07-01",
+          "THE CIVIL RIGHTS ACT OF 1964"
+        ]
+      ]
+    },
+    {
+      "userQuery": "Clean Air Act",
+      "records": [
+        [
+          "BILLS-104hr3519ih",
+          "Clean Air Act Amendments of 1996"
+        ],
+        [
+          "CREC-2011-03-31",
+          "CLEAN AIR ACT"
+        ],
+        [
+          "CREC-2011-02-09",
+          "CLEAN AIR ACT"
+        ],
+        [
+          "CREC-2011-03-14",
+          "CLEAN AIR ACT"
+        ],
+        [
+          "CREC-2011-03-31",
+          "CLEAN AIR ACT"
+        ]
+      ]
+    },
+    {
+      "userQuery": "Voting Rights Act",
+      "records": [
+        [
+          "CREC-2015-07-29",
+          "VOTING RIGHTS ACT"
+        ],
+        [
+          "CREC-2006-06-21",
+          "VOTING RIGHTS ACT"
+        ],
+        [
+          "CREC-2013-02-25",
+          "VOTING RIGHTS ACT"
+        ],
+        [
+          "CREC-2013-06-27",
+          "VOTING RIGHTS ACT"
+        ],
+        [
+          "CREC-2015-07-23",
+          "VOTING RIGHTS ACT"
+        ]
+      ]
+    }
+  ],
+  "costUSD": null,
+  "notes": [
+    "* Reran the existing matched top-five benchmark. OpenAlex REST 6/6 first, median 387 ms. MCP discovery HTTP 401. The REST key does not provide [connector OAuth](https://help.openalex.org/access/connector/). No sign-in, 25/26 boundary check or false-match trial was simulated as live evidence.",
+    "* CourtListener REST and MCP both recovered Miranda at 3 and Roe at 4, missed Brown and completed 3/3. Medians 586 and 331 ms respectively. No 429 on this run.",
+    "* Fixed the GovInfo benchmark to parse the nested structuredContent JSON envelope. Three paired searches now complete. REST title matches 0/3, median 221 ms. MCP title matches 3/3, median 224 ms. Audited IDs show Congressional Record entries or an amendment bill rather than the intended laws. Treat these as title hits only."
+  ]
+}

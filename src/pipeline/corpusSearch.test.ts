@@ -112,6 +112,7 @@ test('corpusSearch', async (t) => {
 
   await t.test('returns [] without calling anything when SUPABASE_URL is unset', async () => {
     delete process.env.SUPABASE_URL;
+    process.env.VECTOR_STORE_PROVIDER = 'supabase';
     const store = new FakeStore([hit()]);
     const embedCalls: string[][] = [];
     const results = await corpusSearch('a query', {

@@ -233,10 +233,10 @@ const rawFields = {
     ),
   ...roleFields('VERIFY', 'verify'),
   ALEXANDRIA_CLAIM_CHECK: z
-    .enum(['off'])
+    .enum(['off', 'local-qwen'])
     .optional()
     .describe(
-      'Set to "off" to disable library_answer/library_research claim verification (the verify role checking each cited sentence against its source text). On by default; verify falls back to the synth role when ALEXANDRIA_VERIFY_* is unset.',
+      'Use "local-qwen" with the Windows local model launcher for DeBERTa screening and Qwen review. By default verify falls back to synth. Set "off" to skip the library_answer sentence check.',
     ),
 
   // ── Routing (src/tools/libraryAsk.ts, src/utils/catalogIndex.ts) ────────
@@ -324,8 +324,13 @@ const rawFields = {
     .regex(/^[0-9a-f]{32}$/, 'must be a 32-character lowercase hex Cloudflare account id')
     .optional()
     .describe(
-      'Cloudflare account ID (32 lowercase hex characters) for the Browser Run fetch tier (tier 4, after crawl4ai): POSTs to https://api.cloudflare.com/client/v4/accounts/<id>/browser-rendering/markdown. Requires CLOUDFLARE_BROWSER_RUN_TOKEN too; hides the tier without both.',
+      'Cloudflare account ID (32 lowercase hex characters) for the Browser Run fetch tier (tier 4, after crawl4ai): POSTs to https://api.cloudflare.com/client/v4/accounts/<id>/browser-run/markdown. Requires CLOUDFLARE_BROWSER_RUN_TOKEN too; hides the tier without both.',
     ),
+  CLOUDFLARE_WORKERS_AI_TOKEN: z
+    .string()
+    .min(1)
+    .optional()
+    .describe('Scoped Workers AI token for optional embeddings.'),
   CLOUDFLARE_BROWSER_RUN_TOKEN: z
     .string()
     .optional()
@@ -342,18 +347,23 @@ const rawFields = {
     ),
   KNOWLEDGE_MCP_TOKEN: z.string().optional().describe('Bearer token for KNOWLEDGE_MCP_URL.'),
   // Task 12: corpus-as-cache (src/pipeline/corpusSearch.ts). Folds
-  // previously-ingested chunks (already in Supabase from library_ingest)
+  // previously ingested chunks from the selected vector store
   // into library_answer as one more RRF list, read straight from the
-  // stored text with no adapter round-trip. Gated on SUPABASE_URL plus a
-  // configured `embeddings` role; only chunks from a source whose registry
+  // stored text with no adapter round-trip. Only chunks from a source whose registry
   // freshness is "static" or "daily" are ever eligible - never "realtime".
+  ALEXANDRIA_SQLITE_SEARCH: z
+    .enum(['literal', 'hybrid'])
+    .optional()
+    .describe(
+      'Private SQLite only. Set literal for FTS5 substring acceleration or hybrid to also fuse BM25 and vector results. Indexes persist after first use. Unset keeps scan and vector defaults.',
+    ),
   ALEXANDRIA_CORPUS_MIN_SIM: z.coerce
     .number()
     .min(0)
     .max(1)
-    .default(0.92)
+    .optional()
     .describe(
-      'Minimum cosine similarity (0-1) for a corpus-as-cache hit to be folded into library_answer. Only chunks from a "static" or "daily" freshness source are ever eligible.',
+      'Minimum cosine similarity (0-1, default 0.60 local or 0.92 hosted) for a corpus-as-cache hit to be folded into library_answer. Only chunks from a "static" or "daily" freshness source are ever eligible.',
     ),
 
   // ── library_ingest storage (src/pipeline/**) ────────────────────────────
@@ -361,27 +371,87 @@ const rawFields = {
     .string()
     .optional()
     .describe(
-      'Supabase project URL. Required for library_ingest and for ALEXANDRIA_LEDGER=supabase.',
+      'Supabase project URL. Required for hosted ingestion and for ALEXANDRIA_LEDGER=supabase.',
     ),
   SUPABASE_SERVICE_ROLE_KEY: z
     .string()
     .optional()
     .describe(
-      'Supabase service role key. Required for library_ingest and for ALEXANDRIA_LEDGER=supabase.',
+      'Supabase service role key. Required for hosted ingestion and for ALEXANDRIA_LEDGER=supabase.',
     ),
   SUPABASE_TABLE: z
     .string()
     .optional()
     .describe('Table name for library_ingest chunks. Default knowledge_chunks.'),
   EMBEDDING_PROVIDER: z
+    .enum(['local', 'openai', 'workers-ai'])
+    .optional()
+    .describe('Use local for Nomic ingestion and routing, or openai for hosted embeddings.'),
+  VECTOR_STORE_PROVIDER: z
+    .enum(['sqlite', 'supabase', 'postgres'])
+    .optional()
+    .describe(
+      'Storage for ingestion. sqlite is the local default. Select postgres for Neon or portable pgvector, supabase for the legacy SDK.',
+    ),
+  ALEXANDRIA_DATABASE_URL: z
     .string()
     .optional()
-    .describe('library_ingest embedding provider. Only "openai" (the default) is implemented.'),
-  VECTOR_STORE_PROVIDER: z
+    .describe('Private PostgreSQL connection URL. Only used with VECTOR_STORE_PROVIDER=postgres.'),
+  ALEXANDRIA_LIBRARY: z
+    .string()
+    .min(1)
+    .optional()
+    .describe('Private PostgreSQL library identifier. Required for postgres storage.'),
+  ALEXANDRIA_EMBEDDING_REVISION: z
+    .string()
+    .min(1)
+    .optional()
+    .describe('Pinned hosted embedding deployment revision for a private index.'),
+  ALEXANDRIA_RESEARCH_CLIENT_DAILY_USD: z
+    .string()
+    .regex(/^(?:0|[1-9]\d{0,5})(?:\.\d{1,9})?$/)
+    .optional()
+    .describe(
+      'Daily gross US dollar ceiling per operator-assigned client. Zero allows free calls only.',
+    ),
+  ALEXANDRIA_RESEARCH_DEPLOYMENT_DAILY_USD: z
+    .string()
+    .regex(/^(?:0|[1-9]\d{0,5})(?:\.\d{1,9})?$/)
+    .optional()
+    .describe('Daily gross US dollar ceiling across callers sharing this SQLite ledger.'),
+  ALEXANDRIA_RESEARCH_HOST_USD: z
     .string()
     .optional()
     .describe(
-      'library_ingest vector store provider. Only "supabase" (the default) is implemented.',
+      'JSON mapping exact hostnames of unpriced APIs to fixed maximum USD per call as decimal strings.',
+    ),
+  ALEXANDRIA_RESEARCH_CLIENT: z
+    .string()
+    .optional()
+    .describe(
+      'Operator-assigned research budget scope. Use separate launchers for different clients.',
+    ),
+  ALEXANDRIA_RESEARCH_LEDGER: z
+    .string()
+    .optional()
+    .describe('Shared SQLite accounting file for deployment-wide research request limits.'),
+  ALEXANDRIA_RESEARCH_CLIENT_DAILY: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .optional()
+    .describe('UTC daily research call cap for this client. Zero disables upstream work.'),
+  ALEXANDRIA_RESEARCH_DEPLOYMENT_DAILY: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .optional()
+    .describe('UTC daily research call cap across clients sharing the ledger.'),
+  ALEXANDRIA_LOCAL_DIR: z
+    .string()
+    .optional()
+    .describe(
+      'Private directory for corpus.sqlite and cached model files. Defaults to ~/.alexandria.',
     ),
   ALEXANDRIA_CHUNK_PREFIX: z
     .enum(['off'])

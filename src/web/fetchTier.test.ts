@@ -623,7 +623,7 @@ test('fetchAsText', async (t) => {
       assert.equal(browserRunCalls.length, 1);
       assert.equal(
         browserRunCalls[0].url,
-        'https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/browser-rendering/markdown',
+        'https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/browser-run/markdown',
       );
       assert.equal(browserRunCalls[0].headers.Authorization, 'Bearer test-cf-token');
       assert.deepEqual(browserRunCalls[0].body, { url: target });

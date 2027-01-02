@@ -1,0 +1,5 @@
+langextract==1.7.3
+openai==3.76.1
+trafilatura==2.4.0
+requests==2.34.2
+lxml==6.2.1

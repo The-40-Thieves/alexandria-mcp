@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-30",
+  "source": "loc",
+  "item": {
+    "title": "The Topeka state journal (Topeka, Kansas), December 10, 1919, (HOME EDITION)",
+    "chars": 30671,
+    "returned": 30671,
+    "truncated": true,
+    "city": true,
+    "date": true,
+    "url": "https://www.loc.gov/item/sn82016014/1919-12-10/ed-1/"
+  },
+  "page": {
+    "title": "Chronicling America · sn82016014/1919-12-10/ed-1",
+    "chars": 30671,
+    "returned": 30671,
+    "truncated": false,
+    "city": true,
+    "date": true,
+    "url": "https://www.loc.gov/item/sn82016014/1919-12-10/ed-1/"
+  },
+  "segment": "/service/ndnp/khi/batch_khi_bender_ver01/data/sn82016014/00212474198/1919121001/0753.xml",
+  "note": "Additional permitted LOC sample. Does not replace the original ten targets. HathiTrust ISBN 9780679783268 was search-only (ic). No text stored or ingested."
+}

@@ -124,6 +124,9 @@ export async function chroniclingAmericaRead(id: string): Promise<{
 }
 
 register('chroniclingamerica', {
+  // Repeated weekly regressions and isolated recheck on 2026-12-30 (fetch failure).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     'Chronicling America (LOC): full OCR text of US newspapers 1770-1963, now served via the unified loc.gov search/item API.',
   supportsIngest: true,

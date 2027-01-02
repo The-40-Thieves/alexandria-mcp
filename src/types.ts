@@ -4,6 +4,10 @@
 export type LibrarySource = string;
 
 export interface LibraryResult {
+  identifiers?: string[];
+  doi?: string;
+  withdrawn?: boolean;
+  reporter?: string;
   id: string;
   source: LibrarySource;
   title: string;
@@ -23,6 +27,8 @@ export interface LibraryResult {
   // src/tools/libraryAnswer.ts's readTopSources() uses it directly instead
   // of calling the source adapter's read() - there is nothing to fetch.
   fullText?: string;
+  license?: string;
+  attribution?: string;
 }
 
 export interface Chunk {
@@ -146,6 +152,7 @@ export interface VectorQueryHit {
 }
 
 export interface VectorStoreProvider {
+  refresh?(chunks: Chunk[], embedder: EmbeddingProvider, namespace: string): Promise<number>;
   upsert(chunks: Chunk[], embeddings: number[][], mcpName: string): Promise<number>;
   isDuplicate(sourceId: string, mcpName: string): Promise<boolean>;
   // Task 12: corpus-as-cache. Nearest-neighbor search over previously

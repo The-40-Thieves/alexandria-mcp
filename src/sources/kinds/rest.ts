@@ -40,12 +40,12 @@ export interface RestSpec<TRaw> {
 
 // Throws "<name> requires <ENV>" via registry.ts's requireKey() when auth
 // is declared and its env var is absent.
-function requireAuthValue(name: string, auth?: AuthSpec): string | undefined {
+export function requireAuthValue(name: string, auth?: AuthSpec): string | undefined {
   if (!auth || auth.type === 'none' || !auth.env) return undefined;
   return requireKey(name, auth.env);
 }
 
-function applyAuth(
+export function applyAuth(
   url: string,
   headers: Record<string, string>,
   auth: AuthSpec | undefined,

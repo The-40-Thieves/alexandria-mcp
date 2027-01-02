@@ -68,6 +68,8 @@ export type ConciseCitation = Omit<Citation, 'grade' | 'resolves' | 'via'>;
 function toConciseCitation(c: Citation): ConciseCitation {
   const row: ConciseCitation = { n: c.n, source: c.source, id: c.id, title: c.title };
   if (c.url !== undefined) row.url = c.url;
+  if (c.attribution !== undefined) row.attribution = c.attribution;
+  if (c.license !== undefined) row.license = c.license;
   return row;
 }
 

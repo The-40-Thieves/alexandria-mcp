@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from '../config.ts';
+import { LOCAL_INDEX_ID } from '../pipeline/providers/local.ts';
 import { type Cluster, catalog, type Freshness } from '../sources/registry.ts';
 import { embed, hasEmbeddingsConfigured, roleConfig } from './providers.ts';
 
@@ -44,7 +45,12 @@ function entryText(name: string, description: string, cluster: Cluster): string 
 // another model's vectors under the same text - two models can disagree on
 // dimensionality and semantics for the identical string.
 function cacheKey(text: string): string {
-  const model = roleConfig('embeddings').model;
+  const model =
+    config.EMBEDDING_PROVIDER === 'local'
+      ? LOCAL_INDEX_ID
+      : config.EMBEDDING_PROVIDER === 'workers-ai'
+        ? `workers-bge-base-v1.5:${config.ALEXANDRIA_EMBEDDING_REVISION}`
+        : roleConfig('embeddings').model;
   return createHash('sha256').update(`${model}\0${text}`, 'utf8').digest('hex');
 }
 
@@ -320,7 +326,7 @@ async function rankCosineScored(
   entries: CatalogEntry[],
   preferredFreshness?: Freshness,
 ): Promise<ScoredEntry[]> {
-  const [queryVector] = await embed([query]);
+  const [queryVector] = await embed([query], 'query');
   const preferredRank = preferredFreshness ? FRESHNESS_RANK[preferredFreshness] : undefined;
   const scored = entries.map((entry) => {
     let score = entry.vector ? cosineSimilarity(queryVector, entry.vector) : -1;

@@ -17,6 +17,8 @@ export function authParam(): string {
 }
 
 interface OAWork {
+  ids?: Record<string, string | null>;
+  is_retracted?: boolean;
   id: string;
   title?: string;
   authorships?: Array<{ author: { display_name: string } }>;
@@ -54,6 +56,15 @@ export function normalizeOpenAlex(data: OAResponse): LibraryResult[] {
   return (data.results || []).map((w) => ({
     id: w.id.replace('https://openalex.org/', ''),
     source: 'openalex' as const,
+    ...(w.ids
+      ? {
+          identifiers: Object.entries(w.ids).flatMap(([k, v]) =>
+            v && ['doi', 'pmid', 'pmcid', 'openalex'].includes(k) ? [k + ':' + v] : [],
+          ),
+        }
+      : {}),
+    ...(w.doi ? { doi: w.doi.replace('https://doi.org/', '') } : {}),
+    ...(typeof w.is_retracted === 'boolean' ? { withdrawn: w.is_retracted } : {}),
     title: w.title || 'Untitled',
     authors: (w.authorships || []).map((a) => a.author.display_name),
     year: w.publication_year,
@@ -80,7 +91,7 @@ export async function openalexSearch(query: string, limit = 10): Promise<Library
   const data = await fetchJSON<OAResponse>(
     `${BASE}/works?search=${encodeURIComponent(query)}&per_page=${limit}&${authParam()}`,
   );
-  logCost(data.meta, `search("${query}")`);
+  logCost(data.meta, 'search');
   return normalizeOpenAlex(data);
 }
 
@@ -108,7 +119,7 @@ export async function openalexRead(id: string): Promise<{
 
 register('openalex', {
   description:
-    'OpenAlex: 200M+ scholarly works. Free replacement for Scopus/Web of Science. Covers all disciplines. No API key required (set CONTACT_EMAIL for the polite pool, or OPENALEX_API_KEY for the paid tier).',
+    'OpenAlex: 200M+ scholarly works. Free replacement for Scopus/Web of Science. Covers all disciplines. No API key required (set CONTACT_EMAIL for the polite pool, or OPENALEX_API_KEY for authenticated access, including the free allowance).',
   supportsIngest: true,
   kind: 'rest',
   cluster: 'academic',

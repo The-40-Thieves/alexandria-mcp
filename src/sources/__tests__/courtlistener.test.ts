@@ -8,6 +8,27 @@ const fixture = JSON.parse(
   readFileSync(path.resolve(process.cwd(), 'eval/fixtures/courtlistener-search.json'), 'utf8'),
 );
 
+test('v4 nested opinion identifiers prefer the lead and skip unreadable clusters', () => {
+  const rows = normalizeCourtlistener({
+    count: 3,
+    results: [
+      {
+        opinions: [
+          { id: 12, type: 'dissent' },
+          { id: 99, type: 'lead-opinion' },
+        ],
+      },
+      { opinions: [] },
+      { opinions: [{ id: 5 }], citation: ['74 S. Ct. 686', '347 U.S. 483'] },
+    ],
+  });
+  assert.deepEqual(
+    rows.map((r) => r.id),
+    ['99', '5'],
+  );
+  assert.equal(rows[1].reporter, '347 U.S. 483');
+});
+
 test('normalizeCourtlistener', async (t) => {
   await t.test('maps /search/?type=o results', () => {
     const out = normalizeCourtlistener(fixture);

@@ -1,0 +1,397 @@
+{
+  "core": {
+    "default": "defuddle",
+    "openweb": "native"
+  },
+  "rows": [
+    {
+      "catalog": "gutenberg",
+      "query": "Pride and Prejudice",
+      "id": "1342",
+      "provider": "catalog",
+      "status": "unavailable",
+      "ms": 15018
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Pride and Prejudice",
+      "id": "1342",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 846,
+      "raw": 5,
+      "unique": 5,
+      "rank": 5,
+      "latency": 280,
+      "chars": 2572,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Pride and Prejudice",
+      "id": "1342",
+      "provider": "exa",
+      "status": "ok",
+      "ms": 640,
+      "raw": 5,
+      "unique": 5,
+      "rank": 5,
+      "latency": 0,
+      "chars": 2572,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Attention Is All You Need",
+      "id": "1706.03762",
+      "provider": "catalog",
+      "status": "ok",
+      "ms": 746,
+      "rank": 0,
+      "raw": 5
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Attention Is All You Need",
+      "id": "1706.03762",
+      "provider": "exa",
+      "status": "rate-limited",
+      "ms": 87
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Attention Is All You Need",
+      "id": "1706.03762",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 610,
+      "raw": 5,
+      "unique": 5,
+      "rank": 4,
+      "latency": 95,
+      "chars": 2336,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Frankenstein",
+      "id": "84",
+      "provider": "catalog",
+      "status": "unavailable",
+      "ms": 15001
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Frankenstein",
+      "id": "84",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 795,
+      "raw": 5,
+      "unique": 5,
+      "rank": 5,
+      "latency": 287,
+      "chars": 200000,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Frankenstein",
+      "id": "84",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Language Models are Few-Shot Learners",
+      "id": "2005.14165",
+      "provider": "catalog",
+      "status": "ok",
+      "ms": 892,
+      "rank": 0,
+      "raw": 5
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Language Models are Few-Shot Learners",
+      "id": "2005.14165",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Language Models are Few-Shot Learners",
+      "id": "2005.14165",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 576,
+      "raw": 5,
+      "unique": 5,
+      "rank": 4,
+      "latency": 35,
+      "chars": 3254,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Moby Dick",
+      "id": "2701",
+      "provider": "catalog",
+      "status": "unavailable",
+      "ms": 15002
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Moby Dick",
+      "id": "2701",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 737,
+      "raw": 5,
+      "unique": 5,
+      "rank": 4,
+      "latency": 21,
+      "chars": 2785,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "Moby Dick",
+      "id": "2701",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Deep Residual Learning for Image Recognition",
+      "id": "1512.03385",
+      "provider": "catalog",
+      "status": "ok",
+      "ms": 881,
+      "rank": 0,
+      "raw": 5
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Deep Residual Learning for Image Recognition",
+      "id": "1512.03385",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Deep Residual Learning for Image Recognition",
+      "id": "1512.03385",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 567,
+      "raw": 5,
+      "unique": 5,
+      "rank": 2,
+      "latency": 23,
+      "chars": 2040,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "The Adventures of Sherlock Holmes",
+      "id": "1661",
+      "provider": "catalog",
+      "status": "unavailable",
+      "ms": 15001
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "The Adventures of Sherlock Holmes",
+      "id": "1661",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 784,
+      "raw": 5,
+      "unique": 5,
+      "rank": 3,
+      "latency": 72,
+      "chars": 2965,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "The Adventures of Sherlock Holmes",
+      "id": "1661",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Denoising Diffusion Probabilistic Models",
+      "id": "2006.11239",
+      "provider": "catalog",
+      "status": "ok",
+      "ms": 639,
+      "rank": 0,
+      "raw": 5
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Denoising Diffusion Probabilistic Models",
+      "id": "2006.11239",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Denoising Diffusion Probabilistic Models",
+      "id": "2006.11239",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 581,
+      "raw": 5,
+      "unique": 5,
+      "rank": 2,
+      "latency": 21,
+      "chars": 1582,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "The Picture of Dorian Gray",
+      "id": "174",
+      "provider": "catalog",
+      "status": "unavailable",
+      "ms": 15001
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "The Picture of Dorian Gray",
+      "id": "174",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 676,
+      "raw": 5,
+      "unique": 5,
+      "rank": 0
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "The Picture of Dorian Gray",
+      "id": "174",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "id": "2010.11929",
+      "provider": "catalog",
+      "status": "ok",
+      "ms": 1294,
+      "rank": 0,
+      "raw": 5
+    },
+    {
+      "catalog": "arxiv",
+      "query": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "id": "2010.11929",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "id": "2010.11929",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 620,
+      "raw": 5,
+      "unique": 5,
+      "rank": 3,
+      "latency": 61,
+      "chars": 63622,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "A Tale of Two Cities",
+      "id": "98",
+      "provider": "catalog",
+      "status": "unavailable",
+      "ms": 15001
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "A Tale of Two Cities",
+      "id": "98",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 759,
+      "raw": 5,
+      "unique": 5,
+      "rank": 5,
+      "latency": 258,
+      "chars": 2654,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    },
+    {
+      "catalog": "gutenberg",
+      "query": "A Tale of Two Cities",
+      "id": "98",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Generative Adversarial Networks",
+      "id": "1406.2661",
+      "provider": "catalog",
+      "status": "ok",
+      "ms": 588,
+      "rank": 0,
+      "raw": 5
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Generative Adversarial Networks",
+      "id": "1406.2661",
+      "provider": "exa",
+      "status": "rate-limited"
+    },
+    {
+      "catalog": "arxiv",
+      "query": "Generative Adversarial Networks",
+      "id": "1406.2661",
+      "provider": "searxng",
+      "status": "ok",
+      "ms": 725,
+      "raw": 5,
+      "unique": 5,
+      "rank": 3,
+      "latency": 26,
+      "chars": 1720,
+      "attributed": true,
+      "stable": true,
+      "via": "native"
+    }
+  ]
+}

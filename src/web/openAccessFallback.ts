@@ -100,6 +100,7 @@ export async function withOpenAccessFallback(result: ReadResult): Promise<ReadRe
   try {
     let text: string;
     let title = result.title;
+    let clipped = false;
     let pages: NonNullable<ReadResult['pages']> | undefined;
     if (oa.via === 'pmc') {
       const pmcid = pmcidFromBiocUrl(oa.url);
@@ -110,11 +111,16 @@ export async function withOpenAccessFallback(result: ReadResult): Promise<ReadRe
       const page = await fetchAsText(oa.url);
       if (!page.text) throw new Error(`empty text fetching ${oa.url}`);
       text = page.text;
+      clipped = !!page.truncated;
       title = result.title || page.title;
       if (page.via === 'pdf' && page.pages) pages = pdfPagesToCharPages(page.pages);
     }
     const enriched: ReadResult = { ...result, metadataOnly: false, title, ...truncateText(text) };
     if (pages) enriched.pages = pages;
+    if (clipped) {
+      enriched.truncated = true;
+      enriched.truncatedAt = enriched.text?.length;
+    }
     // The adapter's own abstract/stub is kept under `note` rather than
     // discarded - a short-text trigger means the adapter DID return
     // something real, just not full text.

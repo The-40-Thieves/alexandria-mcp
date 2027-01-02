@@ -277,6 +277,55 @@ test('runAsk / libraryAsk', async (t) => {
     },
   );
 
+  await t.test(
+    'ctext routing preserves Unicode works and deduplicates equivalent titles',
+    async (t) => {
+      const router = await startFakeRouter(() => ({
+        intent: 'Chinese classics',
+        routes: [{ source: 'ctext', query: 'unicode fixture', reason: 'Chinese texts' }],
+      }));
+      t.after(() => router.close());
+      process.env.ALEXANDRIA_ROUTER_BASE_URL = router.url;
+      process.env.ALEXANDRIA_ROUTER_API_KEY = 'test-key';
+      const titles = [
+        '論語',
+        '道德經',
+        'Jerusalem',
+        'كتاب',
+        'Δίκη',
+        '第2卷',
+        '章2',
+        'Café',
+        '…',
+        '📚',
+        'Book 文',
+        'Book 字',
+      ];
+      const books = [...titles, '論語', 'Cafe\u0301'].map((title, i) => ({
+        title,
+        urn: `ctp:${i}`,
+      }));
+      books.push({ ...books[8] });
+      t.mock.method(globalThis, 'fetch', (input: RequestInfo | URL, init?: RequestInit) =>
+        String(input).startsWith('https://api.ctext.org/')
+          ? Promise.resolve(Response.json({ books }))
+          : originalFetch(input, init),
+      );
+      const result = await libraryAsk(
+        'ctext Chinese Text Project Confucius Chinese classics',
+        5,
+        20,
+      );
+      assert.deepEqual(
+        result.results.map((r) => r.title),
+        titles,
+      );
+      assert.equal(result.total_results, titles.length);
+      delete process.env.ALEXANDRIA_ROUTER_BASE_URL;
+      delete process.env.ALEXANDRIA_ROUTER_API_KEY;
+    },
+  );
+
   await t.test('caps the routes kept at maxSources even if the model returns more', async () => {
     const router = await startFakeRouter(() => ({
       intent: 'find astronomy papers',

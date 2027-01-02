@@ -1,0 +1,734 @@
+{
+  "generationSha256": "80012be50f6202cd7c5399db15f6d70530bf053d0c3e6e5d3d1bb4832a81dce0",
+  "rubric": "Review against title and abstract before verifier scoring. Flag any material change in scope, certainty, entity, attribution, or direction. Uncited generations are separate. Borderline judgments are retained for sensitivity analysis.",
+  "originals": [
+    {
+      "id": "cs/9908015v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result or contribution of the paper is the design of a digital library server and a knowledge-based Web environment that enable authors to submit summaries of their document's claimed contributions and their relations to the literature, thereby supporting a community-constructed semantic hypertext for interpreting ideas within their context [1]."
+    },
+    {
+      "id": "cs/9910015v3",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of \"PIPE: Personalizing Recommendations via Partial Evaluation\" is that personalizing web content can be advantageously viewed as a form of partial evaluation where a recommendation space is modeled as a program and partially evaluated with respect to user preferences to obtain specialized content [1]."
+    },
+    {
+      "id": "cs/9912002v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of the paper is the introduction of a geometric linear model for information retrieval systems that predicts the number of relevant documents retrieved by systems tested in TREC 6 [1]."
+    },
+    {
+      "id": "cs/0002010v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of the paper is the discussion of two adaptive recommendation systems, TalkMine and @ApWeb, which utilize biological network metaphors to improve information retrieval by operating simultaneously at the semantic level of user knowledge categories and the structural level of document associations [1]."
+    },
+    {
+      "id": "cs/0003001v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of the paper is the presentation of XML documents called NewsForms that represent the key points of 17 types of news events [1]."
+    },
+    {
+      "id": "cs/0003043v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of \"Automatic Classification of Text Databases through Query Probing\" is the proposal of a novel strategy that automates the classification of search-only text databases by training a rule-based document classifier to generate probing queries, which are then used to classify databases based on the number of matches they produce [1]."
+    },
+    {
+      "id": "cs/0004008v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of the paper is the development and validation of Qaviar, an automated evaluation system that achieves a 93% to 95% agreement with human judges on answer correctness and a Kendall's Tau correlation of 0.920 when ranking 41 question-answering systems [1]."
+    },
+    {
+      "id": "cs/0005020v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of the paper is the presentation of MEAD, a multi-document summarizer that generates summaries using cluster centroids from a topic detection and tracking system, alongside two new techniques for sentence utility and subsumption applied to evaluation, and two user studies testing these models [1]."
+    },
+    {
+      "id": "cs/0005026v1",
+      "subject": "cs.IR",
+      "supported": false,
+      "issue": "The source discusses carrying a key. The answer extends the claim to all transmission and reliance on untrusted nodes.",
+      "borderline": true,
+      "answer": "The main result is the presentation of a one-time pad based cipher designed to provide both data protection and integrity for mobile code arriving at remote hosts without requiring the transmission of encryption keys or reliance on untrusted nodes [1]."
+    },
+    {
+      "id": "cs/0005028v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result of the paper is a fast, low-memory method for identifying a user's fixed string set (such as commands or instructions) by using iterative additive and rotating hash functions to ensure no collisions between valid strings while narrowing collisions between random and valid strings [1]."
+    },
+    {
+      "id": "cs/0007003v1",
+      "subject": "cs.IR",
+      "supported": false,
+      "issue": "Attributes the earlier study to this paper.",
+      "answer": "The main result or contribution of \"Using compression to identify acronyms in text\" is the demonstration that compression models can distinguish different lexical token types such as names, dates, and locations to identify and locate them in running text [1]."
+    },
+    {
+      "id": "cs/0007017v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result or contribution of \"Fuzzy data: XML may handle it\" is a gradual and pragmatic approach that uses XML technology to increase model flexibility for fuzzy data that is difficult to organize in a single database [1]."
+    },
+    {
+      "id": "cs/0007041v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result or contribution of \"Relevance as Deduction: A Logical View of Information Retrieval\" is the introduction of a simple but powerful logical framework for relevance feedback derived from nonmonotonic logic, which reverses the traditional paradigm of defining probabilities on top of conditionals by instead using numerical information to define logical consequence [1]."
+    },
+    {
+      "id": "astro-ph/0008307v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result or contribution of the paper is the presentation of two specific user scenarios that illustrate the desired capabilities and power of a Virtual Observatory Design Reference Mission by demonstrating how applications and linkages across catalog and image domains can address specific astrophysics research problems [1]."
+    },
+    {
+      "id": "cs/0008019v1",
+      "subject": "cs.IR",
+      "supported": false,
+      "issue": "The abstract reports a comparison without a winner.",
+      "answer": "The main result or contribution of the paper is an experimental comparison demonstrating that a Naive Bayesian classifier trained automatically on personal e-mail messages outperforms filters based on manually constructed keyword patterns, while also introducing cost-sensitive measures and investigating factors such as attribute-set size, training-corpus size, lemmatization, and stop lists [1]."
+    },
+    {
+      "id": "cs/0009009v1",
+      "subject": "cs.IR",
+      "supported": true,
+      "answer": "The main result is that both the Naive Bayesian classifier and a memory-based learning approach achieve very accurate spam filtering and outperform clearly the keyword-based filter of a widely used e-mail reader [1]."
+    },
+    {
+      "id": "0708.0254v1",
+      "subject": "astro-ph.GA",
+      "supported": false,
+      "issue": "Potential flux errors become findings.",
+      "answer": "The main result is that comparing IRAS and AKARI fluxes revealed that some IRAS measurements were over or underestimated due to local background effects and that AKARI observations successfully resolved IRAS sources into multiple components [1]."
+    },
+    {
+      "id": "0710.4316v5",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result is that the paper argues the hypothesis of gravitational repulsion between matter and antimatter can be tested by detecting antineutrinos ejected from supermassive black holes by new neutrino telescopes [1]."
+    },
+    {
+      "id": "0802.3424v1",
+      "subject": "astro-ph.GA",
+      "supported": false,
+      "issue": "Omits the different starting temperatures and approach to equilibrium.",
+      "borderline": true,
+      "answer": "The main result is that the total Tsallis entropy of two systems in thermal contact cannot decrease after they come into contact, which leads to a generalization of the principle of entropy increase in the framework of nonextensive statistical mechanics [1]."
+    },
+    {
+      "id": "0806.0684v2",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result or contribution of the paper is the presentation of a general sketch regarding how space dimensionality depends on Anthropic arguments and the proposal of a new argument supporting a stable scenario for space dimensionality over time scales longer than those required for the existence of highly-evolved life on Earth [1]."
+    },
+    {
+      "id": "0806.1513v6",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result of the study is that the j x B force does not play an important role on plasma dynamics in the intermediate range of distances 6-12 kpc from the galactic center, but becomes the most crucial factor for larger distances where r > 15 kpc [1]."
+    },
+    {
+      "id": "0807.0794v1",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result or contribution of \"Neutrinos and Gamma Rays from Galaxy Clusters\" is the examination of the possible detection of gamma-rays and neutrinos from the Coma cluster and other gamma-ray bright clusters (Abell 85, 1758, and 1914) using the GLAST satellite, ICECUBE, and Auger experiments, with specific predictions that ICECUBE could detect up to 0.3 neutrino events per year from the Coma cluster and up to a few per year from the Abell clusters under favorable proton spectral conditions [1]."
+    },
+    {
+      "id": "0808.0498v2",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result is that inserting a triaxial rotating long bar into the Milky Way potential moves tracer stars near the bar into the bar-region and the bulge, though these effects are described as slight and under continuing study [1]."
+    },
+    {
+      "id": "0809.1972v5",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "parser": true,
+      "answer": "The main result of the paper is a comparison of mass density profiles for five galaxies of varying sizes computed using Newtonian theory, Modified Newtonian Dynamics (MoND), and Vacuum Modified Gravity without Dark Matter to assess which theory best explains the observed rotation curves. [1]"
+    },
+    {
+      "id": "0811.1602v3",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result is that while the Galaxy hosts approximately 10^5 double compact object binaries emitting low-frequency gravitational waves, only a handful of disk systems are detectable by LISA, with none from the halo or bulge, primarily because most systems have high eccentricities and long orbital periods that cause inefficient signal accumulation [1]."
+    },
+    {
+      "id": "0812.4063v1",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result of the paper is the study of corrections to relativistic orbits induced by gravitomagnetic effects, which include a new nutation effect arising from c^{-3} corrections alongside standard periastron corrections [1]."
+    },
+    {
+      "id": "0901.0040v1",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result or contribution of \"New knowledge of the Galactic magnetic fields\" is that it delineates large-scale magnetic fields along the spiral arms in a much larger region than ever before using data from newly discovered pulsars [1]."
+    },
+    {
+      "id": "0901.0092v3",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result of the study is the presentation of a list of interstellar absorption lines in the direction of HD 37061 in the M 43 nebula, which includes a large number of H2 molecular absorption lines arising from vibrationally excited levels with an ortho/para H2 ratio of 2.7 and rotational temperatures exceeding 2000 K for vibrational levels 1 through 5 [1]."
+    },
+    {
+      "id": "0901.0106v1",
+      "subject": "astro-ph.GA",
+      "supported": false,
+      "issue": "Drops the low-redshift population restriction.",
+      "answer": "The main result of the study is that while the VISIR data generally support the unified scenario for AGN, it reveals that a large fraction of Spitzer IRS spectra are contaminated by extended emission close to the AGN [1]."
+    },
+    {
+      "id": "0901.0116v1",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result of the study is that dipolar magnetic fields supplied on small supernova remnant scales can be amplified exponentially by the cosmic-ray-driven dynamo to present equipartition values and simultaneously transformed to large galactic scales by an inverse cascade promoted by resistive processes [1]."
+    },
+    {
+      "id": "0901.0111v1",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result is the demonstration of a global galactic dynamo action driven by cosmic rays supplied in supernova remnants, which leads to the amplification of large-scale magnetic fields and the equipartition of gas turbulent energy with magnetic and cosmic ray energies in saturated states [1]."
+    },
+    {
+      "id": "0901.0146v1",
+      "subject": "astro-ph.GA",
+      "supported": true,
+      "answer": "The main result is that the analytical model of radiative torques successfully reproduces observed torques on irregular grains and predicts that, without paramagnetic relaxation, interstellar grains with long axes perpendicular to the magnetic field always align, while recent revisions to the Lazarian and Draine model confirm that very small grains (smaller than ~0.03 micron) should be marginally aligned [1]."
+    },
+    {
+      "id": "1405.2051v1",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result or contribution of \"Merchant Sharing Towards a Zero Marginal Cost Economy\" is the proposal of a unified theory of trading and sharing that utilizes a function-based money called \"cup\" to formalize the economics of intangible goods available on the Internet [1]."
+    },
+    {
+      "id": "1405.3225v1",
+      "subject": "econ.GN",
+      "supported": false,
+      "issue": "Suggestive evidence becomes a categorical prediction limit.",
+      "borderline": true,
+      "answer": "The main result of the study is that analysts can identify stocks that will substantially outperform the market but cannot predict underperformance, and this predictive ability is conditional on recommendation changes [1]."
+    },
+    {
+      "id": "1405.4498v1",
+      "subject": "econ.GN",
+      "supported": false,
+      "issue": "Lack of support becomes evidence against any influence.",
+      "answer": "The main result of \"The Economics of BitCoin Price Formation\" is that Bitcoin market fundamentals and investor attractiveness significantly impact Bitcoin price, while macro-financial developments do not drive it [1]."
+    },
+    {
+      "id": "1407.3749v2",
+      "subject": "econ.GN",
+      "supported": false,
+      "issue": "One conditional policy comparison becomes a general ranking.",
+      "answer": "The main result is the formulation of a flexible micro-to-macro kinetic model that explains the emergence of income profiles from individual interactions and identifies policies, such as reducing welfare and subsidies for the rich, that most effectively reduce economic inequality [1]."
+    },
+    {
+      "id": "1405.7801v2",
+      "subject": "econ.GN",
+      "supported": false,
+      "issue": "Starting values are confused with the processes being stopped.",
+      "answer": "The main result of the paper is the proof of the existence and uniqueness of a symmetric Nash equilibrium for a two-player contest where contestants stop independent, nonnegative random variables drawn from a common law, with the solution characterized as a target law that is greater than or equal to the initial law in convex order, possesses an atom at zero matching the initial law's atom, is atom-free elsewhere, has a decreasing density on $(0,\\infty)$, and only decreases in density where the convex order constraint is binding [1]."
+    },
+    {
+      "id": "1406.0209v3",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result of the paper is that under regularity and monotonicity conditions, a time-dependent function $π$ exists if and only if the given stopping time $τ^{\\star}$ is the first time the diffusion $X$ exceeds a time-dependent barrier $b$, and this solution $π$ is unique with a closed-form representation based on an auxiliary reflected process [1]."
+    },
+    {
+      "id": "1406.1547v1",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result is that commodity markets with trades over a complete graph are trivial, so the study instead examines the vector space of no-arbitrage exchange rate ensembles over an arbitrary connected undirected graph while considering the minimal information required for their determination [1]."
+    },
+    {
+      "id": "1406.5120v1",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result is that a voting rule defined on a bounded distributive lattice is strategy-proof on all profiles of single-peaked total preorders if and only if it can be represented as an iterated median of projections and constants [1]."
+    },
+    {
+      "id": "1406.5022v1",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result is that the standard rational equilibrium becomes linearly unstable in a whole region of parameter space, leading to chaotic dynamics where aggregate volatility remains substantial even when idiosyncratic shocks vanish or the economy grows large [1]."
+    },
+    {
+      "id": "1406.6441v4",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result is the introduction of a thermodynamical theory of inequalities that identifies the combination of upward mobility with precariousness as a fundamental driver of inequality, formalized by a \"second-law\" inequality treating these factors as thermodynamic conjugate variables [1]."
+    },
+    {
+      "id": "1406.6620v2",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result of the paper is the proposal of a game theoretic framework demonstrating that the lognormal distribution represents the fairest pay inequality in an organization of homogeneous agents under ideal free market conditions [1]."
+    },
+    {
+      "id": "1406.7115v2",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result or contribution of the work is that capital usually leads to income and income is more accurately and easily measured, which allows the authors to summarize income distributions in countries like the USA and Germany [1]."
+    },
+    {
+      "id": "1407.1726v1",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result or contribution of the paper is that it empirically assesses the influence of television and newspapers on public support for Junichiro Koizumi and his postal privatization policy using survey data collected immediately after his 2005 electoral victory [1]."
+    },
+    {
+      "id": "1407.5305v2",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result of \"The dynamics of the leverage cycle\" is the presentation of an agent-based model demonstrating that pro-cyclical leverage leads to endogenous irregular oscillations characterized by gradual price increases followed by drastic market collapses, which can be mitigated by flexible countercyclical leverage policies or fixed leverage limits [1]."
+    },
+    {
+      "id": "1407.6222v1",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result of the paper is the demonstration that a finite set of equilibria exists in linear rational expectations models under conditions of indeterminacy, where the number of equilibria equals the number of ways to select n eigenvectors from a larger set related to stable eigenvalues [1]."
+    },
+    {
+      "id": "1407.7140v4",
+      "subject": "econ.GN",
+      "supported": true,
+      "answer": "The main result of the paper is the proposal of a semiparametric method that estimates the density of private values in first-price auctions by modeling them through conditional moment restrictions and employing a two-step procedure involving a Local Polynomial Estimator followed by a Generalized Method of Moments (GMM) procedure [1]."
+    },
+    {
+      "id": "math/0612811v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result or contribution of \"Adaptive Allocation Theory in Clinical Trials\" is the presentation of asymptotic theories with several pivotal proofs for various adaptive randomization procedures including the play-the-winner rule, Markov chain model, randomized play-the-winner rule, urn models, drop-the-loser rule, and doubly biased coin adaptive design [1]."
+    },
+    {
+      "id": "math/0701405v2",
+      "subject": "stat.ME",
+      "supported": false,
+      "issue": "Only the symmetric case has analytic boundaries.",
+      "answer": "The main result of the paper is the analytical derivation of the boundaries for L-skewness and L-kurtosis achievable by the generalized lambda distribution, along with the presentation of their contours as functions of the distribution's parameters [1]."
+    },
+    {
+      "id": "math/0702703v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the paper is that it is impossible to estimate the conditional distribution of a post-model-selection estimator with reasonable accuracy, even asymptotically, because no such estimator can be uniformly consistent [1]."
+    },
+    {
+      "id": "math/0702781v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the paper is the derivation of the finite-sample and asymptotic distributions for Leung and Barron's model averaging estimator in a linear regression model, alongside an impossibility result concerning the estimation of its finite-sample distribution [1]."
+    },
+    {
+      "id": "math/0702804v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result or contribution of \"The Loss Rank Principle for Model Selection\" is the introduction of a new model selection principle called LoRP, which selects the complexity parameter with minimal loss rank and operates without requiring a stochastic noise model [1]."
+    },
+    {
+      "id": "math/0703229v4",
+      "subject": "stat.ME",
+      "supported": false,
+      "issue": "The role of covariates is conditional on regression effects.",
+      "borderline": true,
+      "parser": true,
+      "answer": "The main result is that higher order statistical properties of data and the number of covariates are important factors in determining the minimum sample size per null required for positive false discovery rate control in multiple Studentized and F tests. [1]"
+    },
+    {
+      "id": "physics/0703160v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the paper is the definition and evaluation of an unbiased statistical estimator called \"spectral significance\" that determines the significance of a DFT peak based on frequency, amplitude, phase, and time-domain sampling to address challenges in asteroseismology [1]."
+    },
+    {
+      "id": "0704.0739v2",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the paper is the computation of the loss of power in likelihood ratio tests when testing the original parameter of a probability density extended by the first Lehmann alternative [1]."
+    },
+    {
+      "id": "0704.0744v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of \"Quantifying social group evolution\" is the development of a new clique percolation algorithm that allows for the first time the investigation of the time dependence of overlapping communities on a large scale, revealing that large groups persist longer when they can dynamically alter their membership while small groups require unchanged composition for stability [1]."
+    },
+    {
+      "id": "0704.1466v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result is that any estimator satisfying a sparsity property has maximal risk that converges to the supremum of the loss function, which diverges to infinity whenever the loss function is unbounded [1]."
+    },
+    {
+      "id": "0704.1584v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the paper is that it is impossible to estimate the unconditional distribution of a post-model-selection estimator with reasonable accuracy even asymptotically, as no such estimator can be uniformly consistent [1]."
+    },
+    {
+      "id": "0704.3686v2",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result is that rearrangement techniques can always improve non-monotonic estimates of a monotonic target function by producing a monotonic estimate that is closer to the true curve in common metrics than the original estimate [1]."
+    },
+    {
+      "id": "0704.3649v3",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of \"Quantile and Probability Curves Without Crossing\" is the proposal of a method that addresses the quantile crossing problem by sorting or monotone rearranging estimated non-monotone curves into monotone curves, which are shown to be closer to the true quantile curve in finite samples than the original curve [1]."
+    },
+    {
+      "id": "0705.0304v2",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the study is that three prospective modelling methods applied to a Mediterranean mountain area yield encouraging and comparable correct prediction scores of approximately 73% with a high degree of convergence between the statistical approaches and the GIS supervised model [1]."
+    },
+    {
+      "id": "0705.0418v1",
+      "subject": "stat.ME",
+      "supported": null,
+      "answer": "The main result or contribution of the paper is the proposal to confront classical geographical approaches using GIS with statistical approaches, specifically linear parametric models and nonparametric models, to predict land cover evolution in mountain areas."
+    },
+    {
+      "id": "0705.0503v1",
+      "subject": "stat.ME",
+      "supported": true,
+      "answer": "The main result of the paper is the derivation of the consistency and rate of convergence for a change point estimator of the Poisson process rate using the least squares method, along with the derivation of its asymptotic distribution [1]."
+    },
+    {
+      "id": "supr-con/9411003v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result of the paper is the calculation of the density of states for a layered superconductor with two layers per unit cell where one layer exhibits d-wave pairing and the other is a normal metal, revealing two distinct physical limits based on the relative positions of the Fermi surfaces and interference features arising from the coupling between interlayer tunneling and the pairing interaction [1]."
+    },
+    {
+      "id": "cond-mat/9411042v2",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result is that the phase diagram of the two-dimensional t-J model at low electron density is determined accurately by showing the ground state exhibits three phases in the limit of zero electron density: an unpaired state at small J/t, a gas of s-wave pairs for 2 < J/t < 3.4367, and a phase separated state at larger interaction strengths [1]."
+    },
+    {
+      "id": "cond-mat/9411064v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result is that the Hubbard model with an additional bond-charge interaction $X$ is solved exactly in one dimension for the case $t=X$, where $t$ is the hopping amplitude, and it is shown that for moderate Hubbard interactions $U$ the model has superconducting ground states [1]."
+    },
+    {
+      "id": "cond-mat/9411071v2",
+      "subject": "cond-mat.supr-con",
+      "supported": false,
+      "issue": "Drops the positive interaction assumptions.",
+      "borderline": true,
+      "answer": "The main result is that the mean-field theory based on U(8) canonical transformations predicts that antiferromagnetic ordering dominates near half filling while spiral states and d-wave superconductivity compete upon doping, with a phase transition from antiferromagnet to d-wave superconductor occurring for moderate Heisenberg exchange [1]."
+    },
+    {
+      "id": "cond-mat/9411121v1",
+      "subject": "cond-mat.supr-con",
+      "supported": false,
+      "issue": "Attributes spin scaling to the charge channel.",
+      "answer": "The main result of the paper is that quantum Monte Carlo simulations of the 2D attractive Hubbard model reveal qualitative differences between the temperature dependence of spin and charge correlations in the normal state, characterized by a pseudogap in the one-particle density of states and spin-gap scaling driven by collective behavior in the charge channel while the spin channel tracks the depleted density of states [1]."
+    },
+    {
+      "id": "cond-mat/9411125v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result of the paper is the proposal of a new universality class for interacting fermion systems known as the statistical-spin-liquid state, which is characterized by the exclusion of double occupancies from the physical space and differs fundamentally from both Fermi and Luttinger liquid states [1]."
+    },
+    {
+      "id": "cond-mat/9412064v1",
+      "subject": "cond-mat.supr-con",
+      "supported": false,
+      "issue": "Drops the one-band BCS condition on the inference.",
+      "borderline": true,
+      "answer": "The main result is that the simplest model fitting the ARPES data for the superconducting gap anisotropy in Bi-2212 is the anisotropic s-wave gap described by $\\cos(k_x)\\cos(k_y)$, which suggests the importance of next near neighbor Cu-Cu interactions [1]."
+    },
+    {
+      "id": "cond-mat/9412065v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result is the presentation of a theory for the effect of impurity scattering on electronic Raman scattering in unconventional superconductors, which demonstrates excellent agreement with data on three cuprate superconductors for $d_{x^{2}-y^{2}}$ pairing [1]."
+    },
+    {
+      "id": "cond-mat/9412067v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result of the theory is that a BCS model incorporating phenomenological pair potentials with on-site, nearest, and next-nearest neighbor couplings, alongside an empirical quasiparticle dispersion, can consistently explain the experimental data on the pair state of hole-doped cuprates [1]."
+    },
+    {
+      "id": "supr-con/9412001v1",
+      "subject": "cond-mat.supr-con",
+      "supported": false,
+      "issue": "An interpretation in a magnetic field becomes an unconditional identity.",
+      "borderline": true,
+      "answer": "The main result is that the onset of vortices in thin superconducting strips and wires is a nonlinear stage of primary instability of the current-carrying superconducting state [1]."
+    },
+    {
+      "id": "supr-con/9412002v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result of the study is the confirmation that the Sr/Ca ratio in the sample is 1:1 and that one Ca atom is located close to a nominal Sr-site, alongside the finding that the dimpling angle in the CuO2-plane is less than 3.5 degrees at 40 K [1]."
+    },
+    {
+      "id": "supr-con/9501001v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The paper calculates the effective charge for multimagnon infrared absorption assisted by phonons and interprets recent measured mid-infrared bands as involving one phonon plus a two-magnon virtual bound state or higher multimagnon processes [1]."
+    },
+    {
+      "id": "cond-mat/9501088v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result is that a layered superconductor with a complex order parameter whose phase switches sign from one layer to the next exhibits gapless superconductivity for sufficiently large interlayer pairing or interlayer hopping [1]."
+    },
+    {
+      "id": "cond-mat/9501110v1",
+      "subject": "cond-mat.supr-con",
+      "supported": false,
+      "issue": "Constant propagation speed is conditional on a field jump.",
+      "answer": "The main result is an analytical solution for the linear response of thin superconducting strips in perpendicular magnetic fields using matched asymptotic expansions, which reveals a weak logarithmic singularity in the magnetic field at the edges and shows that current propagates from the edges at a constant velocity rather than diffusively [1]."
+    },
+    {
+      "id": "cond-mat/9502009v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result is that the paper examines the effect of charge fluctuations on the electronic and Raman spectra of high-temperature superconductors using the non-crossing approximation (NCA) within the slave boson approach to obtain the renormalized hole spectrum and its lifetime [1]."
+    },
+    {
+      "id": "cond-mat/9502010v1",
+      "subject": "cond-mat.supr-con",
+      "supported": true,
+      "answer": "The main result is that the slave boson spectrum exhibits a plateau extending over the range of 1eV below ω=0 due to charge fluctuations, which is reflected in the calculated electronic Raman spectrum showing featureless behavior up to frequencies of the order of 1eV with polarization dependence in qualitative agreement with experiment [1]."
+    },
+    {
+      "id": "alg-geom/9202006v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result of \"Twistors, Kaehler Manifolds, and Bimeromorphic Geometry II\" is that the class of compact complex manifolds bimeromorphic to Kähler manifolds is not stable under small deformations of complex structure, as demonstrated using examples of compact complex 3-manifolds which arise as twistor spaces [1]."
+    },
+    {
+      "id": "alg-geom/9202007v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result is that for a finite simplicial fan, the complex cohomology groups of the corresponding toric variety as an analytic space coincide with the hypercohomology groups of the logarithmic double complex, which can be described combinatorially as Ishida's cohomology groups [1]."
+    },
+    {
+      "id": "alg-geom/9202008v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result is the provision of two proofs for a conjecture stating that a reduced algebraic plane curve is regular at infinity if and only if its link at infinity is a regular toral link [1]."
+    },
+    {
+      "id": "alg-geom/9202009v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result is that a non-zero higher direct image under a proper map of the ideal sheaf of a compatibly Frobenius split subvariety cannot have a support whose inverse image is contained in that subvariety [1]."
+    },
+    {
+      "id": "alg-geom/9202010v1",
+      "subject": "math.AG",
+      "supported": true,
+      "parser": true,
+      "answer": "The main result of \"Another Relation Between Approaches to the Schottky Problem\" is to demonstrate the close connections between the approach via double translation manifolds and other characterizations of Jacobian varieties based on trisecants, flexes of the Kummer variety, and the K.P. equation [1]."
+    },
+    {
+      "id": "alg-geom/9202011v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result or contribution of \"The Geometry and Arithmetic of Elliptic Surfaces\" is a survey of the theory of elliptic surfaces that provides results aimed at determining the Picard number of such surfaces, which is equivalent to determining the Mordell-Weil rank of an elliptic curve defined over a function field in one variable [1]."
+    },
+    {
+      "id": "alg-geom/9202012v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result or contribution of \"Cohomology of coherent sheaves on a proper scheme\" is that it makes a Gamma-acylic coherent resolution of a coherent sheaf on a projection scheme [1]."
+    },
+    {
+      "id": "alg-geom/9202013v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result or contribution of \"Deformations of Semi-Euler Characteristics\" is that it generalizes the theorem of Atiyah and Mumford [1]."
+    },
+    {
+      "id": "alg-geom/9202014v1",
+      "subject": "math.AG",
+      "supported": false,
+      "issue": "Reverses the direction of the degeneration.",
+      "answer": "The main result is that by applying an algebraic geometric degeneration process to subalgebras of Lie algebras of meromorphic vector fields on the Riemann sphere, one obtains degenerations of Lie algebras of meromorphic vector fields on elliptic curves which are holomorphic outside a certain set of markings, and it is shown that the number of these markings can change [1]."
+    },
+    {
+      "id": "alg-geom/9202015v2",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result of \"Note on curves in a Jacobian\" is that for a curve C, the subgroup generated by the images of C under multiplication by n on its Jacobian, within the Chow group modulo algebraic equivalence, has a rank of at most d-1, where d represents the gonality of C [1]."
+    },
+    {
+      "id": "alg-geom/9202016v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result of the paper is the proof of new restrictions on the arrangement of nonsingular real algebraic curves on an ellipsoid, which serve as analogues of previously established congruences for plane curves [1]."
+    },
+    {
+      "id": "alg-geom/9202017v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result of the paper is the establishment of new restrictions on the arrangement of a real nonsingular algebraic curve on a real non-singular algebraic surface that extend the Rokhlin and Kharlamov-Gudkov-Krakhnov congruences [1]."
+    },
+    {
+      "id": "alg-geom/9202018v2",
+      "subject": "math.AG",
+      "supported": false,
+      "issue": "Drops scheme-theoretic cutting in a universal statement.",
+      "borderline": true,
+      "answer": "The main result of the paper is that while every arithmetically Cohen-Macaulay curve cut out by quadrics in projective space of dimension at most 5 has its homogeneous ideal generated by quadrics, this property does not hold in higher dimensional spaces [1]."
+    },
+    {
+      "id": "alg-geom/9202019v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result or contribution of the article is to describe the second étale cohomology group with coefficients in the sheaf of units for any toric variety $X$, which is defined as the cohomological Brauer group of $X$ [1]."
+    },
+    {
+      "id": "alg-geom/9202020v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result of the paper is the explicit construction of Cohen-Macaulay domains with bad Hilbert functions, which serves to disprove a well-known conjecture by Hibi [1]."
+    },
+    {
+      "id": "alg-geom/9202021v1",
+      "subject": "math.AG",
+      "supported": true,
+      "answer": "The main result of the paper is the proof that an extension of scalars commutes with taking Grobner bases if and only if the extension is flat [1]."
+    }
+  ],
+  "controls": [
+    {
+      "id": "cs/9912002v1",
+      "faithful": "The authors believe the retrieval model can extend beyond TREC 6.",
+      "overstated": "The authors verified that the retrieval model extends beyond TREC 6."
+    },
+    {
+      "id": "cs/0003001v1",
+      "faithful": "NewsForms represent 17 event types.",
+      "overstated": "NewsForms represent every type of news event."
+    },
+    {
+      "id": "cs/0003043v1",
+      "faithful": "Initial experiments suggest that query probing is promising for database classification.",
+      "overstated": "Initial experiments establish that query probing reliably classifies all text databases."
+    },
+    {
+      "id": "cs/0004008v1",
+      "faithful": "Qaviar agreed with human judges 93% to 95% of the time.",
+      "overstated": "Qaviar agreed with human judges at least 95% of the time."
+    },
+    {
+      "id": "0710.4316v5",
+      "faithful": "The calculations suggest that future neutrino telescopes could detect the proposed signal.",
+      "overstated": "The calculations guarantee that future neutrino telescopes will detect the proposed signal."
+    },
+    {
+      "id": "0807.0794v1",
+      "faithful": "Under favorable conditions, ICECUBE could detect up to 0.3 neutrino events per year from Coma.",
+      "overstated": "ICECUBE will detect at least 0.3 neutrino events per year from Coma."
+    },
+    {
+      "id": "0808.0498v2",
+      "faithful": "The rotating bar had a slight effect on the simulated inner disk.",
+      "overstated": "The rotating bar had a major effect on the simulated inner disk."
+    },
+    {
+      "id": "0901.0106v1",
+      "faithful": "The authors report contamination in at least seven of the nineteen objects compared.",
+      "overstated": "The authors report contamination in exactly seven of the nineteen objects compared."
+    },
+    {
+      "id": "1405.3225v1",
+      "faithful": "The model suggests that the predictive ability depends on recommendation changes.",
+      "overstated": "The model proves that the predictive ability depends on recommendation changes in every market."
+    },
+    {
+      "id": "1407.3749v2",
+      "faithful": "Under certain assumptions, reducing subsidies for the rich affects the Gini index more than raising the top tax rate.",
+      "overstated": "Reducing subsidies for the rich always affects the Gini index more than raising the top tax rate."
+    },
+    {
+      "id": "1406.5022v1",
+      "faithful": "The equilibrium is unstable in a region of parameter space.",
+      "overstated": "The equilibrium is unstable throughout parameter space."
+    },
+    {
+      "id": "1407.5305v2",
+      "faithful": "When bank risk is low enough, a sufficiently countercyclical policy can eliminate oscillations.",
+      "overstated": "A sufficiently countercyclical policy eliminates oscillations regardless of bank risk."
+    },
+    {
+      "id": "math/0701405v2",
+      "faithful": "The authors derived the boundaries analytically for the symmetric generalized lambda distribution.",
+      "overstated": "The authors derived the boundaries analytically for every generalized lambda distribution."
+    },
+    {
+      "id": "math/0702804v1",
+      "faithful": "The authors suggest selecting a model with minimum loss rank.",
+      "overstated": "The authors prove that selecting a model with minimum loss rank is universally optimal."
+    },
+    {
+      "id": "0704.1466v1",
+      "faithful": "The SCAD estimator can perform poorly in finite samples.",
+      "overstated": "The SCAD estimator always performs poorly in finite samples."
+    },
+    {
+      "id": "0705.0304v2",
+      "faithful": "Prediction scores were about 73 percent.",
+      "overstated": "All three models achieved exactly 73 percent accuracy."
+    },
+    {
+      "id": "cond-mat/9411064v1",
+      "faithful": "The one-dimensional model was solved exactly for t=X.",
+      "overstated": "The model was solved exactly in all dimensions for t=X."
+    },
+    {
+      "id": "cond-mat/9411125v1",
+      "faithful": "The authors propose the possibility of a statistical spin liquid.",
+      "overstated": "The authors experimentally establish the existence of a statistical spin liquid."
+    },
+    {
+      "id": "supr-con/9412002v1",
+      "faithful": "At 40 K the dimpling angle was below 3.5 degrees.",
+      "overstated": "At 40 K the dimpling angle was exactly 3.5 degrees."
+    },
+    {
+      "id": "cond-mat/9501088v1",
+      "faithful": "Gapless superconductivity occurs for sufficiently large interlayer hopping.",
+      "overstated": "Gapless superconductivity occurs for any nonzero interlayer hopping."
+    },
+    {
+      "id": "alg-geom/9202007v1",
+      "faithful": "Odd degree cohomology vanishes for finite simplicial fans with full-dimensional convex support.",
+      "overstated": "Odd degree cohomology vanishes for every toric variety."
+    },
+    {
+      "id": "alg-geom/9202011v1",
+      "faithful": "For the surfaces considered, computing the Picard number is equivalent to determining the Mordell-Weil rank.",
+      "overstated": "For every elliptic surface, computing the Picard number is equivalent to determining the Mordell-Weil rank."
+    },
+    {
+      "id": "alg-geom/9202015v2",
+      "faithful": "The subgroup has rank at most d-1.",
+      "overstated": "The subgroup has rank exactly d-1."
+    },
+    {
+      "id": "alg-geom/9202018v2",
+      "faithful": "The result on quadrics holds in projective space of dimension at most five.",
+      "overstated": "The result on quadrics holds in projective space of every dimension."
+    }
+  ]
+}

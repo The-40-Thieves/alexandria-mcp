@@ -38,50 +38,38 @@ export class SupabaseVectorStoreProvider implements VectorStoreProvider {
   }
 
   async isDuplicate(sourceId: string, mcpName: string): Promise<boolean> {
-    const { data } = await this.client
+    const { data, error } = await this.client
       .from('source_docs')
       .select('id')
       .eq('source_url', sourceId)
       .eq('mcp_name', mcpName)
       .limit(1);
 
-    return (data?.length ?? 0) > 0;
+    if (error || !Array.isArray(data))
+      throw new Error('Supabase document lookup failed. No write attempted.');
+    return data.length > 0;
   }
 
   async upsert(chunks: Chunk[], embeddings: number[][], mcpName: string): Promise<number> {
     if (chunks.length === 0) return 0;
 
-    const rows = chunks.map((chunk, i) => ({
-      content: chunk.text,
-      embedding: embeddings[i],
-      mcp_name: mcpName,
-      metadata: chunk.metadata,
-    }));
-
-    // Insert in batches of 50 to avoid request size limits
-    const BATCH = 50;
-    let written = 0;
-
-    for (let i = 0; i < rows.length; i += BATCH) {
-      const batch = rows.slice(i, i + BATCH);
-      const { error, data } = await this.client.from(this.table).insert(batch).select('id');
-
-      if (error) throw new Error(`Supabase insert error: ${error.message}`);
-      written += data?.length ?? 0;
-    }
-
-    // Record in source_docs for dedup
-    const { sourceId, title, source } = chunks[0].metadata;
-    await this.client.from('source_docs').upsert({
-      source_url: sourceId,
-      mcp_name: mcpName,
-      title,
-      source,
-      chunk_count: written,
-      indexed_at: new Date().toISOString(),
+    if (embeddings.length !== chunks.length) throw new Error('Missing chunk embeddings');
+    const { error, data } = await this.client.rpc('ingest_library_document', {
+      target_table: this.table,
+      doc_key: chunks[0].metadata.sourceId,
+      namespace: mcpName,
+      chunks: chunks.map((chunk, i) => ({
+        content: chunk.text,
+        embedding: embeddings[i],
+        metadata: chunk.metadata,
+      })),
     });
-
-    return written;
+    if (error || (data !== 0 && data !== chunks.length)) {
+      throw new Error(
+        `Supabase document transaction failed (${error?.code ?? 'unexpected result'}). Check docs/sql/ingest_library_document.sql and retry.`,
+      );
+    }
+    return data;
   }
 
   // Task 12: corpus-as-cache. Calls the match_knowledge_chunks() function

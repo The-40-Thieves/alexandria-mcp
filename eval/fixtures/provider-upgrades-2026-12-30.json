@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-30",
+  "transport": "Windows stdio, scripts/start-research.ps1",
+  "method": "Firecrawl Research top five by exact arXiv ID. Rank 0 means absent. Direct reads use the known ID separately. Exa held-out queries are scored by catalog and work ID.",
+  "firecrawl": [
+    {
+      "id": "arxiv:1706.03762",
+      "plain": 1,
+      "quoted": 1,
+      "identified": true,
+      "chars": 11591,
+      "excerpts": 3,
+      "note": true,
+      "title": "Attention Is All You Need",
+      "question": "What is the expression for scaled dot-product attention?"
+    },
+    {
+      "id": "arxiv:2005.14165",
+      "plain": 1,
+      "quoted": 1,
+      "identified": true,
+      "chars": 11720,
+      "excerpts": 3,
+      "note": true,
+      "title": "Language Models are Few-Shot Learners",
+      "question": "How many parameters does the largest GPT-3 model have?"
+    },
+    {
+      "id": "arxiv:1512.03385",
+      "plain": 0,
+      "quoted": 1,
+      "identified": true,
+      "chars": 11847,
+      "excerpts": 3,
+      "note": true,
+      "title": "Deep Residual Learning for Image Recognition",
+      "question": "How deep was the largest residual network evaluated on ImageNet?"
+    },
+    {
+      "id": "arxiv:2006.11239",
+      "plain": 0,
+      "quoted": 5,
+      "identified": true,
+      "chars": 11392,
+      "excerpts": 3,
+      "note": true,
+      "title": "Denoising Diffusion Probabilistic Models",
+      "question": "Which variance schedule was used during training?"
+    },
+    {
+      "id": "arxiv:2010.11929",
+      "plain": 0,
+      "quoted": 0,
+      "identified": true,
+      "chars": 11575,
+      "excerpts": 3,
+      "note": true,
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "question": "How is an input image split into patches?"
+    },
+    {
+      "id": "arxiv:1406.2661",
+      "plain": 3,
+      "quoted": 1,
+      "identified": true,
+      "chars": 11847,
+      "excerpts": 3,
+      "note": true,
+      "title": "Generative Adversarial Networks",
+      "question": "What is the minimax objective for the generator and discriminator?"
+    }
+  ],
+  "exa": [
+    {
+      "query": "Project Gutenberg: The Time Machine by H. G. Wells",
+      "rank": 1,
+      "count": 5,
+      "target": "gutenberg:35"
+    },
+    {
+      "query": "arXiv: BERT Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "rank": 2,
+      "count": 5,
+      "target": "arxiv:1810.04805"
+    }
+  ],
+  "cloudflare": "Mocked Browser Run envelope, origin metadata, rate limit and budget checks. No account token in local configuration."
+}

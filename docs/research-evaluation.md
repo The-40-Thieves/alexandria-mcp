@@ -1,5 +1,7 @@
 # Research evaluation v1
 
+See the [local evidence trial](evidence-trial.md) for the subsequent controlled graph, conflict and stance comparison. Its calibrated numeric scorer uses a fixed evidence ledger. It cannot judge unrestricted prose.
+
 Run `node scripts/bench-research.ts` from a clean install. The v1 baseline uses the 11.0.0 research loop (8433a7008f9be67f2d95c5a4d5841d631d4fc3b8). To reproduce the old control after upgrading, run the same script and fixtures in a checkout of that revision with its dependencies. Capture stdout as JSON. No paid credentials required.
 
 ## Fixed replay
@@ -39,9 +41,26 @@ Run `node scripts/compare-research.ts` on the recorded control and [compact prom
 
 The final run returned 18/18 resolvable references. Paired mean coverage improved 11.11 percentage points (bootstrap 95% interval 0 to 22.22). Estimated tokens changed by −85 per case (−739 to +570), retrieval calls by −0.33 (−1 to +0.33) and chat calls by −0.67 (−3 to +1.67). Recorded wall time increased by 30 ms per case. Scheduling and startup differ between captures. There is no demonstrated speedup or reliable population effect. Reuse these inputs and per-case rows for THE-1159, THE-1161, THE-1162 and THE-2080. Keep the synthetic coverage metric separate from the following support result.
 
+## Citation verifier v2
+
+Run `node scripts/score-citations.ts` to apply the current policy to the [unchanged v1 scores](../eval/fixtures/citation-scores-v1.json). Run `node --test scripts/citation-calibration.test.ts scripts/citation-verifier.test.ts` for both policies and the parser checks. The [fresh local report](../eval/fixtures/citation-scores-v2.json) used the same pinned FLAN-T5 generator and DeBERTa judge. All 60 original scores, inputs and labels reproduced exactly. The Qwen trials in [the evidence study](evidence-trial.md) are separate.
+
+An explicit title assertion must agree with its cited title metadata or a matching title in the evidence. Conflicting titles, empty evidence and unanchored title assertions fail before inference. Matching a title cannot override the warrant judge. Quoted titles can contain sentence punctuation. Scope, time and ordinary factual assertions still rely on the configured verifier. The calibration cutoff is unchanged. The gate also checks combined and stress negatives and requires at least one supported held-out claim to pass.
+
+| Measurement | v1 | v2 |
+| --- | ---: | ---: |
+| Unsupported swaps accepted | 3/12 | 0/12 |
+| All held-out unsupported accepted | 9/23 | 0/23 |
+| Supported originals accepted | 1/1 | 1/1 |
+| Stress negatives accepted | 2/11 | 0/11 |
+
+The 0/12 estimate has a 95% Wilson interval of 0–24.25%. It meets the observed 10% target on this replay. It cannot establish broad citation faithfulness. The generator still produced only one correct held-out original.
+
+Additional controls pair each real title with its own passage and the next work in its feed, wrapping within that feed. Each set requires at least 90% positive acceptance and at most 10% swap acceptance. On [48 economics and astronomy feed records](../eval/fixtures/citation-controls-v2.json) the first run passed 47 correct titles and no swaps. It mishandled a trailing ellipsis. After the punctuation fix it passed 48/48 correct titles and 0/48 swaps. The [separate confirmation set](../eval/fixtures/citation-confirm-v2.json) from four additional feeds passed 96/96 correct titles and 0/96 swaps. Work IDs are disjoint across samples. Subject areas can overlap. These are constructed metadata controls, not generated prose.
+
 ## Citation verifier v1
 
-**Failed the 10% target.** `node scripts/score-citations.ts` recomputes the guard, errors, Wilson intervals, abstentions and failure spans from [frozen scores](../eval/fixtures/citation-scores-v1.json). Expect exit code 1 for this version. `node --test scripts/citation-calibration.test.ts` checks the labels, split, tie rule and recorded failure. This is a diagnostic for the local verifier. Production uses its configured judge as before.
+**The historical score-only policy failed the 10% target.** Its [frozen report](../eval/fixtures/citation-scores-v1.json) is preserved for comparison. `node --test scripts/citation-calibration.test.ts` checks the labels, split, tie rule and recorded failure. This is a diagnostic for the local verifier. Production uses its configured judge as before.
 
 * The fixed [arXiv metadata sample](../eval/arxiv-titles.json) supplies public titles. Take the first work per primary category in file order, excluding zero-based indices 2 and 7. The first 12 works are calibration, next 12 test and last 3 additional stress cases. No category or work crosses splits. Related categories can overlap semantically.
 * Run library_research with one round, one query and the recorded title as the retrieved passage. Quantized FLAN-T5 Small proposes the title greedily (80 new tokens maximum). Loopback JSON handles planning and report formatting. Score the resulting title claim against the title in a fixed sentence template. The label rule accepts exact matches after NFC normalization, lowercasing and removal of nonletters and nonnumbers. These are deterministic bibliographic labels, distinct from the human-reviewed Birch labels.

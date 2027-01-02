@@ -82,6 +82,9 @@ export async function nhkRead(id: string): Promise<ReadResult> {
 }
 
 register('nhk', {
+  // Repeated weekly regressions and isolated recheck on 2026-12-30 (empty headlines).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     'NHK World News: Japanese public broadcaster, English-language world news headlines.',
   supportsIngest: false,

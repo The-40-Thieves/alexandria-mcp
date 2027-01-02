@@ -2,6 +2,7 @@
 // Reverse-engineered from https://github.com/izzzzzi/codewiki-mcp
 
 import type { LibraryResult } from '../types.ts';
+import { reserveResearchCall } from '../utils/researchBudget.ts';
 import { register, truncateText } from './registry.ts';
 
 const BATCH_URL = 'https://codewiki.google/_/BoqAngularSdlcAgentsUi/data/batchexecute';
@@ -66,6 +67,7 @@ async function callRpc(rpcId: string, rpcPayload: unknown, sourcePath = '/'): Pr
   const bodyObj = [[[rpcId, JSON.stringify(rpcPayload), null, 'generic']]];
   const body = `f.req=${encodeURIComponent(JSON.stringify(bodyObj))}&`;
 
+  reserveResearchCall();
   const res = await fetch(url.toString(), {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' },

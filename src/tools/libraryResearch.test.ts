@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
+import { corpusPath } from '../pipeline/providers/local.ts';
+import { register } from '../sources/registry.ts';
 import { formatResult } from './format.ts';
 import type { Citation, LibraryAnswerResult } from './libraryAnswer.ts';
 import { checkCitations, libraryResearch } from './libraryResearch.ts';
+import { traceAnswer } from './researchEvidence.ts';
 
 interface FakeServer {
   url: string;
@@ -94,7 +101,7 @@ function decideResearch(system: string): unknown {
     return { objectives: ['objective one', 'objective two', 'objective three'] };
   }
   if (system.includes('track coverage of a research outline')) {
-    return { coveredIndices: [] };
+    return { evidence: [] };
   }
   throw new Error(`unexpected research prompt: ${system.slice(0, 80)}`);
 }
@@ -112,6 +119,100 @@ function fakeAnswer(citationId: string, n: number): LibraryAnswerResult {
     warnings: [],
   };
 }
+
+test('libraryResearch defaults to no save and persists only admitted claims on opt-in', async (t) => {
+  const old = { ...process.env };
+  const dir = mkdtempSync(join(tmpdir(), 'alex-research-opt-'));
+  t.after(() => {
+    process.env = old;
+    rmSync(dir, { recursive: true, force: true });
+  });
+  process.env.TRANSPORT = 'stdio';
+  process.env.ALEXANDRIA_LOCAL_DIR = dir;
+  const fact = 'The field trial ended in April.';
+  const server = await startFakeChatServer((system) => {
+    if (system.includes('scoping a research pass')) return { objectives: ['Trial date'] };
+    if (system.includes('track coverage of a research outline'))
+      return {
+        evidence: [1, 2].map((citation) => ({
+          objective: 0,
+          claim: fact,
+          quote: fact,
+          citation,
+          stance: 'support',
+        })),
+      };
+    if (system.includes('fact-check')) return { unsupported: [] };
+    return decideResearch(system);
+  });
+  t.after(() => server.close());
+  for (const name of ['RESEARCH', 'SYNTH']) {
+    process.env[`ALEXANDRIA_${name}_BASE_URL`] = server.url;
+    process.env[`ALEXANDRIA_${name}_API_KEY`] = 'test';
+  }
+  register('research_fixture', {
+    supportsIngest: true,
+    description: 'Trial',
+    async read() {
+      return { text: fact, title: 'Trial', authors: [] };
+    },
+    async search() {
+      return [];
+    },
+  });
+  const run = (save?: boolean) =>
+    libraryResearch(
+      'When did it end?',
+      { depth: 1, breadth: 1, runId: 'record-1', save },
+      undefined,
+      {
+        answerFn: async () => ({
+          ...fakeAnswer('a', 1),
+          citations: [1, 2].map((n) => ({
+            n,
+            id: String(n),
+            title: 'Trial',
+            source: 'research_fixture',
+          })),
+          passages: [1, 2].map((n) => ({ n, text: fact })),
+        }),
+      },
+    );
+  assert.equal((await run()).saved, undefined);
+  assert.ok(!existsSync(corpusPath()));
+  assert.equal((await run(true)).saved?.duplicate, false);
+  const count = server.systemPrompts.length;
+  const retry = await run(true);
+  assert.equal(retry.saved?.duplicate, true);
+  assert.equal(retry.usage?.calls, 0);
+  assert.equal(server.systemPrompts.length, count);
+  const cancel = new AbortController();
+  await assert.rejects(
+    libraryResearch(
+      'When did it end?',
+      { save: true, runId: 'cancelled', depth: 1, breadth: 1, signal: cancel.signal },
+      () => {
+        cancel.abort();
+      },
+      {
+        answerFn: async () => {
+          throw Error('Cancelled work must not start');
+        },
+      },
+    ),
+    { name: 'AbortError' },
+  );
+  const db = new DatabaseSync(corpusPath(), { readOnly: true });
+  try {
+    const rows = db.prepare('SELECT snapshot FROM research_runs').all();
+    assert.equal(rows.length, 1);
+    const record = JSON.parse(String(rows[0].snapshot));
+    assert.equal(record.claims[0].status, 'confirmed');
+    assert.equal(record.claims[0].evidence.length, 2);
+  } finally {
+    db.close();
+  }
+});
 
 test('libraryResearch', async (t) => {
   const originalEnv = { ...process.env };
@@ -205,7 +306,7 @@ test('libraryResearch', async (t) => {
   // covered - depth and breadth alone would otherwise run this out to 3
   // rounds (4, then ceil(4/2)=2, then ceil(2/2)=1 queries), same shape as
   // the "stops at depth 0" test above.
-  await t.test('stops early once every outlined objective is covered', async () => {
+  await t.test('boolean coverage without evidence cannot stop research', async () => {
     function decide(system: string): unknown {
       if (system.includes('planning a research pass')) {
         const match = system.match(/up to (\d+) focused/);
@@ -251,9 +352,9 @@ test('libraryResearch', async (t) => {
       { answerFn },
     );
 
-    assert.equal(result.rounds.length, 1, 'stops after round 1 despite depth 3 and new sources');
+    assert.equal(result.rounds.length, 3, 'unverified booleans cannot satisfy the stop rule');
     assert.deepEqual(result.objectives, ['objective one', 'objective two']);
-    assert.deepEqual(result.coverage, [true, true]);
+    assert.deepEqual(result.coverage, [false, false]);
   });
 
   // Review round 1 (Important 1): generateObjectives()'s chatJSON call is
@@ -333,10 +434,10 @@ test('libraryResearch', async (t) => {
         if (system.includes('scoping a research pass')) {
           return { objectives: ['objective one', 'objective two'] };
         }
-        // Wrong shape (coveredIndices must be an array of numbers) - fails
+        // Wrong shape (evidence must be an array of anchored proposals) - fails
         // CoverageSchema validation on both attempts, so chatJSON throws.
         if (system.includes('track coverage of a research outline')) {
-          return { coveredIndices: 'not an array' };
+          return { evidence: 'not an array' };
         }
         throw new Error(`unexpected research prompt: ${system.slice(0, 80)}`);
       }
@@ -604,7 +705,7 @@ test('libraryResearch: chainSupported wiring after checkCitations', async (t) =>
     if (system.includes('write a research report')) return { report: draftReport };
     if (system.includes('fact-check')) return { unsupported: [unsupportedSentence] };
     if (system.includes('scoping a research pass')) return { objectives: ['an objective'] };
-    if (system.includes('track coverage of a research outline')) return { coveredIndices: [] };
+    if (system.includes('track coverage of a research outline')) return { evidence: [] };
     throw new Error(`unexpected prompt: ${system.slice(0, 80)}`);
   }
 
@@ -617,6 +718,17 @@ test('libraryResearch: chainSupported wiring after checkCitations', async (t) =>
 
   const answerFn = async (): Promise<LibraryAnswerResult> => ({
     answer: 'Answer text citing sources [1][2].',
+    passages: [{ n: 1, text: 'Fact A occurred due to substantial evidence.' }],
+    evidence: traceAnswer(
+      '',
+      [],
+      [
+        {
+          item: { id: 'weak', source: 'web', title: 'Memo', authors: [], hasFullText: true },
+          text: 'The memo contradicts the audit.',
+        },
+      ],
+    ),
     citations: [
       {
         n: 1,
@@ -648,6 +760,10 @@ test('libraryResearch: chainSupported wiring after checkCitations', async (t) =>
   assert.equal(result.citations.length, 2);
   const [citationA, citationB] = result.citations;
 
+  assert.equal(result.reportTrace?.[0].locations[0].id, 'a');
+  assert.equal(result.reportTrace?.[0].literal, true);
+  assert.equal(result.reviewOnly?.[0].stance, 'contrasting');
+  assert.ok(!JSON.stringify(result.reviewOnly).includes('The memo contradicts'));
   // Citation 1's sentence survived the fact-check pass: still cited in the
   // final report, so chainSupported is true and its tier is unchanged (A).
   assert.equal(citationA.grade?.signals.chainSupported, true);
@@ -680,7 +796,7 @@ test('libraryResearch: a retracted citation adds a warning, surfaced in concise 
     }
     if (system.includes('fact-check')) return { unsupported: [] };
     if (system.includes('scoping a research pass')) return { objectives: ['an objective'] };
-    if (system.includes('track coverage of a research outline')) return { coveredIndices: [] };
+    if (system.includes('track coverage of a research outline')) return { evidence: [] };
     throw new Error(`unexpected prompt: ${system.slice(0, 80)}`);
   }
 
@@ -756,7 +872,7 @@ test('libraryResearch: untrusted values stay inside their data blocks', async (t
     }
     if (system.includes('write a research report')) return { report: `Report [1]. ${INJECTION}` };
     if (system.includes('scoping a research pass')) return { objectives: [INJECTION] };
-    if (system.includes('track coverage of a research outline')) return { coveredIndices: [] };
+    if (system.includes('track coverage of a research outline')) return { evidence: [] };
     throw new Error(`unexpected research prompt: ${system.slice(0, 80)}`);
   });
   t.after(() => research.close());

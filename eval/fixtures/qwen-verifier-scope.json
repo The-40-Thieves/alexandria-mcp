@@ -1,0 +1,230 @@
+{
+  "archived": [
+    [
+      "causality",
+      "Higher bus frequency was associated with more riders in the survey.",
+      "The survey found a link between bus frequency and ridership.",
+      "Increasing bus frequency caused ridership to rise.",
+      "The survey found no relationship between frequency and ridership."
+    ],
+    [
+      "causality",
+      "Sites using system A also reported shorter waits. No causal effect was established.",
+      "Shorter waits were reported at sites using system A.",
+      "System A reduced the wait time.",
+      "Sites using system A reported longer waits."
+    ],
+    [
+      "modality",
+      "The audit suggests that better lighting may improve attendance.",
+      "Better lighting might increase attendance according to the audit.",
+      "Better lighting will improve attendance.",
+      "The audit ruled out any possible increase in attendance."
+    ],
+    [
+      "modality",
+      "The council is considering a new footbridge. Funding is uncertain.",
+      "A footbridge is under consideration.",
+      "The council has approved a new footbridge.",
+      "A new footbridge is not under consideration."
+    ],
+    [
+      "scope",
+      "Of 25 sampled branches, 20 were open on Saturdays.",
+      "Most of the sampled branches opened on Saturdays.",
+      "Most branches in the country opened on Saturdays.",
+      "Only five of the sampled branches opened on Saturdays."
+    ],
+    [
+      "scope",
+      "Eight of the ten surveyed groups used solar power.",
+      "The survey found eight groups using solar power.",
+      "All other groups in the city used solar power.",
+      "None of the ten groups used solar power."
+    ],
+    [
+      "time",
+      "In 2018, the village had a population of 510.",
+      "The population was 510 in 2018.",
+      "The population is still 510 today.",
+      "In 2018, the population was 501."
+    ],
+    [
+      "time",
+      "The ferry ran once daily during July 2020.",
+      "There was a daily ferry service in July 2020.",
+      "The ferry ran daily for the whole of 2020.",
+      "The ferry did not run during July 2020."
+    ],
+    [
+      "units",
+      "The eastern route is 12 kilometres long.",
+      "The eastern route spans 12 km.",
+      "The western route is also 12 kilometres long.",
+      "The eastern route is 12 miles long."
+    ],
+    [
+      "units",
+      "The median review took 40 minutes.",
+      "The review duration had a median of 40 minutes.",
+      "Reviews took a mean of 40 minutes.",
+      "The median review took 40 hours."
+    ],
+    [
+      "numbers",
+      "The pilot processed 104 applications, of which 17 were rejected.",
+      "There were 17 rejected applications in the pilot.",
+      "The pilot received 17 appeals.",
+      "The pilot rejected 14 applications."
+    ],
+    [
+      "numbers",
+      "The ticket price rose from 10 dollars to 12 dollars.",
+      "Tickets became more expensive.",
+      "The new price led to higher profits.",
+      "Ticket prices fell by two dollars."
+    ],
+    [
+      "negation",
+      "Parking permits are not required on Sundays.",
+      "Visitors may park without a permit on Sunday.",
+      "Permits are not required on Saturdays.",
+      "Drivers must have a permit on Sundays."
+    ],
+    [
+      "negation",
+      "The review found no evidence that queues became shorter.",
+      "The review did not find evidence of reduced queues.",
+      "The review proved there was no reduction in queues.",
+      "The review found clear evidence of shorter queues."
+    ],
+    [
+      "direction",
+      "Orchard A produced more fruit than orchard B.",
+      "Orchard B produced less fruit than A.",
+      "Orchard A was larger than B.",
+      "Orchard B outproduced orchard A."
+    ],
+    [
+      "direction",
+      "The express train reached York before the local train.",
+      "The local train arrived in York after the express.",
+      "The express left its starting station earlier.",
+      "The local train arrived first in York."
+    ],
+    [
+      "version",
+      "Version 2 introduced CSV export. Earlier releases could only export text.",
+      "Version 2 supports CSV export.",
+      "Version 3 removed CSV export.",
+      "Version 1 already supported CSV export."
+    ],
+    [
+      "condition",
+      "Discounts are available only to people who register in advance.",
+      "Advance registration is necessary for the discount.",
+      "Advance registration guarantees a discount.",
+      "The discount is available without advance registration."
+    ],
+    [
+      "attribution",
+      "The museum lent the portrait to the university for six months.",
+      "The university borrowed a portrait from the museum.",
+      "The museum owns the portrait.",
+      "The university lent the portrait to the museum."
+    ],
+    [
+      "composite",
+      "The north hall has 40 seats and the south hall has 60.",
+      "The south hall has 60 seats.",
+      "The south hall has 60 seats and a projector.",
+      "The north hall has 60 seats."
+    ]
+  ],
+  "additional": [
+    [
+      "assumption",
+      "The calculation gives a seven-hour journey if the wind remains steady.",
+      "With steady wind, the calculated voyage takes seven hours.",
+      "The journey will take seven hours regardless of wind conditions.",
+      "Under steady winds the calculated journey takes twelve hours."
+    ],
+    [
+      "uncertainty",
+      "The observations suggest that the dimming could reflect dust in the upper atmosphere.",
+      "Upper-atmosphere dust is a possible explanation for the observed dimming.",
+      "The observations establish that upper-atmosphere dust caused the dimming.",
+      "The observations exclude dust as an explanation for the dimming."
+    ],
+    [
+      "population",
+      "Among returning rural subscribers, annual renewals rose by 8 percent in April.",
+      "In April, returning rural subscribers saw annual renewals increase by 8 percent.",
+      "Annual renewals rose by 8 percent in April across the whole subscriber base.",
+      "Annual renewals fell among returning rural subscribers in April."
+    ],
+    [
+      "bound",
+      "For even sizes the analysis places the minimum cost between 12 and 18 units, inclusive.",
+      "The minimum cost is at least 12 units and at most 18 for even sizes.",
+      "The minimum cost for even sizes is exactly 12 units.",
+      "For even sizes the minimum cost exceeds 18 units."
+    ],
+    [
+      "quantifier",
+      "Several test routes showed lower fuel consumption in winter.",
+      "Fuel consumption was lower in winter on some test routes.",
+      "Every test route showed lower fuel consumption in winter.",
+      "No test route showed lower fuel consumption in winter."
+    ],
+    [
+      "attribution",
+      "The committee cited a contractor’s forecast of earlier completion without endorsing it.",
+      "The contractor forecast earlier completion, according to the committee.",
+      "The committee forecasts earlier completion.",
+      "The committee endorsed the forecast."
+    ],
+    [
+      "conditional",
+      "A positive efficiency gain was measured only when the fan ran at low speed.",
+      "A low fan speed was necessary for the observed efficiency gain.",
+      "Running the fan at low speed guarantees an efficiency gain.",
+      "An efficiency gain was observed at high fan speed."
+    ],
+    [
+      "certainty",
+      "Preliminary calculations indicate that the bridge might need additional bracing.",
+      "The initial calculations suggest the bridge may require extra bracing.",
+      "Calculations confirm that the bridge needs additional bracing.",
+      "The calculations rule out any need for additional bracing."
+    ],
+    [
+      "confound",
+      "The survey found that longer opening hours correlated with higher attendance, without establishing causation.",
+      "The survey linked longer opening hours to higher attendance.",
+      "Longer opening hours caused higher attendance.",
+      "The survey found no correlation between opening hours and attendance."
+    ],
+    [
+      "time",
+      "For the first three weeks following the change, the backlog fell at the east depot.",
+      "The east depot backlog declined during the three weeks immediately after the change.",
+      "The backlog at the east depot continued to decline throughout the year after the change.",
+      "The east depot backlog rose during the first three weeks after the change."
+    ],
+    [
+      "background",
+      "The proposed follow-up may expand the sample. The original census recorded 450 households.",
+      "The original census counted 450 households.",
+      "The follow-up expanded the sample beyond 450 households.",
+      "The original census counted only 45 households."
+    ],
+    [
+      "scope",
+      "For coastal stations only, the report compares the two forecasts and finds a smaller error for the newer one.",
+      "The newer forecast had less error in the report’s comparison at coastal stations.",
+      "The newer forecast has smaller errors at coastal and inland stations alike.",
+      "At coastal stations, the report found the older forecast had less error."
+    ]
+  ]
+}

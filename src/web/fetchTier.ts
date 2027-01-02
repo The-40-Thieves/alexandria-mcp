@@ -64,12 +64,13 @@ export interface FetchedPage {
   url: string;
   title: string;
   text: string;
-  via: 'defuddle' | 'jina' | 'crawl4ai' | 'browser-run' | 'pdf' | 'markdown';
+  via: 'native' | 'wasm' | 'defuddle' | 'jina' | 'crawl4ai' | 'browser-run' | 'pdf' | 'markdown';
   // Set only when via === 'pdf': one entry per PDF page, in order. `text`
   // above is these pages' text joined by pdf.ts's PDF_PAGE_JOINER - the
   // library_read handler (src/index.ts) walks that same join to turn this
   // into ReadResult.pages' charStart/charEnd.
   pages?: PdfPage[];
+  truncated?: boolean;
 }
 
 // Exported for browserRun.ts (tier 4): a fixed timeout/label shared with
@@ -207,7 +208,11 @@ async function fetchFollowingRedirects(
 
 // --- Tier 1: defuddle ------------------------------------------------------
 
-async function tryDefuddle(url: string, pin: AddressPin | undefined): Promise<FetchedPage | null> {
+async function tryDefuddle(
+  url: string,
+  pin: AddressPin | undefined,
+  fast = false,
+): Promise<FetchedPage | null> {
   const { response, finalUrl } = await fetchFollowingRedirects(
     url,
     {
@@ -247,6 +252,7 @@ async function tryDefuddle(url: string, pin: AddressPin | undefined): Promise<Fe
       text: extracted.text,
       via: 'pdf',
       pages: extracted.pages,
+      ...(extracted.truncated ? { truncated: true } : {}),
     };
   }
   // Task 13: the server answered the markdown hop - already agent-ready
@@ -273,9 +279,9 @@ async function tryDefuddle(url: string, pin: AddressPin | undefined): Promise<Fe
   // Task 13: run off the main thread (see extract.ts) - Defuddle's DOM walk
   // over a large page is slow enough (seconds) to stall every concurrent
   // MCP request, including a plain /health check, if run inline here.
-  const { title, text } = await extractHtml(html, finalUrl);
+  const { title, text, tier } = await extractHtml(html, finalUrl, fast);
   if (text.length < MIN_TEXT_CHARS) return null; // too short, fall through
-  return { url: finalUrl, title: title || finalUrl, text, via: 'defuddle' };
+  return { url: finalUrl, title: title || finalUrl, text, via: tier ?? 'defuddle' };
 }
 
 // --- Tier 2: jina reader -----------------------------------------------------
@@ -370,6 +376,12 @@ async function tryCrawl4ai(url: string): Promise<FetchedPage> {
 
 // --- Chain -------------------------------------------------------------------
 
+export async function fetchOpenWeb(url: string) {
+  const { pin } = await resolveFetchTarget(url);
+  const page = await tryDefuddle(url, pin, true);
+  if (!page) throw Error('Insufficient readable public text');
+  return page;
+}
 export async function fetchAsText(url: string): Promise<FetchedPage> {
   // One resolveFetchTarget() call up front, shared by all four tiers (they
   // all start from the same URL): it validates AND, for tier 1, hands

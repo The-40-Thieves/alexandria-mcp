@@ -31,7 +31,9 @@ function loadDefuddle(): Promise<typeof import('defuddle/node').Defuddle> {
   return defuddlePromise;
 }
 
+import { fastArticle } from './nativeCore.ts';
 export interface ExtractedHtml {
+  tier?: 'native' | 'wasm';
   title: string;
   text: string;
 }
@@ -50,7 +52,15 @@ export interface ExtractedHtml {
 const DEFUDDLE_OPTIONS = { markdown: true, useAsync: false } as const;
 
 /** The actual extraction work: identical to fetchTier.ts's former inline call. */
-export async function runExtraction(html: string, url: string): Promise<ExtractedHtml> {
+export async function runExtraction(
+  html: string,
+  url: string,
+  fast = false,
+): Promise<ExtractedHtml> {
+  if (fast) {
+    const result = fastArticle(html);
+    if (result) return { ...result, title: url };
+  }
   const { document } = parseHTML(html);
   const Defuddle = await loadDefuddle();
   const result = await Defuddle(document, url, DEFUDDLE_OPTIONS);
@@ -80,7 +90,7 @@ export async function runPdfExtraction(bytes: Uint8Array, url: string): Promise<
 }
 
 export type ExtractJobMessage =
-  | { id: number; kind: 'html'; html: string; url: string }
+  | { id: number; kind: 'html'; html: string; url: string; fast?: boolean }
   | { id: number; kind: 'pdf'; bytes: Uint8Array; url: string };
 
 export type ExtractJobResult = ExtractedHtml | ExtractedPdf;
@@ -88,7 +98,7 @@ export type ExtractJobResult = ExtractedHtml | ExtractedPdf;
 function runJob(msg: ExtractJobMessage): Promise<ExtractJobResult> {
   return msg.kind === 'pdf'
     ? runPdfExtraction(msg.bytes, msg.url)
-    : runExtraction(msg.html, msg.url);
+    : runExtraction(msg.html, msg.url, msg.fast);
 }
 
 // Worker entry point. Only wired up when this module is actually running

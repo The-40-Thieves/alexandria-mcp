@@ -26,7 +26,7 @@ interface CLOpinion {
   absolute_url?: string;
   plain_text?: string;
   html_with_citations?: string;
-  cluster?: number;
+  cluster?: number | string;
 }
 
 interface CLCluster {
@@ -36,7 +36,9 @@ interface CLCluster {
 }
 
 interface CLResult {
-  id: number;
+  citation?: string[];
+  id?: number;
+  opinions?: Array<{ id?: number; type?: string }>;
   absolute_url?: string;
   caseName?: string;
   case_name?: string;
@@ -52,19 +54,32 @@ interface CLSearchResponse {
 }
 
 export function normalizeCourtlistener(data: CLSearchResponse): LibraryResult[] {
-  return (data.results || []).map((r) => {
+  return (data.results || []).flatMap((r): LibraryResult[] => {
+    // Search v4 groups opinions by cluster. Only opinion IDs are readable via /opinions/.
+    const ids = (r.opinions ?? []).filter((o) => Number.isSafeInteger(o.id) && Number(o.id) > 0);
+    const id =
+      ids.find((o) => o.type === 'lead-opinion' || o.type === 'combined-opinion')?.id ??
+      ids[0]?.id ??
+      r.id;
+    if (!id || !Number.isSafeInteger(id) || id < 1) return [];
     const filed = r.dateFiled || r.date_filed;
-    return {
-      id: String(r.id),
-      source: 'courtlistener' as const,
-      title: r.caseName || r.case_name || `Opinion ${r.id}`,
-      authors: [],
-      year: filed ? parseInt(filed.substring(0, 4), 10) : undefined,
-      subjects: r.court_id ? [r.court_id] : [],
-      hasFullText: true,
-      previewUrl: r.absolute_url ? `https://www.courtlistener.com${r.absolute_url}` : undefined,
-      description: r.snippet?.substring(0, 300),
-    };
+    const reporter = Array.isArray(r.citation)
+      ? (r.citation.find((c) => /^\d+\s+U\.S\.\s+\d+$/i.test(c)) ?? r.citation[0])
+      : undefined;
+    return [
+      {
+        id: String(id),
+        source: 'courtlistener' as const,
+        title: r.caseName || r.case_name || `Opinion ${id}`,
+        authors: [],
+        year: filed ? parseInt(filed.substring(0, 4), 10) : undefined,
+        subjects: r.court_id ? [r.court_id] : [],
+        hasFullText: true,
+        previewUrl: r.absolute_url ? `https://www.courtlistener.com${r.absolute_url}` : undefined,
+        ...(reporter ? { reporter } : {}),
+        description: r.snippet?.substring(0, 300),
+      },
+    ];
   });
 }
 
@@ -73,7 +88,7 @@ export async function courtlistenerSearch(query: string, limit = 10): Promise<Li
     `${BASE}/search/?q=${encodeURIComponent(query)}&type=o&order_by=score+desc&page_size=${limit}`,
     { headers: headers() },
   );
-  return normalizeCourtlistener(data);
+  return normalizeCourtlistener(data).slice(0, limit);
 }
 
 export async function courtlistenerRead(id: string): Promise<{
@@ -94,9 +109,12 @@ export async function courtlistenerRead(id: string): Promise<{
 
   let title = `Opinion ${id}`;
   let year: number | undefined;
-  if (opinion.cluster) {
+  const clusterId = String(opinion.cluster ?? '').match(
+    /^(?:https:\/\/www\.courtlistener\.com\/api\/rest\/v4\/clusters\/)?(\d+)\/?$/,
+  )?.[1];
+  if (clusterId) {
     try {
-      const cluster = await fetchJSON<CLCluster>(`${BASE}/clusters/${opinion.cluster}/`, {
+      const cluster = await fetchJSON<CLCluster>(`${BASE}/clusters/${clusterId}/`, {
         headers: headers(),
       });
       title = cluster.case_name || title;

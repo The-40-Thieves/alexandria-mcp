@@ -51,6 +51,9 @@ export async function doabSearch(query: string, limit: number): Promise<LibraryR
 }
 
 register('doab', {
+  // Repeated weekly regressions and isolated recheck on 2026-12-30 (fetch failure).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     'Directory of Open Access Books — 70k+ peer-reviewed OA academic monographs across all disciplines. Metadata + external PDF links.',
   supportsIngest: false,

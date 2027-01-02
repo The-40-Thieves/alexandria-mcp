@@ -1,0 +1,703 @@
+{
+  "date": "2026-12-30",
+  "exa": [
+    {
+      "id": "1342",
+      "arm": "general",
+      "ms": 960,
+      "rank": 0,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1342",
+      "arm": "catalog",
+      "ms": 404,
+      "rank": 1,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1706.03762",
+      "arm": "general",
+      "ms": 311,
+      "rank": 3,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1706.03762",
+      "arm": "catalog",
+      "ms": 321,
+      "rank": 2,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "84",
+      "arm": "catalog",
+      "ms": 568,
+      "rank": 1,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "84",
+      "arm": "general",
+      "ms": 628,
+      "rank": 0,
+      "raw": 4,
+      "unique": 4,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2005.14165",
+      "arm": "catalog",
+      "ms": 371,
+      "rank": 2,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2005.14165",
+      "arm": "general",
+      "ms": 362,
+      "rank": 3,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2701",
+      "arm": "general",
+      "ms": 730,
+      "rank": 0,
+      "raw": 4,
+      "unique": 4,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2701",
+      "arm": "catalog",
+      "ms": 435,
+      "rank": 1,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1512.03385",
+      "arm": "general",
+      "ms": 353,
+      "rank": 3,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1512.03385",
+      "arm": "catalog",
+      "ms": 346,
+      "rank": 2,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1661",
+      "arm": "catalog",
+      "ms": 640,
+      "rank": 1,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1661",
+      "arm": "general",
+      "ms": 583,
+      "rank": 0,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2006.11239",
+      "arm": "catalog",
+      "ms": 362,
+      "rank": 3,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2006.11239",
+      "arm": "general",
+      "ms": 349,
+      "rank": 2,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "174",
+      "arm": "general",
+      "ms": 634,
+      "rank": 0,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "174",
+      "arm": "catalog",
+      "ms": 426,
+      "rank": 1,
+      "raw": 4,
+      "unique": 4,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2010.11929",
+      "arm": "general",
+      "ms": 390,
+      "rank": 2,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "2010.11929",
+      "arm": "catalog",
+      "ms": 382,
+      "rank": 2,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "98",
+      "arm": "catalog",
+      "ms": 474,
+      "rank": 1,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "98",
+      "arm": "general",
+      "ms": 562,
+      "rank": 0,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1406.2661",
+      "arm": "catalog",
+      "ms": 356,
+      "rank": 1,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    },
+    {
+      "id": "1406.2661",
+      "arm": "general",
+      "ms": 691,
+      "rank": 0,
+      "raw": 5,
+      "unique": 5,
+      "costUsd": 0.007
+    }
+  ],
+  "pages": [
+    {
+      "id": "1342",
+      "arm": "read",
+      "ms": 279,
+      "chars": 2572,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "1706.03762",
+      "arm": "read",
+      "ms": 73,
+      "chars": 2336,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "84",
+      "arm": "read",
+      "ms": 24,
+      "chars": 2800,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "2005.14165",
+      "arm": "read",
+      "ms": 21,
+      "chars": 3254,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "2701",
+      "arm": "read",
+      "ms": 22,
+      "chars": 2785,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "1512.03385",
+      "arm": "read",
+      "ms": 19,
+      "chars": 2040,
+      "attributed": true,
+      "title": false,
+      "stable": true
+    },
+    {
+      "id": "1661",
+      "arm": "read",
+      "ms": 22,
+      "chars": 2965,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "2006.11239",
+      "arm": "read",
+      "ms": 22,
+      "chars": 1582,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "174",
+      "arm": "read",
+      "ms": 21,
+      "chars": 2547,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "2010.11929",
+      "arm": "read",
+      "ms": 22,
+      "chars": 2256,
+      "attributed": true,
+      "title": false,
+      "stable": true
+    },
+    {
+      "id": "98",
+      "arm": "read",
+      "ms": 20,
+      "chars": 2654,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    },
+    {
+      "id": "1406.2661",
+      "arm": "read",
+      "ms": 21,
+      "chars": 1720,
+      "attributed": true,
+      "title": true,
+      "stable": true
+    }
+  ],
+  "firecrawl": [
+    {
+      "id": "1342",
+      "ms": 6993,
+      "chars": 6361,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "1706.03762",
+      "ms": 6966,
+      "chars": 8398,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "84",
+      "ms": 5067,
+      "chars": 6737,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "2005.14165",
+      "ms": 4591,
+      "chars": 10612,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "2701",
+      "ms": 3527,
+      "chars": 6392,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "1512.03385",
+      "ms": 3846,
+      "chars": 7460,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "1661",
+      "ms": 4017,
+      "chars": 6649,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "2006.11239",
+      "ms": 6902,
+      "chars": 7151,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "174",
+      "ms": 11670,
+      "chars": 5884,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "2010.11929",
+      "ms": 6658,
+      "chars": 8806,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "98",
+      "ms": 4730,
+      "chars": 6300,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    },
+    {
+      "id": "1406.2661",
+      "ms": 3964,
+      "chars": 6820,
+      "attributed": true,
+      "title": true,
+      "credits": 1,
+      "status": 200
+    }
+  ],
+  "publicReads": [
+    {
+      "source": "hathitrust",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 314
+    },
+    {
+      "source": "loc",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15002
+    },
+    {
+      "source": "gallica",
+      "outcome": "HTTP 403",
+      "matched": false,
+      "chars": 0,
+      "ms": 120
+    },
+    {
+      "source": "dpla",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 269
+    },
+    {
+      "source": "europeana",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 1244
+    },
+    {
+      "source": "trove",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "gutenberg",
+      "outcome": "timeout",
+      "matched": false,
+      "chars": 0,
+      "ms": 15001
+    },
+    {
+      "source": "courtlistener",
+      "outcome": "text",
+      "matched": true,
+      "chars": 16144,
+      "ms": 12635
+    },
+    {
+      "source": "govinfo",
+      "outcome": "HTTP 500",
+      "matched": false,
+      "chars": 0,
+      "ms": 662
+    },
+    {
+      "source": "eurlex",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 1383
+    },
+    {
+      "source": "imf",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 689
+    },
+    {
+      "source": "oecd",
+      "outcome": "metadata",
+      "matched": true,
+      "chars": 0,
+      "ms": 256
+    },
+    {
+      "source": "uspto",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "epo",
+      "outcome": "credentials",
+      "matched": false,
+      "chars": 0,
+      "ms": 0
+    },
+    {
+      "source": "openalex",
+      "outcome": "text",
+      "matched": true,
+      "chars": 1136,
+      "ms": 553
+    }
+  ],
+  "official": [
+    {
+      "name": "openalex",
+      "discovery": "HTTP 401",
+      "ms": 319
+    },
+    {
+      "name": "courtlistener",
+      "discovery": true,
+      "ms": 607
+    },
+    {
+      "name": "courtlistener",
+      "query": "Brown v. Board",
+      "mode": "rest",
+      "count": 5,
+      "rank": 0,
+      "ms": 250
+    },
+    {
+      "name": "openalex",
+      "query": "Attention Is All You Need",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 602
+    },
+    {
+      "name": "govinfo",
+      "discovery": true,
+      "ms": 1032
+    },
+    {
+      "name": "openalex",
+      "query": "Language Models are Few-Shot Learners",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 330
+    },
+    {
+      "name": "govinfo",
+      "query": "Civil Rights Act of 1964",
+      "mode": "rest",
+      "error": "HTTP 500",
+      "ms": 424
+    },
+    {
+      "name": "openalex",
+      "query": "Deep Residual Learning for Image Recognition",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 317
+    },
+    {
+      "name": "openalex",
+      "query": "Denoising Diffusion Probabilistic Models",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 320
+    },
+    {
+      "name": "govinfo",
+      "query": "Civil Rights Act of 1964",
+      "mode": "mcp",
+      "error": "tool error",
+      "ms": 527
+    },
+    {
+      "name": "openalex",
+      "query": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 323
+    },
+    {
+      "name": "openalex",
+      "query": "Generative Adversarial Networks",
+      "mode": "rest",
+      "count": 5,
+      "rank": 1,
+      "ms": 259
+    },
+    {
+      "name": "govinfo",
+      "query": "Clean Air Act",
+      "mode": "mcp",
+      "error": "tool error",
+      "ms": 789
+    },
+    {
+      "name": "govinfo",
+      "query": "Clean Air Act",
+      "mode": "rest",
+      "error": "HTTP 500",
+      "ms": 359
+    },
+    {
+      "name": "govinfo",
+      "query": "Voting Rights Act",
+      "mode": "rest",
+      "count": 5,
+      "rank": 0,
+      "ms": 269
+    },
+    {
+      "name": "govinfo",
+      "query": "Voting Rights Act",
+      "mode": "mcp",
+      "error": "tool error",
+      "ms": 531
+    },
+    {
+      "name": "courtlistener",
+      "query": "Brown v. Board",
+      "mode": "mcp",
+      "count": 5,
+      "rank": 0,
+      "ms": 330
+    },
+    {
+      "name": "courtlistener",
+      "query": "Miranda v. Arizona",
+      "mode": "mcp",
+      "count": 5,
+      "rank": 3,
+      "ms": 307
+    },
+    {
+      "name": "courtlistener",
+      "query": "Miranda v. Arizona",
+      "mode": "rest",
+      "count": 5,
+      "rank": 3,
+      "ms": 218
+    },
+    {
+      "name": "courtlistener",
+      "query": "Roe v. Wade",
+      "mode": "rest",
+      "count": 5,
+      "rank": 4,
+      "ms": 240
+    },
+    {
+      "name": "courtlistener",
+      "query": "Roe v. Wade",
+      "mode": "mcp",
+      "error": "HTTP 429",
+      "ms": 444
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-30",
+  "scope": "Windows local adapter, two unpaired passes, same six public titles, top five. Query scope only.",
+  "rest": [
+    {
+      "title": "Attention Is All You Need",
+      "rank": 1,
+      "ms": 876,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Language Models are Few-Shot Learners",
+      "rank": 1,
+      "ms": 345,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "rank": 1,
+      "ms": 281,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Denoising Diffusion Probabilistic Models",
+      "rank": 2,
+      "ms": 267,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "rank": 1,
+      "ms": 291,
+      "credits": "10",
+      "usd": 0.001
+    },
+    {
+      "title": "Generative Adversarial Networks",
+      "rank": 1,
+      "ms": 263,
+      "credits": "10",
+      "usd": 0.001
+    }
+  ],
+  "mcp": [
+    {
+      "label": "Attention Is All You Need",
+      "ms": 551,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Language Models are Few-Shot Learners",
+      "ms": 355,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Deep Residual Learning for Image Recognition",
+      "ms": 344,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Denoising Diffusion Probabilistic Models",
+      "ms": 314,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "ms": 275,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    },
+    {
+      "label": "Generative Adversarial Networks",
+      "ms": 347,
+      "error": false,
+      "cost": null,
+      "credits": null,
+      "titlePresent": true,
+      "rank": 1
+    }
+  ],
+  "references": {
+    "n25": 25,
+    "ms25": 572,
+    "positiveReturnedDoi": "10.48550/arxiv.1706.03762",
+    "syntheticNegativeReturnedDoi": null,
+    "n26": "rejected by input validation",
+    "ms26": 32
+  },
+  "decision": "Retain REST. MCP per-call cost unknown. No general false-match estimate from one negative control."
+}

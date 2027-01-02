@@ -1,3 +1,5 @@
+import { titleMismatch } from '../src/utils/citationTitle.ts';
+
 export type Trial = {
   split: string;
   topic: string;
@@ -37,7 +39,11 @@ function interval(n: number, k: number) {
     b = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / m;
   return { n, k, rate: p, interval: [Math.max(0, a - b), Math.min(1, a + b)] };
 }
-export function summary(rows: Trial[]) {
+export function passes(row: Pick<Trial, 'claim' | 'passage' | 'score'>, threshold: number) {
+  return row.score > threshold && !!row.passage.trim() && !titleMismatch(row.claim, row.passage);
+}
+
+export function summary(rows: Trial[], policy: 'v1' | 'v2' = 'v2') {
   const guard = cutoff(rows);
   const seen = new Map<string, string>();
   for (const row of rows) {
@@ -47,12 +53,14 @@ export function summary(rows: Trial[]) {
     }
     if (!(row.score >= 0 && row.score <= 1)) throw Error('Invalid score');
   }
+  const accept = (row: Trial) =>
+    policy === 'v1' ? row.score > guard.threshold : passes(row, guard.threshold);
   const metrics = (rs: Trial[]) => {
     const neg = rs.filter((r) => !r.gold),
       pos = rs.filter((r) => r.gold),
-      pass = rs.filter((r) => r.score > guard.threshold);
-    const misses = neg.filter((r) => r.score > guard.threshold),
-      falseFlags = pos.filter((r) => r.score <= guard.threshold);
+      pass = rs.filter(accept);
+    const misses = neg.filter(accept),
+      falseFlags = pos.filter((r) => !accept(r));
     return {
       misses: interval(neg.length, misses.length),
       falseFlags: interval(pos.length, falseFlags.length),
@@ -70,13 +78,25 @@ export function summary(rows: Trial[]) {
   };
   const held = rows.filter((r) => r.split === 'test');
   const test = metrics(held.filter((r) => r.kind === 'swap'));
+  const combined = metrics(held);
+  const shift = metrics(rows.filter((r) => r.split === 'shift'));
+  const withinLimit = test.misses !== null && test.misses.rate <= guard.alpha;
+  // A verifier that rejects everything must not pass the new gate.
+  const targetMet =
+    withinLimit &&
+    (policy === 'v1' ||
+      (combined.misses !== null &&
+        combined.misses.rate <= guard.alpha &&
+        combined.falseFlags !== null &&
+        combined.falseFlags.k < combined.falseFlags.n &&
+        (!shift.misses || shift.misses.rate <= guard.alpha)));
   return {
     guard,
     test,
-    targetMet: test.misses !== null && test.misses.rate <= guard.alpha,
+    targetMet,
     originals: metrics(held.filter((r) => r.kind === 'original')),
-    combined: metrics(held),
-    shift: metrics(rows.filter((r) => r.split === 'shift')),
+    combined,
+    shift,
     costUSD: 0,
   };
 }

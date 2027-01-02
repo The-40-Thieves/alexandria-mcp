@@ -181,10 +181,14 @@ function runOnWorker(
   });
 }
 
-export async function extractHtml(html: string, url: string): Promise<ExtractedHtml> {
+export async function extractHtml(html: string, url: string, fast = false): Promise<ExtractedHtml> {
   const w = getWorker();
-  if (!w) return runExtraction(html, url);
-  return (await runOnWorker(w, (id) => ({ id, kind: 'html', html, url }), url)) as ExtractedHtml;
+  if (!w) return runExtraction(html, url, fast);
+  return (await runOnWorker(
+    w,
+    (id) => ({ id, kind: 'html', html, url, fast }),
+    url,
+  )) as ExtractedHtml;
 }
 
 /**

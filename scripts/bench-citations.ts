@@ -7,7 +7,7 @@ import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { libraryResearch } from '../src/tools/libraryResearch.ts';
 import { checkClaims } from '../src/utils/claimCheck.ts';
-import { cutoff, summary, type Trial } from './citation-calibration.ts';
+import { cutoff, passes, summary, type Trial } from './citation-calibration.ts';
 
 const root = process.env.ALEX_EVAL_RUNTIME;
 if (!root) throw Error('Set ALEX_EVAL_RUNTIME to the local model directory.');
@@ -73,6 +73,57 @@ process.env.ALEXANDRIA_STATE_DB = ':memory:';
 process.env.ALEXANDRIA_BASE_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
 process.env.ALEXANDRIA_API_KEY = 'local-test';
 let threshold = 1;
+// Independent metadata controls. Every title is scored once against its own
+// work and once against the next title in the same category. No recalibration.
+const usedIds = new Set<string>();
+async function titleControls(set: 'controls' | 'confirm') {
+  const controls: { id: string; topic: string; title: string }[] = JSON.parse(
+    readFileSync(`eval/fixtures/citation-${set}-v2.json`, 'utf8'),
+  );
+  assert.equal(controls.length, set === 'controls' ? 48 : 96);
+  const controlsReport = {
+    exactAccepted: 0,
+    swapsAccepted: 0,
+    works: controls.length,
+    failures: [] as string[],
+  };
+  for (const control of controls) {
+    assert.ok(!usedIds.has(control.id));
+    usedIds.add(control.id);
+    assert.ok(rows.every((r) => r.work !== control.id));
+    if (set === 'controls') assert.ok(rows.every((r) => r.topic !== control.topic));
+    const group = controls.filter((r) => r.topic === control.topic);
+    const next = group[(group.indexOf(control) + 1) % group.length];
+    assert.notEqual(next.title, control.title);
+    for (const source of [control, next]) {
+      const claim = `The title is “${control.title}”`;
+      const passage = `The title is ${source.title}`;
+      const logits = Array.from<number>(
+        (await judge(tokenizer(passage, { text_pair: claim }))).logits.data,
+      );
+      const score = Math.exp(logits[1]) / logits.reduce((sum, x) => sum + Math.exp(x), 0);
+      const answer = `${claim} [1].`;
+      const verdicts = await checkClaims(
+        answer,
+        [{ n: 1, title: source.title }],
+        [{ n: 1, text: passage }],
+        async () =>
+          new Map([[0, { supported: score > threshold, strengthWarranted: score > threshold }]]),
+      );
+      assert.equal(verdicts.length, 1);
+      assert.equal(verdicts[0].sentence, answer);
+      const accepted = verdicts[0].supported && verdicts[0].strengthWarranted;
+      assert.equal(accepted, passes({ claim, passage, score }, threshold));
+      if (accepted) {
+        if (control === source) controlsReport.exactAccepted++;
+        else controlsReport.swapsAccepted++;
+      }
+      if (accepted !== (control === source))
+        controlsReport.failures.push(`${control.id}/${source.id}`);
+    }
+  }
+  return controlsReport;
+}
 try {
   for (const [split, items] of Object.entries(groups)) {
     for (const [index, work] of items.entries()) {
@@ -162,17 +213,30 @@ try {
         return out;
       },
     );
-    assert.equal(verdict[0]?.supported && verdict[0]?.strengthWarranted, row.score > threshold);
+    assert.equal(verdict[0]?.supported && verdict[0]?.strengthWarranted, passes(row, threshold));
   }
+  const controls = await titleControls('controls');
+  const confirmation = await titleControls('confirm');
+  const report = summary(rows);
+  if (
+    !report.targetMet ||
+    [controls, confirmation].some(
+      (sample) =>
+        sample.exactAccepted < 0.9 * sample.works || sample.swapsAccepted > 0.1 * sample.works,
+    )
+  )
+    process.exitCode = 1;
   console.log(
     JSON.stringify(
       {
-        version: 1,
+        version: 2,
+        controls,
+        confirmation,
         models: [
           'Xenova/flan-t5-small@311454e83bc784267fd7eef5940ee854144abbec',
           'Xenova/nli-deberta-v3-small@6bc2a55c7c0f7e2bc68de60bb248e523e2612abb',
         ],
-        ...summary(rows),
+        ...report,
         rows,
       },
       null,

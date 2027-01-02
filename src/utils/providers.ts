@@ -9,19 +9,27 @@
 //      (shared across every role)
 //   3. OPENAI_API_KEY, with baseURL defaulted to https://api.openai.com/v1
 // With only OPENAI_API_KEY set, every role resolves to (1) and (2) empty,
-// so this collapses to exactly today's behavior: gpt-4o-mini against
-// api.openai.com for router/synth, text-embedding-3-small for embeddings.
+// and chat and embedding defaults are selected independently.
 // _GATEWAY_ID (task 15 review) is unlike the other three: it never falls
 // through to OPENAI_API_KEY's direct-OpenAI target (api.openai.com is
 // never behind an AI Gateway) and it's optional even when a gateway IS
 // configured - only the unified api.cloudflare.com/.../ai/v1 endpoint
 // needs it, to name a non-default gateway via the cf-aig-gateway-id
 // header; see docs/cloudflare.md.
+
 import OpenAI from 'openai';
 import type { z } from 'zod';
 import { config } from '../config.ts';
+import { embedLocal } from '../pipeline/providers/local.ts';
 import { requestContext } from './http.ts';
 import { toolMetrics } from './metrics.ts';
+import {
+  addResearchTokens,
+  researchMeter,
+  reserveResearchCall,
+  spendingLimited,
+} from './researchBudget.ts';
+import { MAX_COMPLETION, modelQuote, type Quote } from './researchPrices.ts';
 
 // Task 9 adds 'verify' (claim/citation verification, src/utils/claimCheck.ts)
 // with its own env-var quartet (ALEXANDRIA_VERIFY_*), but falls all the way
@@ -55,21 +63,16 @@ const OPENAI_BASE_URL = 'https://api.openai.com/v1';
 // real OpenAI API.
 export const openaiBaseUrlOverride: { value: string } = { value: OPENAI_BASE_URL };
 
+// OpenAI retires both previous chat defaults on 2027-01-14. Keep the
+// embedding identity independent of chat upgrades and gateway aliases.
+const DIRECT_CHAT_MODEL = 'gpt-6-luna';
+
 function defaultModel(role: Role): string {
-  switch (role) {
-    case 'router':
-      return 'gpt-4o-mini';
-    case 'synth':
-      return 'gpt-4o-mini';
-    case 'research':
-      return 'gpt-4o';
-    case 'embeddings':
-      return 'text-embedding-3-small';
-    case 'rerank':
-      return 'gpt-4o-mini'; // same default as synth
-    case 'verify':
-      return 'gpt-4o-mini'; // same default as synth; only reached when ALEXANDRIA_VERIFY_MODEL is set without a matching base URL/key (see roleConfig's whole-config fallback below for the common case)
-  }
+  return role === 'embeddings' ? 'text-embedding-3-small' : DIRECT_CHAT_MODEL;
+}
+
+function isDirect(baseURL: string): boolean {
+  return baseURL.replace(/\/+$/, '') === openaiBaseUrlOverride.value.replace(/\/+$/, '');
 }
 
 function envKey(
@@ -142,7 +145,7 @@ export function roleConfig(role: Role): RoleConfig {
   // for chatJSON/chatText to use on a network error or 5xx from the
   // gateway. With only OPENAI_API_KEY set, usingGateway is false, so no
   // fallback is attached and behavior matches today exactly.
-  if (usingGateway && openaiApiKey && (baseURL !== directBaseURL || apiKey !== openaiApiKey)) {
+  if (usingGateway && openaiApiKey && (!isDirect(baseURL) || apiKey !== openaiApiKey)) {
     // The fallback targets OpenAI directly. When that is a DIFFERENT origin
     // from the primary, the primary's model name is a gateway-local alias
     // (a LiteLLM route name, a Cloudflare AI Gateway model id, a
@@ -151,7 +154,7 @@ export function roleConfig(role: Role): RoleConfig {
     // role's own default there. When the fallback shares the primary's
     // origin (same base URL, different key) the model name is still valid,
     // so it is kept.
-    const fallbackModel = baseURL === directBaseURL ? model : defaultModel(role);
+    const fallbackModel = isDirect(baseURL) ? model : defaultModel(role);
     resolved.fallback = { baseURL: directBaseURL, apiKey: openaiApiKey, model: fallbackModel };
   }
 
@@ -202,7 +205,9 @@ function clientFor(config: RoleConfig): OpenAI {
       // a plain Record<string, string>). Omitted entirely when gatewayId
       // is unset, matching every call this server made before this field
       // existed.
-      ...(config.gatewayId ? { defaultHeaders: { 'cf-aig-gateway-id': config.gatewayId } } : {}),
+      ...(config.gatewayId && !isDirect(config.baseURL)
+        ? { defaultHeaders: { 'cf-aig-gateway-id': config.gatewayId } }
+        : {}),
     });
     clientCache.set(key, client);
   }
@@ -222,7 +227,7 @@ export function getClient(role: Role): OpenAI {
 // ALEXANDRIA_<ROLE>_JSON_MODE=1) that their gateway/model supports it;
 // otherwise fall back to asking for JSON in the prompt.
 function supportsJsonMode(role: Role, roleCfg: RoleConfig): boolean {
-  if (configValue(envKey(role, 'JSON_MODE')) === '1') return true;
+  if (isDirect(roleCfg.baseURL) || configValue(envKey(role, 'JSON_MODE')) === '1') return true;
   try {
     return new URL(roleCfg.baseURL).hostname === 'api.openai.com';
   } catch {
@@ -249,18 +254,60 @@ function isTransportError(err: unknown): boolean {
   return false;
 }
 
+async function meteredModel<
+  T extends { usage?: { prompt_tokens: number; completion_tokens?: number; total_tokens: number } },
+>(quote: Quote, attempt: number, call: () => Promise<T>) {
+  const settle = reserveResearchCall(quote, attempt);
+  recordLlmCall();
+  let response: T;
+  try {
+    response = await call();
+  } catch (err) {
+    settle?.(undefined, undefined, err instanceof OpenAI.APIError ? (err.status ?? 0) : 0);
+    throw err;
+  }
+  const usage = response.usage;
+  addResearchTokens(usage?.total_tokens);
+  const rates = quote.rates;
+  let cost: number | undefined;
+  if (rates && usage) {
+    const input = usage.prompt_tokens;
+    const output = usage.completion_tokens ?? (rates[1] === 0 ? 0 : NaN);
+    if (
+      [input, output].every((x) => Number.isSafeInteger(x) && x >= 0) &&
+      input + output === usage.total_tokens
+    )
+      cost = input * rates[0] + output * rates[1];
+  }
+  settle?.(cost, usage?.total_tokens);
+  return response;
+}
+
 async function callChat(
   config: RoleConfig,
   messages: OpenAI.ChatCompletionMessageParam[],
   jsonMode: boolean,
+  attempt = 1,
 ): Promise<string> {
   const client = clientFor(config);
-  recordLlmCall();
-  const response = await client.chat.completions.create({
-    model: config.model,
-    messages,
-    ...(jsonMode ? { response_format: { type: 'json_object' as const } } : {}),
-  });
+  const quote = modelQuote(config.baseURL, config.model, messages);
+  const response = await meteredModel(quote, attempt, () =>
+    client.chat.completions.create(
+      {
+        ...(researchMeter.getStore() && spendingLimited() && quote.rates
+          ? { max_completion_tokens: MAX_COMPLETION }
+          : {}),
+        model: config.model,
+        messages,
+        // Keep direct calls predictable without imposing provider-specific options on gateways.
+        ...(isDirect(config.baseURL) && config.model === DIRECT_CHAT_MODEL
+          ? { reasoning_effort: 'none' as const }
+          : {}),
+        ...(jsonMode ? { response_format: { type: 'json_object' as const } } : {}),
+      },
+      { signal: researchMeter.getStore()?.signal },
+    ),
+  );
   const content = response.choices[0]?.message?.content;
   if (!content) throw new Error(`chat: empty response from ${config.model}`);
   return content;
@@ -295,14 +342,15 @@ async function chatJSONWithRetry<T>(
   schema: z.ZodType<T>,
 ): Promise<T> {
   const jsonMode = supportsJsonMode(role, config);
-  const sys = jsonMode ? system : withJsonInstruction(system);
+  // JSON mode also requires a JSON instruction in the conversation.
+  const sys = jsonMode && /\bjson\b/i.test(system) ? system : withJsonInstruction(system);
 
   const first = await callChat(config, buildMessages(sys, user), jsonMode);
   const firstResult = validateJson(first, schema);
   if (firstResult.ok) return firstResult.value;
 
   const retryUser = `${user}\n\nYour previous response was invalid (${firstResult.error}). Respond again with valid JSON only, matching the required schema exactly.`;
-  const second = await callChat(config, buildMessages(sys, retryUser), jsonMode);
+  const second = await callChat(config, buildMessages(sys, retryUser), jsonMode, 2);
   const secondResult = validateJson(second, schema);
   if (secondResult.ok) return secondResult.value;
 
@@ -322,7 +370,12 @@ async function attemptChatJSON<T>(
   try {
     return await chatJSONWithRetry(role, config, system, user, schema);
   } catch (err) {
-    if (allowFallback && config.fallback && isTransportError(err)) {
+    if (
+      allowFallback &&
+      config.fallback &&
+      isTransportError(err) &&
+      !(researchMeter.getStore() && spendingLimited())
+    ) {
       return attemptChatJSON(role, config.fallback, system, user, schema, false);
     }
     throw err;
@@ -352,7 +405,12 @@ async function attemptChatText(
   try {
     return await callChat(config, buildMessages(system, user), false);
   } catch (err) {
-    if (allowFallback && config.fallback && isTransportError(err)) {
+    if (
+      allowFallback &&
+      config.fallback &&
+      isTransportError(err) &&
+      !(researchMeter.getStore() && spendingLimited())
+    ) {
       return attemptChatText(config.fallback, system, user, false);
     }
     throw err;
@@ -365,13 +423,87 @@ export async function chatText(role: Role, system: string, user: string): Promis
   return attemptChatText(config, system, user, true);
 }
 
+export const workersModel = '@cf/baai/bge-base-en-v1.5';
+export async function embedWorkers(texts: string[]) {
+  const account = config.CLOUDFLARE_ACCOUNT_ID,
+    token = config.CLOUDFLARE_WORKERS_AI_TOKEN;
+  if (!account || !token)
+    throw Error('Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_WORKERS_AI_TOKEN for Workers AI.');
+  const gateway = config.ALEXANDRIA_EMBEDDINGS_GATEWAY_ID ?? config.ALEXANDRIA_GATEWAY_ID;
+  if (gateway && !/^[a-zA-Z0-9_-]+$/.test(gateway)) throw Error('Invalid gateway ID');
+  const url = gateway
+    ? `https://gateway.ai.cloudflare.com/v1/${account}/${gateway}/workers-ai/${workersModel}`
+    : `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${workersModel}`;
+  const output: number[][] = [];
+  for (let i = 0; i < texts.length; i += 32) {
+    const batch = texts.slice(i, i + 32);
+    const result = await meteredModel<{ usage?: undefined; data: number[][] }>(
+      modelQuote(url, workersModel, batch, true),
+      1,
+      async () => {
+        const response = await fetch(url, {
+          method: 'POST',
+          redirect: 'error',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': 'application/json',
+            ...(gateway ? { 'cf-aig-collect-log': 'false', 'cf-aig-skip-cache': 'true' } : {}),
+          },
+          body: JSON.stringify({ text: batch }),
+          signal: AbortSignal.any([
+            AbortSignal.timeout(30000),
+            ...(researchMeter.getStore()?.signal
+              ? [researchMeter.getStore()?.signal as AbortSignal]
+              : []),
+          ]),
+        });
+        if (response.status === 429)
+          throw Error(
+            'Workers AI quota exhausted. Check usage or retry after reset with the same model.',
+          );
+        if (!response.ok)
+          throw Error(`Workers AI failed (${response.status}). Check access and quota.`);
+        const { success, result } = (await response.json()) as {
+          success: boolean;
+          result?: { shape?: number[]; data: number[][] };
+        };
+        if (
+          !success ||
+          !result ||
+          result.shape?.length !== 2 ||
+          result.shape[0] !== batch.length ||
+          result.shape[1] !== 768 ||
+          !Array.isArray(result.data) ||
+          result.data.length !== batch.length ||
+          !result.data.every(
+            (v) => Array.isArray(v) && v.length === 768 && v.every(Number.isFinite),
+          )
+        )
+          throw Error('Invalid Workers AI embedding shape');
+        return { data: result.data };
+      },
+    );
+    output.push(...result.data);
+  }
+  return output;
+}
+
 const EMBED_BATCH_SIZE = 100;
 let cachedEmbeddingDimensions: number | undefined;
 
 // Dimension is read from the first response and cached for the life of the
 // process rather than requested explicitly, since not every OpenAI-compatible
 // embeddings backend supports the `dimensions` request param.
-export async function embed(texts: string[]): Promise<number[][]> {
+export async function embed(
+  texts: string[],
+  input: 'query' | 'document' = 'document',
+): Promise<number[][]> {
+  if (config.EMBEDDING_PROVIDER === 'local') return embedLocal(texts, input);
+  if (config.EMBEDDING_PROVIDER === 'workers-ai') return embedWorkers(texts);
+  return embedHosted(texts);
+}
+
+async function embedHosted(texts: string[]): Promise<number[][]> {
   if (texts.length === 0) return [];
 
   const config = roleConfig('embeddings');
@@ -381,8 +513,15 @@ export async function embed(texts: string[]): Promise<number[][]> {
   const results: number[][] = [];
   for (let i = 0; i < texts.length; i += EMBED_BATCH_SIZE) {
     const batch = texts.slice(i, i + EMBED_BATCH_SIZE);
-    recordLlmCall();
-    const response = await client.embeddings.create({ model: config.model, input: batch });
+    const response = await meteredModel(
+      modelQuote(config.baseURL, config.model, batch, true),
+      1,
+      () =>
+        client.embeddings.create(
+          { model: config.model, input: batch },
+          { signal: researchMeter.getStore()?.signal },
+        ),
+    );
     for (const item of response.data) {
       if (cachedEmbeddingDimensions === undefined) {
         cachedEmbeddingDimensions = item.embedding.length;
@@ -401,5 +540,7 @@ export function embeddingDimensions(): number | undefined {
 // without throwing: an OPENAI_API_KEY, or an explicit
 // ALEXANDRIA_EMBEDDINGS_* / shared ALEXANDRIA_API_KEY override.
 export function hasEmbeddingsConfigured(): boolean {
-  return Boolean(roleConfig('embeddings').apiKey);
+  if (config.EMBEDDING_PROVIDER === 'workers-ai')
+    return Boolean(config.CLOUDFLARE_ACCOUNT_ID && config.CLOUDFLARE_WORKERS_AI_TOKEN);
+  return config.EMBEDDING_PROVIDER === 'local' || Boolean(roleConfig('embeddings').apiKey);
 }

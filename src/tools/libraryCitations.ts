@@ -35,7 +35,7 @@ import { authParam, normalizeOpenAlex } from '../sources/openalex.ts';
 import { opencitationsRead, opencitationsSearch } from '../sources/opencitations.ts';
 import { getAdapter, listSources } from '../sources/registry.ts';
 import type { LibraryResult } from '../types.ts';
-import { type BibliographyStyle, formatBibliography } from '../utils/bibliography.ts';
+import { type BibliographyStyle, formatBibliography, uniqueBibtex } from '../utils/bibliography.ts';
 import { fetchJSON } from '../utils/http.ts';
 import { rateLimited } from '../utils/rateLimit.ts';
 
@@ -241,7 +241,7 @@ async function buildFormatted(results: LibraryResult[], style: BibliographyStyle
       : '';
     entries.push(preferred || formatBibliography([item], 'bibtex'));
   }
-  return entries.join('\n\n');
+  return uniqueBibtex(results, entries);
 }
 
 // Final wave (E5): `source` is validated against the registry before

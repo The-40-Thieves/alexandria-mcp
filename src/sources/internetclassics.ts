@@ -4,7 +4,7 @@ import { fetchText } from '../utils/http.ts';
 import { normaliseWhitespace } from '../utils/text-clean.ts';
 import { register, truncateText } from './registry.ts';
 
-const BASE = 'http://classics.mit.edu';
+const BASE = 'https://classics.mit.edu';
 
 // Curated catalog — ICA has ~400 texts but no search API
 const CATALOG: Array<{
@@ -62,7 +62,7 @@ const CATALOG: Array<{
     authors: ['Marcus Aurelius', 'George Long (trans.)'],
     language: 'en',
     subjects: ['Stoicism', 'Philosophy'],
-    url: `${BASE}/Marcus_Aurelius/meditations.mb.txt`,
+    url: `${BASE}/Antoninus/meditations.mb.txt`,
   },
   {
     id: 'epictetus-discourses',
@@ -78,7 +78,7 @@ const CATALOG: Array<{
     authors: ['Thucydides', 'Richard Crawley (trans.)'],
     language: 'en',
     subjects: ['History', 'Greece'],
-    url: `${BASE}/Thucydides/history.mb.txt`,
+    url: `${BASE}/Thucydides/pelopwar.mb.txt`,
   },
   {
     id: 'herodotus-histories',
@@ -102,7 +102,7 @@ const CATALOG: Array<{
     authors: ['Sophocles', 'F. Storr (trans.)'],
     language: 'en',
     subjects: ['Greek drama', 'Tragedy'],
-    url: `${BASE}/Sophocles/oedipus.mb.txt`,
+    url: `${BASE}/Sophocles/oedipus.pl.txt`,
   },
   {
     id: 'aeschylus-agamemnon',
@@ -110,7 +110,7 @@ const CATALOG: Array<{
     authors: ['Aeschylus', 'E.D.A. Morshead (trans.)'],
     language: 'en',
     subjects: ['Greek drama', 'Tragedy'],
-    url: `${BASE}/Aeschylus/agamemnon.mb.txt`,
+    url: `${BASE}/Aeschylus/agamemnon.pl.txt`,
   },
   {
     id: 'sun-tzu-art-of-war',
@@ -118,28 +118,13 @@ const CATALOG: Array<{
     authors: ['Sun Tzu', 'Lionel Giles (trans.)'],
     language: 'en',
     subjects: ['Military strategy', 'Chinese classics'],
-    url: `${BASE}/Sunzi/artofwar.mb.txt`,
-  },
-  {
-    id: 'machiavelli-prince',
-    title: 'The Prince',
-    authors: ['Niccolò Machiavelli', 'W.K. Marriott (trans.)'],
-    language: 'en',
-    subjects: ['Political theory', 'Renaissance'],
-    url: `${BASE}/Prince/index.html`,
-  },
-  {
-    id: 'dante-inferno',
-    title: 'Inferno',
-    authors: ['Dante Alighieri', 'Henry Wadsworth Longfellow (trans.)'],
-    language: 'en',
-    subjects: ['Italian literature', 'Epic poetry'],
-    url: `${BASE}/Dante/inferno.mb.txt`,
+    url: `${BASE}/Tzu/artwar.1b.txt`,
   },
 ];
 
 export function internetClassicsSearch(query: string, limit: number): LibraryResult[] {
-  const q = query.toLowerCase();
+  const q = query.toLowerCase().trim();
+  if (!q) return [];
   const terms = q.split(/\s+/);
   return CATALOG.filter((e) => {
     const hay = [e.title, ...e.authors, ...e.subjects].join(' ').toLowerCase();
@@ -173,30 +158,44 @@ export async function internetClassicsRead(id: string): Promise<{
 
   const raw = await fetchText(entry.url);
 
-  // If it's HTML, extract the text content
-  let text: string;
-  if (raw.trimStart().startsWith('<')) {
-    const root = parse(raw);
-    for (const el of root.querySelectorAll('script, style, table.nav, .nav')) el.remove();
-    text = root.querySelector('body')?.text ?? raw;
-  } else {
-    text = raw;
+  // Some ICA .txt downloads wrap a plain-text snapshot in <pre>.
+  // A redirect to the archive homepage must never become a book.
+  const body = raw.trimStart().startsWith('<') ? parse(raw).querySelector('pre')?.text : raw;
+  const header = body?.slice(0, 850).replace(/\s+/g, ' ').toLowerCase();
+  if (
+    !body ||
+    !header?.includes(`by ${entry.authors[0].toLowerCase()}`) ||
+    !header.includes(
+      entry.id === 'herodotus-histories' ? 'history of herodotus' : entry.title.toLowerCase(),
+    )
+  ) {
+    throw new Error(`Internet Classics returned no matching book for "${id}".`);
   }
-
-  return { text: normaliseWhitespace(text), title: entry.title, authors: entry.authors };
+  return { text: normaliseWhitespace(body), title: entry.title, authors: entry.authors };
 }
 
 register('internetclassics', {
-  description: 'Internet Classics Archive (MIT) — 440+ classical works in English translation.',
+  description: 'Internet Classics Archive (MIT) — selected classical works in English translation.',
   supportsIngest: true,
   kind: 'scrape',
   cluster: 'literature',
   freshness: 'static',
-  homepage: 'http://classics.mit.edu',
-  verifiedAt: '2026-09-01',
+  homepage: 'https://classics.mit.edu',
+  verifiedAt: '2026-12-30',
   search: (q, l) => Promise.resolve(internetClassicsSearch(q, l)),
   async read(id) {
     const raw = await internetClassicsRead(id);
-    return { ...raw, ...truncateText(raw.text) };
+    const read = truncateText(raw.text);
+    // Several archive files stop mid-volume even before our own read limit.
+    if (!read.truncated && !raw.text.includes('THE END')) {
+      return {
+        ...raw,
+        ...read,
+        truncated: true,
+        truncatedAt: read.charCount,
+        note: 'Archive text lacks the end marker. Treat this as a partial read.',
+      };
+    }
+    return { ...raw, ...read };
   },
 });

@@ -1,5 +1,6 @@
 import type { LibraryResult } from '../types.ts';
 import { fetchJSON } from '../utils/http.ts';
+import { locText } from './culturalReads.ts';
 import { register } from './registry.ts';
 
 const LOC = 'https://www.loc.gov';
@@ -40,22 +41,29 @@ export async function locSearch(query: string, limit: number): Promise<LibraryRe
     c: String(limit),
     fa: 'online-format:online text',
   });
-  const data = await fetchJSON<LOCResponse>(`${LOC}/search/?${params}`);
+  const data = await fetchJSON<LOCResponse>(`${LOC}/search/?${params}`, {}, 40000, 0);
   return normalizeLoc(data, limit);
 }
 
 register('loc', {
+  // Repeated weekly regressions and isolated recheck on 2026-12-30 (request timeout).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
-    'Library of Congress — US history, maps, newspapers, manuscripts. 170M+ items. Metadata and discovery.',
+    'Library of Congress — US history, maps, newspapers, manuscripts. Metadata by default. Read a pre-1930 newspaper page by its /service/ndnp/ ALTO XML segment.',
   supportsIngest: false,
+  ingestPolicy: 'forbidden',
   kind: 'rest',
   cluster: 'archives',
   freshness: 'daily',
   homepage: 'https://www.loc.gov',
   verifiedAt: '2026-09-01',
+  timeoutMs: 45000,
   pacing: { minIntervalMs: 3100 }, // loc.gov's stated limit is ~20 req/min
   search: locSearch,
   async read(id) {
+    const page = await locText(id).catch(() => undefined);
+    if (page) return page;
     return {
       title: id,
       authors: [],

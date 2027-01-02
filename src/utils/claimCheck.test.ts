@@ -3,12 +3,27 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import test from 'node:test';
 import type { Citation } from '../tools/libraryAnswer.ts';
 import { checkClaims } from './claimCheck.ts';
+import { localReview, needsScopeReview, verifyLocal } from './localVerifier.ts';
 
 interface FakeServer {
   url: string;
   requests: Array<{ messages: Array<{ role: string; content: string }> }>;
   close(): Promise<void>;
 }
+
+test('one missing cited source cannot borrow support from another', async () => {
+  const v = await checkClaims(
+    'A conditional effect was reported [1][2].',
+    [{ n: 1 }, { n: 2 }],
+    [{ n: 1, text: 'A conditional effect was reported.' }],
+    async () => {
+      throw Error('missing evidence should not be judged');
+    },
+  );
+  assert.equal(v.length, 1);
+  assert.equal(v[0].supported, false);
+  assert.match(v[0].note ?? '', /no source text/);
+});
 
 type ChatHandler = (body: { messages: Array<{ role: string; content: string }> }) => unknown;
 
@@ -57,6 +72,51 @@ function startFakeChatServer(decide: ChatHandler): Promise<FakeServer> {
     });
   });
 }
+
+test('local scope review requires matching excerpts when it flags a broader claim', async (t) => {
+  const prior = process.env;
+  const initial = { comparison: 'same topic', entailed: true, qualificationsPreserved: true };
+  const broader = { sourceWords: 'some groups', claimWords: 'all groups', change: 'broader' };
+  const replies = [
+    initial,
+    broader,
+    initial,
+    { ...broader, sourceWords: 'invented words' },
+    initial,
+    { ...broader, claimWords: '' },
+    initial,
+    { sourceWords: '', claimWords: '', change: 'none' },
+    initial,
+    { ...initial, qualificationsPreserved: false },
+  ];
+  const server = await startFakeChatServer(() => replies.shift());
+  t.after(() => {
+    process.env = prior;
+    return server.close();
+  });
+  process.env = {
+    ...prior,
+    ALEXANDRIA_VERIFY_API_KEY: 'fixture',
+    ALEXANDRIA_VERIFY_MODEL: 'Qwen3.5-9B',
+    ALEXANDRIA_VERIFY_BASE_URL: server.url,
+  };
+  delete process.env.OPENAI_API_KEY;
+  const evidence = 'The trend may hold in some groups.';
+  const claim = 'The trend holds in all groups.';
+  assert.ok(needsScopeReview(evidence, 'The trend holds.'));
+  assert.ok(needsScopeReview('A trend.', claim));
+  assert.ok(!needsScopeReview('The title is Some Groups', claim));
+  assert.equal(await localReview(evidence, claim), 'NO');
+  for (let i = 0; i < 2; i++) {
+    const result = await verifyLocal(evidence, claim, async () => 1);
+    assert.equal(result.supported, false);
+    assert.match(result.note ?? '', /matching excerpts/);
+  }
+  assert.equal(await localReview(evidence, evidence), 'YES');
+  assert.equal(await localReview('Steady growth.', 'Steady growth.'), 'YES');
+  assert.equal(await localReview(evidence, claim), 'NO');
+  assert.equal(server.requests.length, 10);
+});
 
 function citation(n: number, overrides: Partial<Citation> = {}): Citation {
   return { n, source: 'test', id: `id-${n}`, title: `Title ${n}`, ...overrides };
@@ -144,6 +204,34 @@ test('checkClaims', async (t) => {
     assert.deepEqual(verdicts, []);
     assert.equal(server.requests.length, 0);
   });
+
+  await t.test(
+    'duplicate verdicts cannot certify a claim or suppress a valid neighbor',
+    async () => {
+      const server = await startFakeChatServer(() => ({
+        results: [0, 0, 0, 99, 1].map((index) => ({
+          index,
+          supported: true,
+          strengthWarranted: true,
+        })),
+      }));
+      t.after(() => server.close());
+      process.env.ALEXANDRIA_VERIFY_BASE_URL = server.url;
+      const results = await checkClaims(
+        'First result [1]. Second result [2].',
+        [citation(1), citation(2)],
+        [
+          { n: 1, text: 'first' },
+          { n: 2, text: 'second' },
+        ],
+      );
+      assert.deepEqual(
+        results.map((r) => r.supported),
+        [false, true],
+      );
+      assert.match(results[0].note ?? '', /no judgment/);
+    },
+  );
 
   await t.test('a cited sentence with evidence is judged via one batched call', async () => {
     const server = await startFakeChatServer((body) => {

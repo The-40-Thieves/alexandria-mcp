@@ -1,5 +1,6 @@
 import type { LibraryResult } from '../types.ts';
 import { fetchJSON } from '../utils/http.ts';
+import { europeanaText } from './culturalReads.ts';
 import { register } from './registry.ts';
 
 const API = 'https://api.europeana.eu/record/v2/search.json';
@@ -61,6 +62,7 @@ register('europeana', {
   description:
     'Europeana — 50M+ cultural heritage items from European museums, libraries, and archives. Requires free EUROPEANA_API_KEY.',
   supportsIngest: false,
+  ingestPolicy: 'forbidden',
   kind: 'rest',
   cluster: 'culture',
   freshness: 'daily',
@@ -69,6 +71,10 @@ register('europeana', {
   auth: { type: 'query', env: 'EUROPEANA_API_KEY', param: 'wskey' },
   search: europeanaSearch,
   async read(id) {
+    const page = await europeanaText(id, process.env.EUROPEANA_API_KEY ?? '').catch(
+      () => undefined,
+    );
+    if (page) return page;
     const previewUrl = `https://www.europeana.eu/item${id}`;
     return {
       title: id,

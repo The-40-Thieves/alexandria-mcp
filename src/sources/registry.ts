@@ -11,6 +11,7 @@ import {
 } from '../utils/quotaLedger.ts';
 import { rateLimited } from '../utils/rateLimit.ts';
 import { READ_CACHE_TTL_MS, readCache } from '../utils/readCache.ts';
+import { recordCache, researchMeter } from '../utils/researchBudget.ts';
 import { cacheKey, searchCache } from '../utils/resultCache.ts';
 import { stateStore } from '../utils/stateStore.ts';
 import type { IngestPolicy } from './ingestPolicy.ts';
@@ -74,7 +75,7 @@ export interface SourceAdapter extends Partial<SourceMeta> {
   description: string;
   supportsIngest: boolean; // does this source have retrievable plain text?
   search(query: string, limit: number): Promise<LibraryResult[]>;
-  read(id: string): Promise<ReadResult>;
+  read(id: string, question?: string): Promise<ReadResult>;
 }
 
 interface RegisteredEntry extends SourceAdapter {
@@ -248,14 +249,18 @@ function recordFailure(metrics: ReturnType<typeof sourceMetrics>, err: unknown):
 }
 
 function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
-  return {
+  // Share simultaneous identical misses within a tool invocation only.
+  const pending = new WeakMap<object, Map<string, Promise<LibraryResult[]>>>();
+  const liveOnly = name === 'trove' || name === 'firecrawl-research';
+  const guarded: SourceAdapter = {
     ...adapter,
     async search(query, limit) {
       const key = cacheKey(name, query, limit);
-      const cached = searchCache.get(key);
+      const cached = liveOnly ? undefined : searchCache.get(key);
       const metrics = sourceMetrics(name);
       if (cached) {
         metrics.cacheHits++;
+        recordCache('search');
         return cached;
       }
       const controller = new AbortController();
@@ -263,6 +268,7 @@ function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
       metrics.calls++;
       try {
         const result = await rateLimited(name, adapter.pacing?.minIntervalMs ?? 0, async () => {
+          controller.signal.throwIfAborted();
           await reserveQuota(name, adapter.pacing?.dailyCap, getLedger());
           // Timed from here, not from the top of search(): rateLimited()'s
           // wait for a pacing slot and reserveQuota() both happen above
@@ -279,7 +285,7 @@ function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
             metrics.latencyMsTotal += Date.now() - start;
           }
         });
-        searchCache.set(key, result);
+        if (!liveOnly) searchCache.set(key, result);
         return result;
       } catch (err) {
         recordFailure(metrics, err);
@@ -288,7 +294,7 @@ function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
         unchain();
       }
     },
-    async read(id) {
+    async read(id, question) {
       const metrics = sourceMetrics(name);
       // Task 2: a read cache ahead of everything else, same shape as
       // search()'s above - a hit skips pacing, quota, and the adapter call
@@ -296,11 +302,16 @@ function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
       // realtime never); ttlMs <= 0 means "never cached", so a realtime
       // source's read() never even checks the cache, matching
       // ReadCache#set's own guard.
-      const ttlMs = READ_CACHE_TTL_MS[adapter.freshness];
+      // Preview cache entries can be incomplete. Never put full text in that cache.
+      const ttlMs =
+        liveOnly || requestContext.getStore()?.completeRead
+          ? 0
+          : READ_CACHE_TTL_MS[adapter.freshness];
       if (ttlMs > 0) {
         const cached = readCache.get(name, id);
         if (cached) {
           metrics.cacheHits++;
+          recordCache('read');
           return cached;
         }
       }
@@ -309,11 +320,12 @@ function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
       metrics.calls++;
       try {
         const result = await rateLimited(name, adapter.pacing?.minIntervalMs ?? 0, async () => {
+          controller.signal.throwIfAborted();
           await reserveQuota(name, adapter.pacing?.dailyCap, getLedger());
           const start = Date.now();
           try {
             return await withTimeout(
-              runGuarded(controller, () => adapter.read(id)),
+              runGuarded(controller, () => adapter.read(id, question)),
               adapter.timeoutMs,
               controller,
             );
@@ -328,6 +340,28 @@ function withGuards(name: string, adapter: RegisteredEntry): SourceAdapter {
         throw err;
       } finally {
         unchain();
+      }
+    },
+  };
+  return {
+    ...guarded,
+    async search(query, limit) {
+      const meter = researchMeter.getStore();
+      if (liveOnly || !meter) return guarded.search(query, limit);
+      const key = cacheKey(name, query, limit);
+      const requests = pending.get(meter) ?? new Map<string, Promise<LibraryResult[]>>();
+      pending.set(meter, requests);
+      const prior = requests.get(key);
+      if (prior) {
+        recordCache('in-flight-search');
+        return prior;
+      }
+      const work = guarded.search(query, limit);
+      requests.set(key, work);
+      try {
+        return await work;
+      } finally {
+        requests.delete(key);
       }
     },
   };
@@ -446,6 +480,19 @@ export function catalog(): Array<{
 }
 
 // ─── Max chars for library_read ────────────────────────────────────────────
+export async function readForIndex(adapter: SourceAdapter, id: string): Promise<ReadResult> {
+  const result = await requestContext.run(
+    { ...requestContext.getStore(), completeRead: true },
+    () => adapter.read(id),
+  );
+  if (result.truncated || (result.charCount ?? 0) > (result.text?.length ?? 0)) {
+    throw new Error(
+      'Source returned truncated text. Nothing indexed or ingested. Retrieve the complete document before retrying.',
+    );
+  }
+  return result;
+}
+
 export const READ_MAX_CHARS = 200_000;
 
 export function truncateText(text: string): {
@@ -455,7 +502,7 @@ export function truncateText(text: string): {
   truncatedAt?: number;
 } {
   const charCount = text.length;
-  const truncated = charCount > READ_MAX_CHARS;
+  const truncated = !requestContext.getStore()?.completeRead && charCount > READ_MAX_CHARS;
   return {
     text: truncated ? text.slice(0, READ_MAX_CHARS) : text,
     charCount,

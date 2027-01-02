@@ -97,6 +97,9 @@ export async function gallicaRead(ark: string): Promise<{
 }
 
 register('gallica', {
+  // Original and alternate queries failed on 2026-12-30 (HTTP 403).
+  // Keep registered for explicit requests and recovery checks.
+  hidden: true,
   description:
     "Gallica/BnF — 5M+ digitized documents from the French national library. Full text available for OCR'd items.",
   supportsIngest: true,

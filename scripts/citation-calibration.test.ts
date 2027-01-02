@@ -27,7 +27,7 @@ test('recorded calibration and failures reproduce from work-disjoint public pair
       assert.equal(r.passage, `The title is ${work.title}`);
     assert.equal(r.gold, r.kind === 'original' && normalize(r.claim) === normalize(r.passage));
   }
-  assert.deepEqual(summary(trials), recorded);
+  assert.deepEqual(summary(trials, 'v1'), recorded);
   assert.equal(recorded.targetMet, false);
   assert.equal(recorded.test.misses.k, 3);
   assert.equal(recorded.test.misses.n, 12);
