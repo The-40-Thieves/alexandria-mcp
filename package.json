@@ -91,6 +91,11 @@
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
+  "overrides": {
+    "htmlparser2@10": {
+      "domutils": "4.1.2"
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@codspeed/vitest-plugin": "^6.1.1",
