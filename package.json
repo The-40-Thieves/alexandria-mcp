@@ -65,17 +65,22 @@
     "@modelcontextprotocol/server": "^2.4.0",
     "@supabase/supabase-js": "^2.118.0",
     "defuddle": "^0.19.6",
-    "fast-xml-parser": "^5.11.2",
-    "feedsmith": "^3.0.1",
-    "linkedom": "^0.18.14",
-    "node-html-parser": "^9.0.5",
+    "fast-xml-parser": "^5.12.2",
+    "feedsmith": "^3.1.0",
+    "linkedom": "^0.18.15",
+    "node-html-parser": "^9.1.0",
     "openai": "^7.45.0",
     "p-limit": "^7.3.3",
     "pino": "^10.4.0",
-    "undici": "^7.30.1",
+    "undici": "^7.30.5",
     "unpdf": "^1.9.1",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "htmlparser2@10": {
+      "domutils": "4.1.2"
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.3",
